@@ -7,6 +7,7 @@ A cake catalogue that builds trust and gets found on Google. Most orders today c
 - Catalogue only: browse cakes by category, then order on WhatsApp.
 - **No prices anywhere.** Price is quoted per order on WhatsApp.
 - CTA on every cake/category: "Order / Ask price on WhatsApp" with a pre-filled message naming the cake.
+- Show ingredients on cakes (owner request). Format, allergen notes and the lists themselves come from the owner (task T05).
 - SEO schema: `Bakery` (LocalBusiness) + image/gallery + reviews. No `Product` offers.
 
 ## User journey
@@ -32,19 +33,52 @@ Open link → browse cakes → tap WhatsApp CTA → chat. Max 3 clicks. Mobile-f
 - Logo font looks like Raleway
 
 ## Business name
-<!-- OWNER -->
+Mi Cakes
 
 ## City / delivery areas
-<!-- OWNER -->
+- Based in: Nugegoda (area only; no street address on the site). Schema address: `PostalAddress` with `addressLocality` Nugegoda, `addressRegion` Western Province, `addressCountry` LK; `areaServed` Colombo District. Same text on every page (SEO #4).
+- Delivers to: Colombo District
+- Opening hours: not given yet (asked in T08)
 
 ## Cake categories
-<!-- OWNER -->
+Owner asked Claude to propose these for now ("danata hithala danna"); owner can rename or add later.
+
+| Category | URL | Main keyword | WhatsApp label (singular) |
+|---|---|---|---|
+| Birthday Cakes | `/cakes/birthday-cakes/` | birthday cake near me | birthday cake |
+| Wedding Cakes | `/cakes/wedding-cakes/` | wedding cake | wedding cake |
+| Cupcakes | `/cakes/cupcakes/` | cup cakes, wedding cup cakes | cupcake order |
+| Custom Design Cakes | `/cakes/custom-design-cakes/` | custom design cake | custom design cake |
+
+All categories are listed at `/cakes/` (the "Cakes" nav link).
 
 ## Target keywords
-<!-- OWNER -->
+Owner's list, as given:
+- birthday cake near me
+- cake near me
+- cake sri lanka
+- cake nugegoda
+- cake maharagama
+- cake delivery
+- wedding cup cakes
+- cup cakes
+- wedding cake
+- custom design cake
+- homemade cake
+
+Keyword per page (title + h1 use the main one; the rest go in description and body):
+- Home: **cake nugegoda**; also cake near me, cake maharagama, cake delivery
+- `/cakes/`: cake sri lanka
+- Category pages: their main keyword (see Cake categories)
+- Gallery: homemade cake
+- About: homemade cake (secondary to Gallery)
+- Contact: cake delivery; also cake maharagama
 
 ## WhatsApp number
-<!-- OWNER -->
+0758573043. Links use `94758573043`; the site shows `+94 75 857 3043`.
+
+## Reviews
+None yet. Build a reviews section that stays hidden until the owner adds real reviews. No review schema without real reviews.
 
 ## Reference sites (liked / disliked)
 - Liked: https://www.cakefactory.lk (owner: "hodai wage" — looks good; no specifics given)

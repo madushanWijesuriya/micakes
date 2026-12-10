@@ -8,7 +8,7 @@ Run exactly one task from `docs/TASKS.md`, following these steps in order. Talk 
 
 1. **Pick the task.** Read `CLAUDE.md` and the first `- [ ]` line in `docs/TASKS.md` — nothing else up front. If there is no unchecked line, report "all tasks done" and stop. Never invent new tasks.
 
-2. **Owner input.** If the task is marked `(owner input)`, or its acceptance needs a business decision (prices, menu, brand, keywords, photos), ask the owner the specific questions and stop until they answer. Never fill these with guesses.
+2. **Owner input.** If the task is marked `(owner input)`, or its acceptance needs a business decision (prices, menu, brand, keywords, photos), ask the owner only for what you need before the work can start, and stop until they answer. Never fill these with guesses. Picks and approvals of finished work (e.g. choosing a mockup) happen at step 6, after you build it.
 
 3. **Implement.** Read only the docs and files the task needs. When the task has code, work test-first (write the failing test, watch it fail, then implement).
 

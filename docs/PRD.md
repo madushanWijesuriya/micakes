@@ -46,11 +46,11 @@ Owner asked Claude to propose these for now ("danata hithala danna"); owner can 
 | Category | URL | Main keyword | WhatsApp label (singular) |
 |---|---|---|---|
 | Birthday Cakes | `/cakes/birthday-cakes/` | birthday cake near me | birthday cake |
-| Wedding Cakes | `/cakes/wedding-cakes/` | wedding cake | wedding cake |
+| Wedding & Anniversary Cakes | `/cakes/wedding-cakes/` | wedding cake | wedding or anniversary cake |
 | Cupcakes | `/cakes/cupcakes/` | cup cakes, wedding cup cakes | cupcake order |
 | Custom Design Cakes | `/cakes/custom-design-cakes/` | custom design cake | custom design cake |
 
-All categories are listed at `/cakes/` (the "Cakes" nav link).
+All categories are listed at `/cakes/` (the "Cakes" nav link). T02: Wedding widened to Wedding & Anniversary (only 3 wedding photos); cakes and photos per category live in `src/data/cakes.ts`.
 
 ## Target keywords
 Owner's list, as given:

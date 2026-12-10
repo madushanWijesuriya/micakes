@@ -21,9 +21,11 @@ interface Props {
   description: string;
   /** Every page except Home passes its trail, Home first (SEO #5). */
   breadcrumbs?: Crumb[];
+  /** Extra page-specific JSON-LD objects (e.g. ImageGallery). */
+  schemas?: object[];
 }
 
-const { title, description, breadcrumbs } = Astro.props;
+const { title, description, breadcrumbs, schemas: pageSchemas = [] } = Astro.props;
 const site = Astro.site ?? new URL(Astro.url.origin);
 const canonical = new URL(Astro.url.pathname, site).href;
 const ogImage = new URL((await getImage({ src: logoMain, format: 'png' })).src, site).href;
@@ -31,6 +33,7 @@ const ogImage = new URL((await getImage({ src: logoMain, format: 'png' })).src, 
 const schemas = [
   bakerySchema(site, ogImage),
   breadcrumbs ? breadcrumbSchema(breadcrumbs, site) : null,
+  ...pageSchemas,
 ].filter(Boolean);
 ---
 

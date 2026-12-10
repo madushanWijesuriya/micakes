@@ -33,3 +33,26 @@ export function bakerySchema(site: URL, image: string) {
     areaServed: { '@type': 'AdministrativeArea', name: business.areaServed },
   };
 }
+
+export interface GalleryImage {
+  /** Built image URL, site-relative (from getImage) or absolute. */
+  src: string;
+  name: string;
+  caption: string;
+}
+
+/** ImageGallery schema for the gallery page (PRD: image/gallery schema). */
+export function imageGallerySchema(opts: { name: string; path: string; site: URL; images: GalleryImage[] }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ImageGallery',
+    name: opts.name,
+    url: new URL(opts.path, opts.site).href,
+    image: opts.images.map((img) => ({
+      '@type': 'ImageObject',
+      contentUrl: new URL(img.src, opts.site).href,
+      name: img.name,
+      caption: img.caption,
+    })),
+  };
+}

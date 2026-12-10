@@ -1,0 +1,84 @@
+---
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { cakes, categoryBySlug } from '../data/cakes';
+import { cakeImage } from '../lib/cake-images';
+import { imageGallerySchema } from '../lib/schema';
+import { cakeMessage } from '../lib/whatsapp';
+
+// PRD keyword: "homemade cake".
+const page = {
+  title: 'Homemade Cake Gallery, Nugegoda | Mi Cakes',
+  h1: 'Homemade cake gallery',
+  description:
+    'Homemade cake gallery from Mi Cakes, Nugegoda: birthday, wedding and custom design cakes and cupcakes we have made. Ask the price on WhatsApp.',
+  intro: 'Every cake here was made to order in our Nugegoda kitchen. See one you like? Send it to us on WhatsApp and we can make it again or change it for you.',
+};
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const images = await Promise.all(
+  cakes.map(async (cake) => ({
+    src: (await getImage({ src: cakeImage(cake), width: 960, format: 'webp' })).src,
+    name: cake.name,
+    caption: `${cake.name} (${categoryBySlug(cake.category)?.name ?? ''})`,
+  })),
+);
+const gallerySchema = imageGallerySchema({ name: page.h1, path: '/gallery/', site, images });
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Gallery', path: '/gallery/' },
+  ]}
+  schemas={[gallerySchema]}
+>
+  <section class="on-dark bg-plum py-16 text-on-dark">
+    <div class="container-page">
+      <h1>{page.h1}</h1>
+      <p class="mt-4 mb-8 max-w-[46ch] text-lg">{page.intro}</p>
+      <WhatsAppButton variant="on-dark" />
+    </div>
+  </section>
+
+  <section class="bg-lavender py-16">
+    <div class="container-page">
+      <ul data-gallery class="grid grid-cols-2 gap-4 min-[800px]:grid-cols-4">
+        {
+          cakes.map((cake) => {
+            const category = categoryBySlug(cake.category);
+            return (
+              <li class="flex flex-col items-start gap-2" data-cake={cake.slug}>
+                <figure>
+                  <Image
+                    src={cakeImage(cake)}
+                    alt={cake.alt}
+                    widths={[240, 360, 540, 720]}
+                    sizes="(min-width: 1120px) 270px, (min-width: 800px) 24vw, 46vw"
+                    class="aspect-[3/4] w-full rounded-[8px] object-cover"
+                    loading="lazy"
+                  />
+                  <figcaption class="mt-2 text-sm">
+                    <span class="font-bold">{cake.name}</span>
+                    {category && (
+                      <>
+                        <br />
+                        <a href={`/cakes/${category.slug}/`} class="inline-flex min-h-11 items-center text-purple underline">
+                          {category.name}
+                        </a>
+                      </>
+                    )}
+                  </figcaption>
+                </figure>
+                <WhatsAppButton message={cakeMessage(cake.name)} size="card" />
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

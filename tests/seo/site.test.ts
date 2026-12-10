@@ -7,7 +7,8 @@ import { join, relative, sep } from 'node:path';
 import { parse, type HTMLElement } from 'node-html-parser';
 import { describe, expect, it } from 'vitest';
 import { findPriceText } from '../../src/lib/price-guard';
-import { business, isBusinessComplete } from '../../src/data/business';
+import { business, isBusinessComplete, locationLine } from '../../src/data/business';
+import { CTA_LABEL } from '../../src/lib/whatsapp';
 
 const DIST = join(process.cwd(), 'dist');
 
@@ -94,7 +95,7 @@ describe.each(pages)('$path', ({ path, root }) => {
     expect(bakery).toBeDefined();
     expect(bakery?.name).toBe(business.name);
     expect(bakery?.telephone).toBe(business.telephone);
-    expect(bakery?.address).toEqual(expect.objectContaining({ streetAddress: business.address?.streetAddress }));
+    expect(bakery?.address).toEqual(expect.objectContaining({ addressLocality: business.address?.addressLocality }));
   });
 
   it('shows no price text (SEO #10)', () => {
@@ -111,6 +112,19 @@ describe.each(pages)('$path', ({ path, root }) => {
       el.getAttribute('aria-label') ?? '',
     ])].join('\n');
     expect(findPriceText(text)).toBeNull();
+  });
+
+  it('shows the shared NAP in the footer (SEO #4)', () => {
+    const footer = root.querySelector('footer')?.textContent ?? '';
+    expect(footer).toContain(business.name);
+    expect(footer).toContain(locationLine);
+    expect(footer).toContain(business.telephone ?? '');
+  });
+
+  it('has a WhatsApp CTA to the owner number with the fixed label', () => {
+    const links = root.querySelectorAll(`a[href^="https://wa.me/${business.whatsapp}?text="]`);
+    expect(links.length).toBeGreaterThan(0);
+    for (const a of links) expect(a.textContent.trim()).toBe(CTA_LABEL);
   });
 
   it('has no broken internal links (SEO #9)', () => {

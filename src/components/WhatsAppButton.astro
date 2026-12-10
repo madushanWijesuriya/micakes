@@ -1,0 +1,42 @@
+---
+// DESIGN.md "WhatsApp button": the only CTA style on the site.
+import { business } from '../data/business';
+import { CTA_LABEL, generalMessage, whatsappLink } from '../lib/whatsapp';
+
+interface Props {
+  /** Pre-filled message; build it with cakeMessage / categoryMessage. Defaults to the general one. */
+  message?: string;
+  /** primary on light sections, on-dark in the hero and footer. */
+  variant?: 'primary' | 'on-dark';
+  size?: 'default' | 'card';
+  class?: string;
+}
+
+const { message = generalMessage(), variant = 'primary', size = 'default', class: extra = '' } = Astro.props;
+if (!business.whatsapp) throw new Error('business.whatsapp is not set');
+const href = whatsappLink(business.whatsapp, message);
+
+const colours = {
+  primary: 'bg-purple text-white hover:bg-plum',
+  'on-dark': 'bg-pink text-plum hover:bg-white',
+}[variant];
+const padding = size === 'card' ? 'px-4 py-[0.65rem]' : 'px-[1.3rem] py-[0.85rem]';
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener"
+  class:list={[
+    'inline-flex min-h-11 items-center gap-2 rounded-[6px] font-bold leading-tight no-underline',
+    colours,
+    padding,
+    extra,
+  ]}
+>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" class="shrink-0"
+    ><path
+      d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"
+    ></path></svg
+  >{CTA_LABEL}
+</a>

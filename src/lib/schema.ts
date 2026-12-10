@@ -18,7 +18,7 @@ export function breadcrumbSchema(crumbs: Crumb[], site: URL) {
   };
 }
 
-/** Bakery (LocalBusiness) schema; null until the owner supplies NAP in P0. */
+/** Bakery (LocalBusiness) schema; null while NAP is incomplete. */
 export function bakerySchema(site: URL, image: string) {
   if (!isBusinessComplete || !business.address) return null;
   return {
@@ -30,5 +30,6 @@ export function bakerySchema(site: URL, image: string) {
     image,
     telephone: business.telephone,
     address: { '@type': 'PostalAddress', ...business.address },
+    areaServed: { '@type': 'AdministrativeArea', name: business.areaServed },
   };
 }

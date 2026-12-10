@@ -1,0 +1,63 @@
+---
+// DESIGN.md "Header": white, logo-long 42px left, nav right; menu button under 700px.
+import { Image } from 'astro:assets';
+import logoLong from '../../assets/raw/logo/logo-long.png';
+import { business } from '../data/business';
+import { NAV_ITEMS, visibleNav } from '../lib/nav';
+
+const pageFiles = Object.keys(import.meta.glob('../pages/**/*.astro'));
+const nav = visibleNav(NAV_ITEMS, pageFiles);
+const current = Astro.url.pathname;
+---
+
+<header class="bg-white">
+  <div class="container-page flex flex-wrap items-center justify-between gap-x-4 py-4">
+    <a href="/" class="inline-flex min-h-11 items-center">
+      <Image src={logoLong} alt={business.name} height={42} densities={[1, 2]} class="h-[42px] w-auto" loading="eager" />
+    </a>
+    {
+      nav.length > 0 && (
+        <>
+          <button
+            type="button"
+            class="min-h-11 min-w-11 rounded-[6px] px-2 font-bold text-ink min-[700px]:hidden"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            data-menu-button
+          >
+            Menu
+          </button>
+          <nav
+            id="site-nav"
+            aria-label="Main"
+            class="hidden w-full max-[699px]:data-[open]:block min-[700px]:block min-[700px]:w-auto"
+          >
+            <ul class="flex flex-col gap-2 py-2 min-[700px]:flex-row min-[700px]:gap-5 min-[700px]:py-0">
+              {nav.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class="inline-flex min-h-11 items-center font-bold text-ink no-underline hover:text-purple"
+                    aria-current={current.startsWith(item.href) ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </>
+      )
+    }
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const nav = document.getElementById('site-nav');
+  button?.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(open));
+    nav?.toggleAttribute('data-open', open);
+  });
+</script>

@@ -75,6 +75,7 @@ Base unit 4px (Tailwind default scale). Layout spacing (section padding, gaps, m
 - Primary (light sections): `purple` bg, `white` text, hover `plum`. On dark sections (hero, footer): `pink` bg, `plum` text.
 - Raleway 700, padding `0.85rem 1.3rem` (card size `0.65rem 1rem`), min height 44px.
 - No price, ever, on or near it.
+- Floating copy (owner-approved in the T01 task list): the primary button, fixed `1rem` from the bottom-right on every page. The footer gets extra bottom padding (`6rem`) so the floating button never covers its text.
 
 **Header**
 - `white`, logo `logo-long` at 42px height left, nav right (Cakes, Gallery, About, Contact), Raleway 700, `ink`.

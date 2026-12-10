@@ -1,0 +1,9 @@
+---
+// Floating WhatsApp button (T01): the primary WhatsApp button, fixed bottom-right on every page.
+import WhatsAppButton from './WhatsAppButton.astro';
+---
+
+<!-- Floats over light and plum sections: a white ring keeps the purple focus outline visible on plum. -->
+<div class="fixed right-4 bottom-4 z-50 [&_a:focus-visible]:shadow-[0_0_0_3px_#fff]">
+  <WhatsAppButton />
+</div>

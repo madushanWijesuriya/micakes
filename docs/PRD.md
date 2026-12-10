@@ -49,3 +49,6 @@ Open link → browse cakes → tap WhatsApp CTA → chat. Max 3 clicks. Mobile-f
 ## Reference sites (liked / disliked)
 - Liked: https://www.cakefactory.lk (owner: "hodai wage" — looks good; no specifics given)
 - Disliked: none given
+
+## Design direction (D2 pick)
+- Owner picked **combo 04** (`mockups/combos/04.html`): deep plum theme (Young Serif headings + Raleway body, `#43215A` / `#7B449C` / `#F6BAD8`), photo-strip hero of real order photos, 3-step "How ordering works", category filter chips, swipe row of cakes on mobile, chat-bubble reviews. D3 turns this into `docs/DESIGN.md`.

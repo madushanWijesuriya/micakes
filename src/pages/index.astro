@@ -1,0 +1,18 @@
+---
+// Placeholder home page until the page tasks (T01…) replace it.
+// Lavender, not a plum hero: the plum footer follows directly (DESIGN.md section rhythm).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { business } from '../data/business';
+---
+
+<BaseLayout
+  title={`${business.name} | Custom cakes made to order`}
+  description={`${business.name}: ${business.tagline}. Our cake catalogue is coming soon.`}
+>
+  <section class="bg-lavender py-16">
+    <div class="container-page">
+      <h1>{business.name}</h1>
+      <p class="mt-4 max-w-[46ch] text-lg">{business.tagline}. Our cake catalogue is coming soon.</p>
+    </div>
+  </section>
+</BaseLayout>

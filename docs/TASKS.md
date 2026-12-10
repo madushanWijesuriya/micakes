@@ -6,5 +6,5 @@ Format: `- [ ] <ID> <title> — acceptance: <criteria>`. `/next-task` takes the 
 - [x] D2 2–3 throwaway homepage mockups via `frontend-design` in `mockups/` (owner input) — acceptance: owner picks or mixes one
 - [x] D3 Lock design — acceptance: `docs/DESIGN.md` filled (colours, fonts, spacing, components, image ratios, mobile rules), owner approves
 - [x] D4 Confirm reviewer enforces DESIGN.md — acceptance: reviewer run on a sample diff cites DESIGN.md
-- [ ] T00 Scaffold Astro + Tailwind (DESIGN tokens) + QA — acceptance: `qa:fast` = astro check + ESLint + Vitest + SEO tests (incl. no-price test); `qa:full` = Playwright smoke + Lighthouse CI at thresholds; GitHub Actions runs `qa:full` on push
+- [x] T00 Scaffold Astro + Tailwind (DESIGN tokens) + QA — acceptance: `qa:fast` = astro check + ESLint + Vitest + SEO tests (incl. no-price test); `qa:full` = Playwright smoke + Lighthouse CI at thresholds; GitHub Actions runs `qa:full` on push
 - [ ] P0 Fill PRD owner sections and split pages into T01… (owner input) — acceptance: owner approves page task list

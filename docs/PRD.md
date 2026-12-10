@@ -25,7 +25,8 @@ Open link → browse cakes → tap WhatsApp CTA → chat. Max 3 clicks. Mobile-f
 - Showing prices
 
 ## Brand
-- Logo: `C:\Users\Dell\Pictures\MI cakes\Mi Cakes\Mi Cakes` (Main.png, Long.png, Mi Cakes.ai)
+- Logo (final, confirmed by owner): `assets/raw/logo/logo-main.png`, `assets/raw/logo/logo-long.png` (source + `Mi Cakes.ai` in `C:\Users\Dell\Pictures\MI cakes\Mi Cakes\Mi Cakes`)
+- Photos: 61 order photos in `assets/raw/photos/` (`cake-01.jpeg`…`cake-61.jpeg`, from `Orders V2`, mostly 960×1280). Which ones go on the site is picked later per page.
 - Tagline: "Bringing Your Imaginations to Life"
 - Logo colours: `#7B449C` purple, `#9C60A8` mid purple, `#F6BAD8` pink, `#D6A8D0` lilac, `#F0E4F0` lavender
 - Logo font looks like Raleway
@@ -46,4 +47,5 @@ Open link → browse cakes → tap WhatsApp CTA → chat. Max 3 clicks. Mobile-f
 <!-- OWNER -->
 
 ## Reference sites (liked / disliked)
-<!-- OWNER -->
+- Liked: https://www.cakefactory.lk (owner: "hodai wage" — looks good; no specifics given)
+- Disliked: none given

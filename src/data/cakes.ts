@@ -6,22 +6,60 @@
  * cake-48 (cigarette theme) and cake-61 (blurry overhead shot).
  */
 
+/** Shared closing line for category intros (PRD: made to order in Nugegoda, delivered across Colombo District). */
+const ORDER_LINE = 'Made to order in Nugegoda and delivered across Colombo District. Message us on WhatsApp for the price.';
+
 export const CATEGORIES = [
-  { slug: 'birthday-cakes', name: 'Birthday Cakes', keyword: 'birthday cake near me', label: 'birthday cake' },
+  {
+    slug: 'birthday-cakes',
+    name: 'Birthday Cakes',
+    keyword: 'birthday cake near me',
+    label: 'birthday cake',
+    title: 'Birthday Cakes in Nugegoda & Colombo | Mi Cakes',
+    h1: 'Birthday cake near me? Order in Nugegoda',
+    description: 'Birthday cake near me in Nugegoda: butterfly, rose, chocolate and number cakes by Mi Cakes. Delivered across Colombo District. Ask the price on WhatsApp.',
+    intro: `Butterflies, roses, chocolate drips and gold toppers, each one made for the birthday. ${ORDER_LINE}`,
+  },
   {
     slug: 'wedding-cakes',
     name: 'Wedding & Anniversary Cakes',
     keyword: 'wedding cake',
     label: 'wedding or anniversary cake',
+    title: 'Wedding Cakes & Anniversary Cakes in Nugegoda | Mi Cakes',
+    h1: 'Wedding cake and anniversary cakes',
+    description: 'Wedding cake, engagement and anniversary cakes by Mi Cakes, Nugegoda. Tiered, ring topper and rose designs, delivered across Colombo District.',
+    intro: `Tiered roses, ring toppers and cakes for every anniversary. ${ORDER_LINE}`,
   },
-  { slug: 'cupcakes', name: 'Cupcakes', keyword: 'cup cakes', label: 'cupcake order' },
+  {
+    slug: 'cupcakes',
+    name: 'Cupcakes',
+    keyword: 'cup cakes',
+    label: 'cupcake order',
+    title: 'Cup Cakes & Wedding Cup Cakes in Nugegoda | Mi Cakes',
+    h1: 'Cup cakes and wedding cup cakes',
+    description: 'Cup cakes and wedding cup cakes by Mi Cakes, Nugegoda: rose cupcake boxes, gift boxes and bulk orders for events across Colombo District.',
+    intro: `Rose cupcake boxes, single gift boxes and bulk orders for weddings and events. ${ORDER_LINE}`,
+  },
   {
     slug: 'custom-design-cakes',
     name: 'Custom Design Cakes',
     keyword: 'custom design cake',
     label: 'custom design cake',
+    title: 'Custom Design Cakes in Nugegoda & Colombo | Mi Cakes',
+    h1: 'Custom design cake, made your way',
+    description: 'Custom design cake by Mi Cakes, Nugegoda: unicorns, teddy bears, tuxedos, makeup and gym themes. Send your idea on WhatsApp. Colombo District delivery.',
+    intro: `Unicorns, teddy bears, tuxedos, makeup kits: tell us the idea and we bring it to life. ${ORDER_LINE}`,
   },
 ] as const;
+
+export type Category = (typeof CATEGORIES)[number];
+
+export const CAKES_INDEX = {
+  title: 'Cakes in Sri Lanka, made in Nugegoda | Mi Cakes',
+  h1: 'Cakes in Sri Lanka, made in Nugegoda',
+  description: 'Birthday, wedding and custom design cakes and cup cakes by Mi Cakes, Nugegoda. Delivered across Colombo District. Order or ask the price on WhatsApp.',
+  intro: 'Pick a category to see cakes we have made. Every cake is made to order, so any design can be changed for you.',
+};
 
 export type CategorySlug = (typeof CATEGORIES)[number]['slug'];
 
@@ -114,6 +152,10 @@ export const cakes: Cake[] = rows.map(([n, slug, name, category, alt]) => ({
   alt,
   source: `cake-${String(n).padStart(2, '0')}.jpeg`,
 }));
+
+export function categoryBySlug(slug: string): Category | undefined {
+  return CATEGORIES.find((c) => c.slug === slug);
+}
 
 export function cakesIn(category: CategorySlug): Cake[] {
   return cakes.filter((c) => c.category === category);

@@ -1,0 +1,51 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CakeCard from '../../components/CakeCard.astro';
+import CategoryChips from '../../components/CategoryChips.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
+import { CATEGORIES, cakesIn, type Category } from '../../data/cakes';
+import { categoryMessage } from '../../lib/whatsapp';
+
+export const getStaticPaths = (() =>
+  CATEGORIES.map((category) => ({ params: { category: category.slug }, props: { category } }))) satisfies GetStaticPaths;
+
+interface Props {
+  category: Category;
+}
+const { category } = Astro.props;
+const cakes = cakesIn(category.slug);
+---
+
+<BaseLayout
+  title={category.title}
+  description={category.description}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Cakes', path: '/cakes/' },
+    { name: category.name, path: `/cakes/${category.slug}/` },
+  ]}
+>
+  <section class="on-dark bg-plum py-16 text-on-dark">
+    <div class="container-page">
+      <h1>{category.h1}</h1>
+      <p class="mt-4 mb-8 max-w-[46ch] text-lg">{category.intro}</p>
+      <WhatsAppButton variant="on-dark" message={categoryMessage(category.label)} />
+    </div>
+  </section>
+
+  <section class="bg-lavender py-16">
+    <div class="container-page">
+      <CategoryChips current={category.slug} />
+      <ul class="mt-8 grid gap-6 [grid-template-columns:repeat(auto-fill,minmax(240px,1fr))]">
+        {
+          cakes.map((cake) => (
+            <li class="flex">
+              <CakeCard cake={cake} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

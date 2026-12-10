@@ -29,8 +29,11 @@ describe('messages', () => {
   });
 
   it('names the category', () => {
-    expect(categoryMessage('birthday')).toBe(
+    expect(categoryMessage('birthday cake')).toBe(
       "Hi Mi Cakes, I'd like to order / ask the price of a birthday cake",
+    );
+    expect(categoryMessage('cupcake order')).toBe(
+      "Hi Mi Cakes, I'd like to order / ask the price of a cupcake order",
     );
   });
 

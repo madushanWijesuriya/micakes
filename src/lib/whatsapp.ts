@@ -15,8 +15,9 @@ export function cakeMessage(cakeName: string): string {
   return `${GREETING} I'd like to order / ask the price of: ${cakeName}`;
 }
 
-export function categoryMessage(category: string): string {
-  return `${GREETING} I'd like to order / ask the price of a ${category} cake`;
+/** `label` is the category's singular WhatsApp label from PRD, e.g. "birthday cake". */
+export function categoryMessage(label: string): string {
+  return `${GREETING} I'd like to order / ask the price of a ${label}`;
 }
 
 export function generalMessage(): string {

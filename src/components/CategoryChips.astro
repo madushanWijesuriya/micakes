@@ -1,0 +1,33 @@
+---
+// DESIGN.md "Category chips": pill links, current one plum with aria-current. Wraps, never scrolls.
+import { CATEGORIES } from '../data/cakes';
+
+interface Props {
+  current: string;
+}
+const { current } = Astro.props;
+---
+
+<nav aria-label="Cake categories">
+  <ul class="flex flex-wrap gap-[0.6rem]">
+    {
+      CATEGORIES.map((c) => {
+        const active = c.slug === current;
+        return (
+          <li>
+            <a
+              href={`/cakes/${c.slug}/`}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'inline-flex min-h-11 items-center rounded-full border-2 px-4 py-[0.45rem] font-bold no-underline',
+                active ? 'border-plum bg-plum text-white' : 'border-lilac bg-white text-ink hover:border-purple',
+              ]}
+            >
+              {c.name}
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</nav>

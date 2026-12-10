@@ -70,7 +70,7 @@ Base unit 4px (Tailwind default scale). Layout spacing (section padding, gaps, m
 
 **WhatsApp button** (the only CTA style)
 - Label always exactly "Order / Ask price on WhatsApp", with the WhatsApp glyph (20px, `aria-hidden`) before it.
-- Link `https://wa.me/<number>?text=<message>`. Per cake: `Hi Mi Cakes, I'd like to order / ask the price of: <cake name>`. Per category: `Hi Mi Cakes, I'd like to order / ask the price of a <category> cake`. General: `Hi Mi Cakes, I'd like to order a cake.`
+- Link `https://wa.me/<number>?text=<message>`. Per cake: `Hi Mi Cakes, I'd like to order / ask the price of: <cake name>`. Per category: `Hi Mi Cakes, I'd like to order / ask the price of a <label>`, where `<label>` is the category's singular WhatsApp label in the PRD ("birthday cake", "cupcake order"). General: `Hi Mi Cakes, I'd like to order a cake.`
 - `<number>` in international format, digits only (no `+`, spaces or dashes). `<message>` passed through `encodeURIComponent`. Build every link with one shared helper, never by hand.
 - Primary (light sections): `purple` bg, `white` text, hover `plum`. On dark sections (hero, footer): `pink` bg, `plum` text.
 - Raleway 700, padding `0.85rem 1.3rem` (card size `0.65rem 1rem`), min height 44px.
@@ -108,7 +108,7 @@ Base unit 4px (Tailwind default scale). Layout spacing (section padding, gaps, m
 - Review text in `ink`, 1.0625rem, padding `1rem 1.2rem`; customer name in Raleway 700 `ink` below. Real reviews only, from the owner.
 
 **Category tile**
-- Link card, 8px radius, photo 3:4, category name over the bottom of the photo: Young Serif 1.35rem, `white`.
+- Link card, 8px radius, photo 3:4, category name over the bottom of the photo: Young Serif `clamp(1.1rem, 4.6vw, 1.35rem)` (1.35rem from ~470px up; smaller on phones so "Anniversary" fits a 2-column tile), `white`.
 - The label sits on a gradient scrim `linear-gradient(transparent, rgba(42,21,51,.75) 40%, rgba(42,21,51,.95))` with `3.5rem` top padding, so white text always has contrast whatever the photo.
 - 2 columns on mobile, 4 columns ≥800px, gap 1rem.
 

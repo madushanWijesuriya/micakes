@@ -1,0 +1,28 @@
+---
+// DESIGN.md "Cake card": white, 8px radius, 3:4 photo, name, card-size WhatsApp button. No price.
+import { Image } from 'astro:assets';
+import type { Cake } from '../data/cakes';
+import { cakeImage } from '../lib/cake-images';
+import { cakeMessage } from '../lib/whatsapp';
+import WhatsAppButton from './WhatsAppButton.astro';
+
+interface Props {
+  cake: Cake;
+}
+const { cake } = Astro.props;
+---
+
+<article class="flex flex-col overflow-hidden rounded-[8px] bg-white" data-cake={cake.slug}>
+  <Image
+    src={cakeImage(cake)}
+    alt={cake.alt}
+    widths={[320, 480, 720]}
+    sizes="(min-width: 1120px) 270px, (min-width: 540px) 45vw, 90vw"
+    class="aspect-[3/4] w-full object-cover"
+    loading="lazy"
+  />
+  <div class="flex flex-1 flex-col items-start gap-4 p-4">
+    <h2 class="m-0 font-sans text-base leading-[1.4] font-bold text-ink">{cake.name}</h2>
+    <WhatsAppButton message={cakeMessage(cake.name)} size="card" class="mt-auto" />
+  </div>
+</article>

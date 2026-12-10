@@ -1,0 +1,30 @@
+---
+// DESIGN.md "Category tile": 3:4 photo link, Young Serif label on a dark scrim.
+import { Image } from 'astro:assets';
+import type { Cake, Category } from '../data/cakes';
+import { cakeImage } from '../lib/cake-images';
+
+interface Props {
+  category: Category;
+  cover: Cake;
+  eager?: boolean;
+}
+const { category, cover, eager = false } = Astro.props;
+---
+
+<a href={`/cakes/${category.slug}/`} aria-label={category.name} class="relative block overflow-hidden rounded-[8px] no-underline">
+  <Image
+    src={cakeImage(cover)}
+    alt={cover.alt}
+    widths={[240, 360, 540, 720]}
+    sizes="(min-width: 800px) 270px, 45vw"
+    class="aspect-[3/4] w-full object-cover"
+    loading={eager ? 'eager' : 'lazy'}
+  />
+  <span
+    class="absolute inset-x-0 bottom-0 px-4 pt-14 pb-4 font-serif text-[clamp(1.1rem,4.6vw,1.35rem)] leading-tight text-white"
+    style="background: linear-gradient(transparent, rgba(42,21,51,.75) 40%, rgba(42,21,51,.95))"
+  >
+    {category.name}
+  </span>
+</a>

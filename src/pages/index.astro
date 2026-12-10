@@ -1,18 +1,48 @@
 ---
-// Placeholder home page until the page tasks (T01…) replace it.
-// Lavender, not a plum hero: the plum footer follows directly (DESIGN.md section rhythm).
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { business } from '../data/business';
+import CakeCard from '../components/CakeCard.astro';
+import CategoryChips from '../components/CategoryChips.astro';
+import HeroStrip from '../components/HeroStrip.astro';
+import OrderSteps from '../components/OrderSteps.astro';
+import ReviewBubbles from '../components/ReviewBubbles.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { HOME, heroCakes, recentCakes } from '../data/home';
 ---
 
-<BaseLayout
-  title={`${business.name} | Custom cakes made to order`}
-  description={`${business.name}: ${business.tagline}. Our cake catalogue is coming soon.`}
->
-  <section class="bg-lavender py-16">
+<BaseLayout title={HOME.title} description={HOME.description}>
+  <!-- Hero: no top padding (strip sits under the header), 3rem bottom. -->
+  <section class="on-dark bg-plum pb-12 text-on-dark">
     <div class="container-page">
-      <h1>{business.name}</h1>
-      <p class="mt-4 max-w-[46ch] text-lg">{business.tagline}. Our cake catalogue is coming soon.</p>
+      <HeroStrip cakes={heroCakes} />
+      <h1 class="mt-8">{HOME.h1}</h1>
+      <p class="mt-4 mb-8 max-w-[46ch] text-lg">{HOME.lede}</p>
+      <WhatsAppButton variant="on-dark" />
     </div>
   </section>
+
+  <OrderSteps />
+
+  <section class="bg-white py-16">
+    <div class="container-page">
+      <h2>Recently made</h2>
+      <p class="mb-8 max-w-[62ch]">{HOME.recentIntro}</p>
+      <CategoryChips current="" />
+      <ul
+        class="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] min-[760px]:grid min-[760px]:grid-cols-4 min-[760px]:gap-6 min-[760px]:overflow-visible"
+      >
+        {
+          recentCakes.map((cake) => (
+            <li class="flex w-[78%] shrink-0 snap-start min-[760px]:w-auto">
+              <CakeCard cake={cake} />
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-8">
+        <a href="/cakes/" class="inline-flex min-h-11 items-center font-bold text-purple underline">See all cakes</a>
+      </p>
+    </div>
+  </section>
+
+  <ReviewBubbles />
 </BaseLayout>

@@ -1,0 +1,30 @@
+import { describe, expect, it } from 'vitest';
+import { cakes } from '../../src/data/cakes';
+import { HOME, heroCakes, recentCakes } from '../../src/data/home';
+import { reviews } from '../../src/data/reviews';
+import { findPriceText } from '../../src/lib/price-guard';
+
+describe('home data', () => {
+  it('has 5 hero photos and 8 recent cakes, all real cakes', () => {
+    expect(heroCakes).toHaveLength(5);
+    expect(recentCakes).toHaveLength(8);
+    for (const c of [...heroCakes, ...recentCakes]) expect(cakes).toContain(c);
+  });
+
+  it('uses the PRD home keywords', () => {
+    expect(HOME.title.toLowerCase()).toContain('cake nugegoda');
+    const all = Object.values(HOME).join(' ').toLowerCase();
+    // "cake maharagama" is a secondary keyword: natural wording ("delivery to Maharagama") over exact match.
+    for (const k of ['cake nugegoda', 'cake near me', 'maharagama', 'cake delivery']) {
+      expect(all, k).toContain(k);
+    }
+  });
+
+  it('has no price text', () => {
+    expect(findPriceText(Object.values(HOME).join('\n'))).toBeNull();
+  });
+
+  it('has no made-up reviews (owner adds real ones in T09)', () => {
+    expect(reviews).toEqual([]);
+  });
+});

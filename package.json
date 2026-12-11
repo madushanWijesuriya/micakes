@@ -12,7 +12,8 @@
     "test:unit": "vitest run tests/unit",
     "test:seo": "vitest run tests/seo",
     "qa:fast": "npm run check && npm run lint && npm run test:unit && npm run build && npm run test:seo",
-    "qa:full": "npm run build && playwright test && lhci autorun"
+    "qa:full": "npm run build && playwright test && lhci autorun",
+    "photos": "node scripts/photos.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
@@ -31,6 +32,7 @@
     "eslint-plugin-astro": "^3.2.3",
     "globals": "^17.15.0",
     "node-html-parser": "^9.0.17",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2"

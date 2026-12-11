@@ -7,3 +7,4 @@ test-results/
 .env*
 .superpowers/
 .claude/settings.local.json
+.playwright-mcp/

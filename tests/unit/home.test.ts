@@ -11,6 +11,10 @@ describe('home data', () => {
     for (const c of recentCakes) expect(cakes).toContain(c);
   });
 
+  it('shows only cakes with an edited cutout in "Recently made" (DESIGN.md Cake card, 2026-12-12)', () => {
+    for (const c of recentCakes) expect(hasCutout(c.slug), c.slug).toBe(true);
+  });
+
   it('lists the 5 owner-picked hero slides in order (DESIGN.md, 2026-12-12)', () => {
     expect(HERO_SLIDE_SLUGS).toEqual([
       'pink-butterfly-birthday-cake',

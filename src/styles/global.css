@@ -79,6 +79,10 @@
 }
 
 /* DESIGN.md: the only shadow is the cutout's own. */
+@utility cutout-shadow {
+  filter: drop-shadow(0 12px 12px rgba(67, 33, 90, 0.22));
+}
+
 @utility cutout-shadow-dark {
   filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.35));
 }

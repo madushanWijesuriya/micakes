@@ -1,11 +1,11 @@
 import type { ImageMetadata } from 'astro';
 
-// Edited cake cutouts with a transparent background (DESIGN.md "Images"). T12's `npm run photos`
-// writes WebP here; until then the PNGs that already had real transparency are copied in unchanged.
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/cutouts/*.{png,webp}', { eager: true });
+// Edited cake cutouts with a transparent background (DESIGN.md "Images"), written as WebP by
+// `npm run photos` (scripts/photos.ts) from assets/raw/cutouts/.
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/cutouts/*.webp', { eager: true });
 
 function find(slug: string) {
-  return files[`../assets/cutouts/${slug}.webp`] ?? files[`../assets/cutouts/${slug}.png`];
+  return files[`../assets/cutouts/${slug}.webp`];
 }
 
 export function hasCutout(slug: string): boolean {

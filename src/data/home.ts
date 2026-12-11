@@ -32,14 +32,14 @@ export const HERO_SLIDE_SLUGS = [
 /** Only slides with an edited cutout show; the rest join as T12 makes their cutouts. */
 export const heroSlides = pick(HERO_SLIDE_SLUGS.filter(hasCutout));
 
-/** "Recently made" row: 8 cakes, two per category. */
+/** "Recently made" row: 8 cakes with an edited cutout (DESIGN.md Cake card). The first four follow the prototype. */
 export const recentCakes = pick([
+  'unicorn-custom-cake',
+  'red-rose-my-love-birthday-cake',
+  'oreo-strawberry-chocolate-cake',
+  'tuxedo-custom-cake',
   'colourful-rose-birthday-cake',
-  'makeup-theme-custom-cake',
   'ring-topper-wedding-cake',
-  'green-birthday-cake-and-cupcakes',
-  'crown-birthday-cake',
   'teddy-bear-first-birthday-custom-cake',
-  'red-heart-anniversary-cake',
-  'cupcake-gift-box',
+  'chocolate-drip-birthday-cake',
 ]);

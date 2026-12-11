@@ -1,5 +1,6 @@
 ---
-// DESIGN.md "Cake card": white, 8px radius, 3:4 photo, name, card-size WhatsApp button. No price.
+// DESIGN.md "Cake card": white card (20px), a fixed 1:1 photo tile (14px, 8px inset), the name, then the
+// card-size WhatsApp button pinned to the bottom. No price. Cutouts replace the real photo in T13.
 import { Image } from 'astro:assets';
 import type { Cake } from '../data/cakes';
 import { cakeImage } from '../lib/cake-images';
@@ -8,21 +9,28 @@ import WhatsAppButton from './WhatsAppButton.astro';
 
 interface Props {
   cake: Cake;
+  /** h3 under a section h2 (Home); h2 straight under the page h1 (category pages). */
+  heading?: 'h2' | 'h3';
+  /** Image sizes for the grid it sits in; the default fits the 2/4-column grids. */
+  sizes?: string;
 }
-const { cake } = Astro.props;
+const { cake, heading: Heading = 'h3', sizes = '(min-width: 1120px) 260px, (min-width: 900px) 22vw, 45vw' } = Astro.props;
 ---
 
-<article class="flex flex-col overflow-hidden rounded-[8px] bg-white" data-cake={cake.slug}>
-  <Image
-    src={cakeImage(cake)}
-    alt={cake.alt}
-    widths={[320, 480, 720]}
-    sizes="(min-width: 1120px) 270px, (min-width: 540px) 45vw, 90vw"
-    class="aspect-[3/4] w-full object-cover"
-    loading="lazy"
-  />
-  <div class="flex flex-1 flex-col items-start gap-4 p-4">
-    <h2 class="m-0 font-sans text-base leading-[1.4] font-bold text-ink">{cake.name}</h2>
+<article class="flex w-full flex-col rounded-[20px] bg-white p-2" data-cake={cake.slug}>
+  <!-- Fixed square: the image is absolutely positioned so a tall photo never stretches the tile. -->
+  <div class="relative aspect-square overflow-hidden rounded-[14px]">
+    <Image
+      src={cakeImage(cake)}
+      alt={cake.alt}
+      widths={[240, 360, 540]}
+      sizes={sizes}
+      class="absolute inset-0 h-full w-full object-cover"
+      loading="lazy"
+    />
+  </div>
+  <div class="flex flex-1 flex-col gap-3 px-2 pt-3 pb-2">
+    <Heading class="m-0 font-sans text-base leading-[1.35] font-bold text-ink">{cake.name}</Heading>
     <WhatsAppButton message={cakeMessage(cake.name)} size="card" class="mt-auto" />
   </div>
 </article>

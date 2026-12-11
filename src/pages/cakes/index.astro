@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CategoryTile from '../../components/CategoryTile.astro';
-import WhatsAppButton from '../../components/WhatsAppButton.astro';
+import PageTitle from '../../components/PageTitle.astro';
 import { CAKES_INDEX, CATEGORIES, cakesIn } from '../../data/cakes';
 ---
 
@@ -13,26 +13,18 @@ import { CAKES_INDEX, CATEGORIES, cakesIn } from '../../data/cakes';
     { name: 'Cakes', path: '/cakes/' },
   ]}
 >
-  <section class="on-dark bg-plum py-16 text-on-dark">
-    <div class="container-page">
-      <h1>{CAKES_INDEX.h1}</h1>
-      <p class="mt-4 mb-8 max-w-[46ch] text-lg">{CAKES_INDEX.intro}</p>
-      <WhatsAppButton variant="on-dark" />
-    </div>
-  </section>
+  <PageTitle h1={CAKES_INDEX.h1} lede={CAKES_INDEX.intro} />
 
-  <section class="bg-lavender py-16">
-    <div class="container-page">
-      <h2>Cake categories</h2>
-      <ul class="grid grid-cols-2 gap-4 min-[800px]:grid-cols-4">
-        {
-          CATEGORIES.map((category, i) => (
-            <li>
-              <CategoryTile category={category} cover={cakesIn(category.slug)[0]} eager={i < 2} />
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+  <section class="container-page mt-16">
+    <h2>Cake categories</h2>
+    <ul class="grid grid-cols-2 gap-3 min-[480px]:gap-4 min-[900px]:grid-cols-4">
+      {
+        CATEGORIES.map((category, i) => (
+          <li>
+            <CategoryTile category={category} cover={cakesIn(category.slug)[0]} eager={i < 2} />
+          </li>
+        ))
+      }
+    </ul>
   </section>
 </BaseLayout>

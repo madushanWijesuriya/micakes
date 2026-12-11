@@ -1,10 +1,12 @@
 import { cakes, type Cake } from './cakes';
+import { hasCutout } from '../lib/cutouts';
 
 /** Home copy. Keywords from PRD: main "cake nugegoda"; also cake near me, cake maharagama, cake delivery. */
 export const HOME = {
   title: 'Mi Cakes | Homemade Cake Nugegoda & Cake Delivery',
   description:
     'Homemade cake Nugegoda: birthday, wedding and custom design cakes by Mi Cakes, with cake delivery across Colombo District. Ask the price on WhatsApp.',
+  heroTag: 'Homemade in Nugegoda',
   h1: 'Homemade cakes from Nugegoda',
   lede: 'Bringing your imaginations to life: birthday, wedding and custom design cakes, made to order and delivered across Colombo District.',
   recentIntro:
@@ -18,14 +20,17 @@ const pick = (slugs: string[]): Cake[] =>
     return cake;
   });
 
-/** Hero strip: 5 photos across the categories (3:4 sources only). */
-export const heroCakes = pick([
+/** Hero slideshow, in the owner's order (DESIGN.md Hero, 2026-12-12). */
+export const HERO_SLIDE_SLUGS = [
   'pink-butterfly-birthday-cake',
-  'two-tier-rose-wedding-cake',
   'unicorn-custom-cake',
-  'green-white-rose-cupcakes',
-  'chocolate-drip-birthday-cake',
-]);
+  'red-rose-my-love-birthday-cake',
+  'black-gold-butterfly-birthday-cake',
+  'purple-star-birthday-cake',
+];
+
+/** Only slides with an edited cutout show; the rest join as T12 makes their cutouts. */
+export const heroSlides = pick(HERO_SLIDE_SLUGS.filter(hasCutout));
 
 /** "Recently made" row: 8 cakes, two per category. */
 export const recentCakes = pick([

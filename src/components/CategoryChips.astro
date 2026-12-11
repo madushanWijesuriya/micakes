@@ -1,15 +1,18 @@
 ---
-// DESIGN.md "Category chips": pill links, current one plum with aria-current. Wraps, never scrolls.
+// DESIGN.md "Category chips": pill links; the current one is plum with white text and aria-current.
+// Wraps, never scrolls. Chips not selected are white on the lavender page, lavender on a white panel.
 import { CATEGORIES } from '../data/cakes';
 
 interface Props {
   current: string;
+  on?: 'lavender' | 'white';
 }
-const { current } = Astro.props;
+const { current, on = 'lavender' } = Astro.props;
+const idle = on === 'white' ? 'bg-lavender text-ink hover:bg-pink' : 'bg-white text-ink hover:bg-pink';
 ---
 
 <nav aria-label="Cake categories">
-  <ul class="flex flex-wrap gap-[0.6rem]">
+  <ul class="flex flex-wrap gap-2">
     {
       CATEGORIES.map((c) => {
         const active = c.slug === current;
@@ -19,8 +22,8 @@ const { current } = Astro.props;
               href={`/cakes/${c.slug}/`}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'inline-flex min-h-11 items-center rounded-full border-2 px-4 py-[0.45rem] font-bold no-underline',
-                active ? 'border-plum bg-plum text-white' : 'border-lilac bg-white text-ink hover:border-purple',
+                'inline-flex min-h-11 items-center rounded-full px-4 py-[0.45rem] font-bold no-underline',
+                active ? 'bg-plum text-white' : idle,
               ]}
             >
               {c.name}

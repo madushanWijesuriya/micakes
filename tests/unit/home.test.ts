@@ -1,14 +1,30 @@
 import { describe, expect, it } from 'vitest';
 import { cakes } from '../../src/data/cakes';
-import { HOME, heroCakes, recentCakes } from '../../src/data/home';
+import { HERO_SLIDE_SLUGS, HOME, heroSlides, recentCakes } from '../../src/data/home';
 import { reviews } from '../../src/data/reviews';
+import { hasCutout } from '../../src/lib/cutouts';
 import { findPriceText } from '../../src/lib/price-guard';
 
 describe('home data', () => {
-  it('has 5 hero photos and 8 recent cakes, all real cakes', () => {
-    expect(heroCakes).toHaveLength(5);
+  it('has 8 recent cakes, all real cakes', () => {
     expect(recentCakes).toHaveLength(8);
-    for (const c of [...heroCakes, ...recentCakes]) expect(cakes).toContain(c);
+    for (const c of recentCakes) expect(cakes).toContain(c);
+  });
+
+  it('lists the 5 owner-picked hero slides in order (DESIGN.md, 2026-12-12)', () => {
+    expect(HERO_SLIDE_SLUGS).toEqual([
+      'pink-butterfly-birthday-cake',
+      'unicorn-custom-cake',
+      'red-rose-my-love-birthday-cake',
+      'black-gold-butterfly-birthday-cake',
+      'purple-star-birthday-cake',
+    ]);
+  });
+
+  it('shows only hero slides that have an edited cutout, in the owner order', () => {
+    expect(heroSlides.length).toBeGreaterThan(0);
+    expect(heroSlides.map((c) => c.slug)).toEqual(HERO_SLIDE_SLUGS.filter(hasCutout));
+    for (const c of heroSlides) expect(cakes).toContain(c);
   });
 
   it('uses the PRD home keywords', () => {

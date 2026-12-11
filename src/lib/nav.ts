@@ -3,11 +3,12 @@ export interface NavItem {
   href: string;
 }
 
-/** Header nav from DESIGN.md, in order. */
+/** Header nav from DESIGN.md (theme v2), in order. */
 export const NAV_ITEMS: NavItem[] = [
+  { label: 'Home', href: '/' },
   { label: 'Cakes', href: '/cakes/' },
+  { label: 'Flavours', href: '/flavours/' },
   { label: 'Gallery', href: '/gallery/' },
-  { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
 ];
 
@@ -24,4 +25,9 @@ export function pagePathFromFile(file: string): string {
 export function visibleNav(items: NavItem[], pageFiles: string[]): NavItem[] {
   const paths = new Set(pageFiles.map(pagePathFromFile));
   return items.filter((item) => paths.has(item.href));
+}
+
+/** Home is current only on Home; other items also on their sub-pages (`/cakes/` on `/cakes/birthday-cakes/`). */
+export function isCurrent(href: string, pathname: string): boolean {
+  return href === '/' ? pathname === '/' : pathname.startsWith(href);
 }

@@ -1,29 +1,23 @@
 ---
-// DESIGN.md "Footer": plum, on-dark text; name · location · hours + on-dark WhatsApp button.
+// DESIGN.md "Footer": plum rounded panel inside the content width, 16px from the page bottom.
 import { business, locationLine } from '../data/business';
-import WhatsAppButton from './WhatsAppButton.astro';
 ---
 
-<!-- Extra bottom padding so the floating WhatsApp button never covers footer text. -->
-<footer class="on-dark bg-plum pt-16 pb-24 text-on-dark">
-  <div class="container-page flex flex-col gap-4">
-    <div class="text-sm">
-      <p class="font-bold text-white">{business.name}</p>
-      <p>{business.tagline}</p>
-      <p>{locationLine}</p>
-      {business.hours && <p>{business.hours}</p>}
-      {
-        business.telephone && (
-          <p>
-            <a href={`tel:+${business.telephone.replace(/\D/g, '')}`} class="inline-flex min-h-11 items-center text-on-dark underline">
-              {business.telephone}
-            </a>
-          </p>
-        )
-      }
-    </div>
-    <div>
-      <WhatsAppButton variant="on-dark" />
-    </div>
+<footer class="container-page mt-16 mb-4">
+  <!-- pb-24: room for the floating WhatsApp button, so it never covers footer text. -->
+  <div data-footer-panel class="on-dark rounded-[28px] bg-plum px-6 pt-8 pb-24 text-sm text-on-dark min-[700px]:px-10 min-[700px]:pt-10">
+    <p class="text-base font-bold text-white">{business.name}</p>
+    <p>{business.tagline}</p>
+    <p>{locationLine}</p>
+    {business.hours && <p>{business.hours}</p>}
+    {
+      business.telephone && (
+        <p>
+          <a href={`tel:+${business.telephone.replace(/\D/g, '')}`} class="inline-flex min-h-11 items-center text-on-dark underline">
+            {business.telephone}
+          </a>
+        </p>
+      )
+    }
   </div>
 </footer>

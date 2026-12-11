@@ -14,14 +14,11 @@
 
   --font-serif: 'Young Serif', Georgia, serif;
   --font-sans: Raleway, system-ui, sans-serif;
-
-  --radius-card: 8px;
-  --radius-button: 6px;
 }
 
 @layer base {
   html {
-    @apply bg-white font-sans text-ink;
+    @apply bg-lavender font-sans text-ink;
   }
 
   body {
@@ -35,13 +32,14 @@
     line-height: 1.1;
   }
 
+  /* Other pages; the Home hero h1 adds .h1-home. */
   h1 {
-    font-size: clamp(2.3rem, 6vw, 4.2rem);
+    font-size: clamp(2.4rem, 5vw, 3.2rem);
     max-width: 14ch;
   }
 
   h2 {
-    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
     margin-bottom: 1.5rem;
   }
 
@@ -73,4 +71,14 @@
 @utility container-page {
   width: min(1120px, 100% - 2rem);
   margin-inline: auto;
+}
+
+@utility h1-home {
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  max-width: 12ch;
+}
+
+/* DESIGN.md: the only shadow is the cutout's own. */
+@utility cutout-shadow-dark {
+  filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.35));
 }

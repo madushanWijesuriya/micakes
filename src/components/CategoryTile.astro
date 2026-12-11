@@ -1,5 +1,6 @@
 ---
-// DESIGN.md "Category tile": 3:4 photo link, Young Serif label on a dark scrim.
+// /cakes/ category link as a DESIGN.md v2 white card: 1:1 photo tile (14px, 8px inset), then the name.
+// The Cakes page becomes the filter page in T14.
 import { Image } from 'astro:assets';
 import type { Cake, Category } from '../data/cakes';
 import { cakeImage } from '../lib/cake-images';
@@ -12,19 +13,16 @@ interface Props {
 const { category, cover, eager = false } = Astro.props;
 ---
 
-<a href={`/cakes/${category.slug}/`} aria-label={category.name} class="relative block overflow-hidden rounded-[8px] no-underline">
-  <Image
-    src={cakeImage(cover)}
-    alt={cover.alt}
-    widths={[240, 360, 540, 720]}
-    sizes="(min-width: 800px) 270px, 45vw"
-    class="aspect-[3/4] w-full object-cover"
-    loading={eager ? 'eager' : 'lazy'}
-  />
-  <span
-    class="absolute inset-x-0 bottom-0 px-4 pt-14 pb-4 font-serif text-[clamp(1.1rem,4.6vw,1.35rem)] leading-tight text-white"
-    style="background: linear-gradient(transparent, rgba(42,21,51,.75) 40%, rgba(42,21,51,.95))"
-  >
-    {category.name}
+<a href={`/cakes/${category.slug}/`} class="flex h-full flex-col rounded-[20px] bg-white p-2 text-ink no-underline hover:text-purple">
+  <span class="relative block aspect-square overflow-hidden rounded-[14px]">
+    <Image
+      src={cakeImage(cover)}
+      alt={cover.alt}
+      widths={[240, 360, 540]}
+      sizes="(min-width: 1120px) 260px, (min-width: 900px) 22vw, 45vw"
+      class="absolute inset-0 h-full w-full object-cover"
+      loading={eager ? 'eager' : 'lazy'}
+    />
   </span>
+  <span class="px-2 pt-3 pb-2 text-lg leading-[1.35] font-bold">{category.name}</span>
 </a>

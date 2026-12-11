@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CakeCard from '../../components/CakeCard.astro';
 import CategoryChips from '../../components/CategoryChips.astro';
+import PageTitle from '../../components/PageTitle.astro';
 import WhatsAppButton from '../../components/WhatsAppButton.astro';
 import { CATEGORIES, cakesIn, type Category } from '../../data/cakes';
 import { categoryMessage } from '../../lib/whatsapp';
@@ -26,26 +27,22 @@ const cakes = cakesIn(category.slug);
     { name: category.name, path: `/cakes/${category.slug}/` },
   ]}
 >
-  <section class="on-dark bg-plum py-16 text-on-dark">
-    <div class="container-page">
-      <h1>{category.h1}</h1>
-      <p class="mt-4 mb-8 max-w-[46ch] text-lg">{category.intro}</p>
-      <WhatsAppButton variant="on-dark" message={categoryMessage(category.label)} />
-    </div>
-  </section>
+  <PageTitle h1={category.h1} lede={category.intro}>
+    <WhatsAppButton message={categoryMessage(category.label)} />
+  </PageTitle>
 
-  <section class="bg-lavender py-16">
-    <div class="container-page">
-      <CategoryChips current={category.slug} />
-      <ul class="mt-8 grid gap-6 [grid-template-columns:repeat(auto-fill,minmax(240px,1fr))]">
-        {
-          cakes.map((cake) => (
-            <li class="flex">
-              <CakeCard cake={cake} />
-            </li>
-          ))
-        }
-      </ul>
+  <section class="container-page mt-8">
+    <div class="rounded-[20px] bg-white p-5">
+      <CategoryChips current={category.slug} on="white" />
     </div>
+    <ul class="mt-6 grid grid-cols-2 gap-3 min-[480px]:gap-4 min-[900px]:grid-cols-4">
+      {
+        cakes.map((cake) => (
+          <li class="flex">
+            <CakeCard cake={cake} heading="h2" />
+          </li>
+        ))
+      }
+    </ul>
   </section>
 </BaseLayout>

@@ -12,6 +12,7 @@ import { business } from '../data/business';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import OrderSheet from '../components/OrderSheet.astro';
 import { bakerySchema, breadcrumbSchema, type Crumb } from '../lib/schema';
 
 interface Props {
@@ -72,5 +73,6 @@ const schemas = [
 
     <SiteFooter />
     <FloatingWhatsApp />
+    <OrderSheet />
   </body>
 </html>

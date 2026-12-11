@@ -9,9 +9,11 @@ interface Props {
   /** default: 48px; card: 44px, full card width, no dot under 480px. */
   size?: 'default' | 'card';
   class?: string;
+  /** data-* hooks, e.g. `data-order-sheet` to open the order sheet. */
+  [data: `data-${string}`]: string | undefined;
 }
 
-const { message = generalMessage(), size = 'default', class: extra = '' } = Astro.props;
+const { message = generalMessage(), size = 'default', class: extra = '', ...data } = Astro.props;
 if (!business.whatsapp) throw new Error('business.whatsapp is not set');
 const href = whatsappLink(business.whatsapp, message);
 
@@ -33,6 +35,7 @@ const look = {
   href={href}
   target="_blank"
   rel="noopener"
+  {...data}
   class:list={['items-center rounded-full bg-pink leading-tight font-bold text-plum no-underline', look.link, extra]}
 >
   <span data-icon-dot aria-hidden="true" class:list={['inline-flex shrink-0 items-center justify-center rounded-full bg-white', look.dot]}>

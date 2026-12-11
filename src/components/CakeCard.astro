@@ -6,6 +6,7 @@ import { Image } from 'astro:assets';
 import type { Cake } from '../data/cakes';
 import { cakeImage } from '../lib/cake-images';
 import { cutoutImage, hasCutout } from '../lib/cutouts';
+import { orderKindFor } from '../data/menu';
 import { cakeMessage } from '../lib/whatsapp';
 import WhatsAppButton from './WhatsAppButton.astro';
 
@@ -34,6 +35,14 @@ const cutout = hasCutout(cake.slug);
   </div>
   <div class="flex flex-1 flex-col gap-3 px-2 pt-3 pb-2">
     <Heading class="m-0 font-sans text-base leading-[1.35] font-bold text-ink">{cake.name}</Heading>
-    <WhatsAppButton message={cakeMessage(cake.name)} size="card" class="mt-auto" />
+    <!-- With JS it opens the order sheet (OrderSheet.astro); without JS it stays a wa.me link naming the cake. -->
+    <WhatsAppButton
+      message={cakeMessage(cake.name)}
+      size="card"
+      class="mt-auto"
+      data-order-sheet="cake"
+      data-order-name={cake.name}
+      data-order-kind={orderKindFor(cake.category)}
+    />
   </div>
 </article>

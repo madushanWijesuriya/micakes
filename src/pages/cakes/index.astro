@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CategoryTile from '../../components/CategoryTile.astro';
+import CustomCakePanel from '../../components/CustomCakePanel.astro';
 import PageTitle from '../../components/PageTitle.astro';
 import { CAKES_INDEX, CATEGORIES, cakesIn } from '../../data/cakes';
 ---
@@ -14,6 +15,10 @@ import { CAKES_INDEX, CATEGORIES, cakesIn } from '../../data/cakes';
   ]}
 >
   <PageTitle h1={CAKES_INDEX.h1} lede={CAKES_INDEX.intro} />
+
+  <section class="container-page mt-8">
+    <CustomCakePanel />
+  </section>
 
   <section class="container-page mt-16">
     <h2>Cake categories</h2>

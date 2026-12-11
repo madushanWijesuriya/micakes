@@ -158,8 +158,10 @@ Base unit 4px (Tailwind default scale). Layout spacing uses `1` (0.25rem), `2` (
 - The button opens the order sheet in custom mode. The thumbnail becomes a small `purple` line icon of a cake, the title is "Your custom cake", and it adds **Occasion** chips (Birthday, Kids birthday, Anniversary, Wedding or homecoming, Other) and a **Your idea** text area (300 characters max) with the hint "After WhatsApp opens, send us a photo of the design you like." The rest of the sheet is the same.
 - Message: `Hi Mi Cakes, I'd like a custom cake.` / `Occasion: …` / `Idea: …` / the normal lines / `I'll send a reference photo in this chat.` (A wa.me link carries text only, so the customer sends the photo in the chat.)
 
-**Review bubble**
-- A white chat bubble (radius 16px, bottom-left 4px) on the `lavender` page, max width 520px. Review text in `ink`, 1.0625rem; the customer name in Raleway 700 below it. Real reviews only, from the owner.
+**Reviews (Home, after "Recently made")**
+- An `h2` "What our customers say", then a grid of review cards (`auto-fit, minmax(260px, 1fr)`, gap 16px; they stack on phones).
+- Each review is a white chat bubble (radius 20px, bottom-left 6px, the only soft shadow: `0 6px 16px -10px rgba(123,68,156,.5)`, padding 18px 20px). The text is the customer's own words in `ink` 1.0625rem, with the month at the bottom right in 0.75rem `purple`. Below the bubble: a 36px `pink` circle with the first initial and the first name and area in Raleway 700, e.g. "Nadeesha, Nugegoda".
+- Real reviews only, typed out from WhatsApp with the customer's OK. Never paste screenshots (they show phone numbers and photos). The section stays hidden until there is at least one real review. `Review` JSON-LD only for those.
 
 **Footer**
 - A `plum` panel (radius 28px, padding 32–40px) inside the content width, 16px from the bottom of the page, in `on-dark` text: the business name in `white`, then location, phone and, once given, hours. Bottom padding leaves room for the floating button.

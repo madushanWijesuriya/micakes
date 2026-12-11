@@ -24,6 +24,7 @@ Astro + Tailwind (static), Vitest, Playwright, Lighthouse CI, GitHub Actions. Se
 - `docs/TASKS.md` — task queue
 - `docs/SEO-CHECKLIST.md` — SEO rules (reviewer cites by number)
 - `docs/DESIGN.md` — design system (follow it for all UI)
+- `docs/PHOTOS.md` — photo edit prompt + cutout pipeline
 
 ## Workflow
 Use `/next-task`. One task per session; owner runs `/clear` between tasks.

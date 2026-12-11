@@ -1,22 +1,24 @@
 # Design System
 
-Source: D2 pick **combo 04** (`mockups/combos/04.html`), deep plum theme, confirmed by the owner at D3 (colours may be tuned later). Every UI task follows this file; the reviewer flags any deviation as `DESIGN`. Change this file only with owner approval.
+Source: **theme v2**, approved by the owner on 2026-12-11. It builds on the D2 pick (combo 04, deep plum) and keeps its colours and fonts. What changed: the page background is lavender, content sits in white cards with rounded corners, cakes are shown as cutouts with transparent backgrounds, and the WhatsApp button is a pink pill with the WhatsApp logo. The reference is the Claude Design canvas "Mi Cakes website design" (https://claude.ai/artifact/HpEygFR7UECVwLVXPoszJT), boards HomeV2, Cakes, Flavours, Gallery and Contact, each with a mobile 390 board.
+
+Every UI task follows this file, and the reviewer flags any deviation as `DESIGN`. Change this file only with owner approval.
 
 ## Colours
 
-Only these colours. Token names are the Tailwind names T00 must create (`theme.extend.colors`).
+Only these colours. Token names are the Tailwind names in `theme.extend.colors`.
 
 | Token | Hex | Use |
 |---|---|---|
-| `plum` | `#43215A` | Headings on light, dark sections (hero, footer), button hover, active chip |
-| `purple` | `#7B449C` | Primary button, links, focus ring on light |
-| `purple-mid` | `#9C60A8` | Decoration only (icons, rules). Never body text (4.5:1 on white, too tight) |
-| `pink` | `#F6BAD8` | Button on dark sections, accents |
-| `lilac` | `#D6A8D0` | Borders (chips, review bubbles). Never text (2:1) |
-| `lavender` | `#F0E4F0` | Alternate section background |
+| `plum` | `#43215A` | Hero, page-title and footer panels; headings on light; active nav item and chip; card WhatsApp text |
+| `purple` | `#7B449C` | Links, small info lines on cards, focus ring on light |
+| `purple-mid` | `#9C60A8` | Decoration only (icons, rules). Never body text |
+| `pink` | `#F6BAD8` | **WhatsApp button** everywhere; step number circles |
+| `lilac` | `#D6A8D0` | Borders where a border is needed. Never text (2:1) |
+| `lavender` | `#F0E4F0` | **Page background**; chips not selected (on white panels); placeholder tiles |
 | `ink` | `#2A1533` | Body text on light |
 | `on-dark` | `#EEDCF3` | Body text on `plum` |
-| `white` | `#FFFFFF` | Page background, card background, headings on `plum` |
+| `white` | `#FFFFFF` | Cards, panels, nav pill, cake tiles; headings on `plum` |
 
 Checked text pairs (WCAG AA needs 4.5:1):
 
@@ -24,122 +26,159 @@ Checked text pairs (WCAG AA needs 4.5:1):
 |---|---|
 | `ink` on `white` / `lavender` | 16.8 / 13.6 |
 | `plum` on `white` / `lavender` | 13.1 / 10.6 |
-| `white` on `purple` (primary button) | 6.7 |
+| `plum` on `pink` (WhatsApp button) | 8.1 |
 | `purple` on `white` / `lavender` | 6.7 / 5.4 |
 | `on-dark` / `white` on `plum` | 10.1 / 13.1 |
-| `plum` on `pink` (button on dark) | 8.1 |
+| `white` on `plum` (active chip / nav) | 13.1 |
 
-Section rhythm (top to bottom on a page): `plum` hero, then alternate `lavender` and `white`; `plum` only for the hero and the footer. Never two sections of the same colour next to each other.
+No WhatsApp green: the owner tried it and chose pink. The WhatsApp logo marks the button.
+
+### Page layout (replaces the old section rhythm)
+- The whole page is `lavender`. There are no full-width white bands.
+- Content sits in **white cards and panels** on top of it.
+- The hero (or the page-title block) and the footer are **`plum` panels with rounded corners** inside the content width, not full-bleed bands.
 
 ## Typography
 
-- **Headings:** Young Serif, weight 400 only (the font has one weight). `h1`, `h2`, category tile labels.
-- **Body / UI:** Raleway 400, 600, 700. Matches the logo lettering. No other weights (no 300, no 900).
-- Self-host both with `@fontsource` (no Google Fonts request), `font-display: swap`, preload only the Young Serif file and Raleway 400.
+- **Headings:** Young Serif, weight 400 only (the font has one weight). `h1`, `h2`.
+- **Body / UI:** Raleway 400, 600, 700. Matches the logo lettering. No other weights.
+- Self-host both with `@fontsource` (no Google Fonts request), `font-display: swap`. Preload only the Young Serif file and Raleway 400.
 - Fallbacks: `"Young Serif", Georgia, serif` / `Raleway, system-ui, sans-serif`.
 
 | Role | Size | Line height | Notes |
 |---|---|---|---|
-| `h1` | `clamp(2.3rem, 6vw, 4.2rem)` | 1.1 | Max width 14ch. One per page |
-| `h2` | `clamp(1.7rem, 4vw, 2.5rem)` | 1.1 | Margin below 1.5rem |
-| Lede / hero text | 1.125rem | 1.6 | Max width 46ch |
+| `h1` | `clamp(2.4rem, 6vw, 3.6rem)` (Home), `clamp(2.4rem, 5vw, 3.2rem)` (other pages) | 1.1 | Max width 12–14ch. One per page |
+| `h2` | `clamp(1.8rem, 4vw, 2.4rem)` | 1.1 | Margin below 1.25–1.5rem |
+| `h3` (card titles) | 1.125–1.25rem, Raleway 700 | 1.35 | |
+| Lede | 1.0625–1.125rem | 1.6 | Max width 42–58ch |
 | Body | 1.0625rem (17px) | 1.6 | Max width 60–65ch |
-| Card title | 1rem, Raleway 700 | 1.4 | |
+| Card name | 1rem, Raleway 700 | 1.35 | |
+| Card info line | 0.8125rem, Raleway 600, `purple` | 1.45 | Icing · flavour · sizes |
 | Small / meta | 0.875rem | 1.5 | Never below 0.8125rem |
 
-Headings are `plum` on light, `white` on `plum`. Sentence case everywhere ("How ordering works", not "How Ordering Works").
+Sentence case everywhere ("How ordering works", not "How Ordering Works").
 
-## Spacing
+## Spacing and shape
 
-Base unit 4px (Tailwind default scale). Layout spacing (section padding, gaps, margins) uses only these steps; component-internal sizes written in the Components section (button and chip padding, hero strip gap and offset) are the named exceptions:
+Base unit 4px (Tailwind default scale). Layout spacing uses `1` (0.25rem), `2` (0.5rem), `3` (0.75rem), `4` (1rem), `5` (1.25rem), `6` (1.5rem), `8` (2rem), `10` (2.5rem), `12` (3rem) and `16` (4rem).
 
-| Token | Value | Use |
-|---|---|---|
-| `1` | 0.25rem | Icon gaps |
-| `2` | 0.5rem | Inside chips, button icon gap |
-| `4` | 1rem | Grid gaps, card padding, page side gutter on mobile |
-| `6` | 1.5rem | Gap between cards on desktop, h2 bottom margin |
-| `8` | 2rem | Between section intro and content |
-| `16` | 4rem | Section vertical padding (`py-16`). Exception: the hero has no top padding (photo strip sits right under the header) and `3rem` bottom |
+- Content width: `min(1120px, 100% - 2rem)`, centred. Side gutter 1rem.
+- Gap between cards: 1rem, or 0.75rem in the two-column phone grid.
+- Space between sections: 3–4rem (an `h2` gets 3rem above it inside `main`).
 
-- Content width: `min(1120px, 100% - 2rem)`, centred.
-- Radius: cards / tiles `8px`; buttons `6px`; chips and pills fully round; chat bubbles `16px` with the tail corner at `4px`.
-- Shadows: none on cards. One soft shadow only on review bubbles: `0 6px 16px -10px rgba(123,68,156,.5)`.
+| Radius | Where |
+|---|---|
+| `28px` | `plum` hero, page-title and footer panels |
+| `20px` | White cards and panels (cake cards, filter panel, info cards, step cards) |
+| `14px` | Photo tile inside a card (8px inset from the card edge) |
+| full (`999px`) | WhatsApp button, nav pill, nav items, chips, size pills, menu button |
+| `50%` | Icon dot, step number circle, close button |
+
+- Shadows: none on cards or panels. The only shadow is the cake cutout's own `drop-shadow(0 12px 12px rgba(67,33,90,.22))` (on `plum`: `0 14px 14px rgba(0,0,0,.35)`).
 
 ## Components
 
 **WhatsApp button** (the only CTA style)
-- Label always exactly "Order / Ask price on WhatsApp", with the WhatsApp glyph (20px, `aria-hidden`) before it.
-- Link `https://wa.me/<number>?text=<message>`. Per cake: `Hi Mi Cakes, I'd like to order / ask the price of: <cake name>`. Per category: `Hi Mi Cakes, I'd like to order / ask the price of a <label>`, where `<label>` is the category's singular WhatsApp label in the PRD ("birthday cake", "cupcake order"). General: `Hi Mi Cakes, I'd like to order a cake.`
-- `<number>` in international format, digits only (no `+`, spaces or dashes). `<message>` passed through `encodeURIComponent`. Build every link with one shared helper, never by hand.
-- Primary (light sections): `purple` bg, `white` text, hover `plum`. On dark sections (hero, footer): `pink` bg, `plum` text.
-- Raleway 700, padding `0.85rem 1.3rem` (card size `0.65rem 1rem`), min height 44px.
+- Label always exactly "Order / Ask price on WhatsApp". It is the same on every button, including the card ones.
+- Pill shape, `pink` background, `plum` text, Raleway 700. Before the label, a **white circle (the icon dot) with the WhatsApp logo** in `plum` (`aria-hidden`).
+- Default size: min height 48px, padding `6px 20px 6px 6px`, dot 36px, logo 22px, text 1rem.
+- Card size: min height 44px, padding `4px 12px 4px 4px`, dot 34px, logo 18px, text 0.8125rem. Full card width, text left-aligned.
+- On cards narrower than ~200px (two-column grid on a phone under 480px wide): hide the dot, padding `6px 12px`, text centred. The label is still in full.
+- Link `https://wa.me/<number>?text=<message>`, built with the shared helper in `src/lib/whatsapp.ts`, never by hand. It opens in a new tab with `rel="noopener"`.
+- Messages:
+  - Cake: `Hi Mi Cakes, I'd like to order / ask the price of: <cake name>`
+  - Cake with a flavour picked in the filter: `... of: <cake name> (<flavour, lower case>)`
+  - Plain cake: `... of: plain <flavour> cake`
+  - Flavour card: `... of: a <flavour> cake`
+  - Category: `... of a <label>`
+  - General: `Hi Mi Cakes, I'd like to order a cake.`
 - No price, ever, on or near it.
-- Floating copy (owner-approved in the T01 task list): the primary button, fixed `1rem` from the bottom-right on every page. The footer gets extra bottom padding (`6rem`) so the floating button never covers its text.
+- Floating copy: the same button, fixed `1rem` from the bottom-right on every page. The footer panel has extra bottom space so the floating button never covers its text.
+- A secondary action (only "Call +94 …" on Contact) is a pill with a 2px `plum` border, `plum` text and a transparent background. It is never pink.
 
 **Header**
-- `white`, logo `logo-long` at 42px height left, nav right (Cakes, Gallery, About, Contact), Raleway 700, `ink`.
-- Under 700px: nav hidden behind a menu button; logo stays.
+- Sits on the `lavender` page, 76px tall. Logo `logo-long` at 42px height on the left.
+- Nav on the right is a **white pill** (4px padding) holding pill links (padding 10px 18px, Raleway 700, `ink`). The current page is `plum` with `white` text and `aria-current="page"`.
+- Nav order: Home, Cakes, Flavours, Gallery, Contact. Link only to pages that exist.
+- Under 700px: the nav is hidden behind a round white 44px menu button. The logo stays.
 
-**Hero (photo strip)**
-- `plum` section, `h1` in `white`, text in `on-dark`. Top row of 5 real order photos at 3:4, 6px gaps. From 800px up, every even photo is offset down 2.5rem; under 800px no offset (keeps the CTA above the fold).
-- Mobile: strip scrolls sideways (scroll-snap, each photo 42vw). Desktop ≥800px: 5 equal columns, no scroll.
-- Below: `h1`, one short paragraph, one WhatsApp button (on-dark variant: `pink` bg, `plum` text).
+**Hero (Home)**
+- A `plum` panel (radius 28px, padding 48px 40px; 32px 24px on phones). Two columns that wrap on phones: text, then the image.
+- Text: a small pill tag (`pink` text on 18% `pink`), then the `h1` in `white`, then the lede in `on-dark`, then the WhatsApp button (default size).
+- Image: one **cake cutout** up to 420px wide, standing on a darker circle (`#5A2F75`, decoration, `aria-hidden`), with the dark cutout shadow. On phones the cutout is up to 260px wide and comes after the text, so the button stays above the fold on a 360×740 screen.
+
+**Page-title panel (Cakes, Flavours, Gallery, Contact)**
+- A `plum` panel (radius 28px, padding 40px; 32px 24px on phones). It holds the `h1` in `white` and a lede in `on-dark`, plus a WhatsApp button on Gallery and Contact.
 
 **How ordering works**
-- `lavender` section, `ol` of 3 steps. Number in a 2.4rem circle, `white` fill, 2px `plum` border, number in `plum` Raleway 700. Step title Raleway 700 1.125rem, `ink`.
+- A grid of three white step cards (radius 20px, padding 20px; `auto-fit, minmax(240px, 1fr)`). Each has a 44px `pink` circle with the number in `plum` Raleway 700, a title (Raleway 700, 1.125rem) and one line of text.
 - Fixed copy: Pick a cake → Message us on WhatsApp → Get your price.
-- 1 column on mobile, 3 columns ≥760px.
 
-**Category chips**
-- Row of pill links above a cake list. `white` bg, 2px `lilac` border, `ink` text, Raleway 700.
-- Current chip: `plum` bg and border, `white` text, `aria-current="page"` (or `"true"` for in-page filters).
-- Padding `0.45rem 1rem` (named exception to the spacing steps), min 44px tap height, gap 0.6rem between chips.
-- Wrap onto more lines; never scroll sideways.
+**Filter panel (Cakes page)**
+- A white panel (radius 20px, padding 20px) holding three labelled chip groups: **Cakes**, **Flavour** and **Icing**. Each label is 0.875rem, Raleway 700, `plum`.
+- Chips are pill `<button>`s with `aria-pressed`, min height 44px, padding `0.45rem 1rem`, gap 0.5rem. Not selected: `lavender` with `ink` text. Selected: `plum` with `white` text. They wrap onto more lines and never scroll sideways.
+- Below the panel, a live line (`aria-live="polite"`) such as "Showing 12 cakes. Every design can be made in butter."
+- With JavaScript off, the category pages still work as plain links (see PRD), and the chips fall back to links to them.
+
+**Category chips (Home, Gallery)**
+- The same pill chips as links, on a white panel (Gallery) or straight on `lavender` (Home: chips not selected are `white`).
 
 **Cake card**
-- `white` card, 8px radius, photo 3:4 on top, cake name (Raleway 700), WhatsApp button (card size) below.
+- A `white` card, radius 20px. At the top, a **1:1 white tile** (radius 14px, 8px inset) holding the cake cutout with `object-fit: contain`, 14px padding and the cutout shadow.
+- Below it: the cake name (Raleway 700); the info line in `purple` ("Buttercream · Any flavour · 500g, 750g, 1kg, 1.5kg or bigger", or with the flavour picked: "Buttercream · Chocolate · …"); then the card-size WhatsApp button, pinned to the bottom of the card.
+- Plain cakes with no photo yet show a `lavender` tile with "Photo coming: <name>" in `plum`. Never use a stock or borrowed photo.
 - No price, no "from", no size table.
-- Home "Recently made": swipe row on mobile (each card 78% wide, scroll-snap); 4-column grid ≥760px.
-- Category pages: grid `repeat(auto-fill, minmax(240px, 1fr))`, gap 1.5rem.
+- Cakes page grid: 4 columns, 2 columns under 900px.
+- Home "Recently made": 4 columns. Under 760px it becomes a swipe row (each card 78% wide, scroll-snap).
+
+**Gallery card**
+- A `white` card, radius 20px. The **original real order photo** at 3:4, `object-fit: cover`, with a `figcaption` (cake name, Raleway 700) and the card-size WhatsApp button. Gallery shows real photos, not cutouts.
+- Grid: 4 columns, 2 under 900px. Category chips above it filter the photos.
+
+**Flavour card (Flavours page)**
+- A `white` card, radius 20px. At the top, a 4:3 tile (radius 14px, 8px inset) with the **slice photo**. Until the photo exists it is a `lavender` tile with "Slice photo coming".
+- Below it: the flavour name (`h3`, 1.25rem), the owner's description, "Also sold as a plain cake" in `purple`, and the card-size WhatsApp button.
+- Grid: 3 columns, 2 under 900px, 1 under 700px.
+- Below the grid: icing cards (white, radius 20px, padding 20px; title and one line each), then a white panel of size pills (`lavender` pills, Raleway 700, min height 40px).
+
+**Info card (Contact)**
+- A `white` card, radius 20px, padding 24px. It has a small `purple` label, a big value (1.5rem, Raleway 700) and one line of text. 2 columns, 1 under 700px.
 
 **Review bubble**
-- `lavender` section. Each review is a chat bubble: `white` bg, 1px `lilac` border, 16px radius with bottom-left 4px, soft shadow, max width 520px.
-- Review text in `ink`, 1.0625rem, padding `1rem 1.2rem`; customer name in Raleway 700 `ink` below. Real reviews only, from the owner.
-
-**Category tile**
-- Link card, 8px radius, photo 3:4, category name over the bottom of the photo: Young Serif `clamp(1.1rem, 4.6vw, 1.35rem)` (1.35rem from ~470px up; smaller on phones so "Anniversary" fits a 2-column tile), `white`.
-- The label sits on a gradient scrim `linear-gradient(transparent, rgba(42,21,51,.75) 40%, rgba(42,21,51,.95))` with `3.5rem` top padding, so white text always has contrast whatever the photo.
-- 2 columns on mobile, 4 columns ≥800px, gap 1rem.
+- A white chat bubble (radius 16px, bottom-left 4px) on the `lavender` page, max width 520px. Review text in `ink`, 1.0625rem; the customer name in Raleway 700 below it. Real reviews only, from the owner.
 
 **Footer**
-- `plum` bg, `on-dark` text. Business name · city / delivery areas · hours, plus the on-dark WhatsApp button.
+- A `plum` panel (radius 28px, padding 32–40px) inside the content width, 16px from the bottom of the page, in `on-dark` text: the business name in `white`, then location, phone and, once given, hours. Bottom padding leaves room for the floating button.
+
+**WhatsApp message preview** (prototype only)
+- The canvas shows the message in a sticky `plum` panel. The real site opens WhatsApp instead and does not build this panel.
 
 **Focus**
-- Every interactive element: `3px solid` outline, offset 3px. `purple` on light, `white` on `plum`.
+- Every interactive element: a `3px solid` outline with a 3px offset, `purple` on light and `white` on `plum`.
 
-## Image ratios
+## Images
 
-Source photos are 960×1280 (3:4). Keep 3:4 by default so nothing gets cropped badly.
+Source photos are 960×1280 (3:4). There are two kinds:
 
-| Place | Ratio | `object-fit` |
-|---|---|---|
-| Hero strip photo | 3:4 | cover |
-| Cake card | 3:4 | cover |
-| Category tile | 3:4 | cover |
-| Gallery | 3:4 | cover |
-| Open Graph image | 1.91:1 (1200×630) | built per page |
-| Logo | as supplied | contain |
+| Kind | Where | Format | Ratio / fit |
+|---|---|---|---|
+| **Cake cutout** (edited with the prompt in `docs/PHOTOS.md`, transparent background) | Cake cards, Home hero, Home "Recently made" | WebP with alpha | Shown in a 1:1 tile with `contain`, plus the cutout shadow |
+| **Real photo** (original, untouched apart from the crop) | Gallery | WebP | 3:4, `cover` |
+| **Slice photo** (one per flavour) | Flavours cards, plain-cake cards | WebP | 4:3 (Flavours) or 1:1 (cards), `cover` |
+| Open Graph image | — | — | 1.91:1 (1200×630), built per page |
+| Logo | Header | as supplied | `contain` |
 
-- Always Astro `<Image>`, WebP/AVIF, width and height set (SEO #11). Hero images `loading="eager"` and `fetchpriority="high"` on the first two only; everything else lazy.
-- Every image, hero strip included, has alt text describing the cake ("Two-tier white cake with red and white roses") (SEO #3). No empty alt on cake photos.
-- Rename photos to keyword-based names before use (`two-tier-rose-cake.jpeg`, not `cake-12.jpeg`) (SEO #3). Keyword wording comes from the owner's target keywords.
+- Cutouts are processed by the photo script (`npm run photos`, task T12): it makes the cake fully opaque, removes faint haze, trims to the cake, centres it on a square canvas with the same margin, and exports WebP. Never hand-edit a cutout's file size or crop.
+- Always use Astro `<Image>`, WebP/AVIF, with width and height set (SEO #11). The Home hero cutout gets `loading="eager"` and `fetchpriority="high"`. Everything else loads lazily.
+- Every image has alt text describing the cake ("Two-tier white cake with red and white roses") (SEO #3). No empty alt on cake photos.
+- Keyword-based file names (`two-tier-rose-homecoming-cake.webp`) (SEO #3).
+- Never use stock, AI-invented or borrowed photos of cakes Mi Cakes did not make.
 
 ## Mobile rules
 
-- Design at 360px first, then scale up. Breakpoints: 700px (header nav), 760px (steps, cake grid), 800px (hero strip, category tiles).
-- Side gutter 1rem. No horizontal page scroll, ever; only the hero strip and the "Recently made" row scroll sideways, and both use scroll-snap.
-- Tap targets at least 44×44px; at least 8px between adjacent targets.
+- Design at 360px first, then scale up. Breakpoints: 480px (card button without its dot), 700px (header nav, one-column cards), 760px (Home swipe row), 900px (2-column grids).
+- No horizontal page scroll, ever. Only the Home "Recently made" row scrolls sideways, with scroll-snap.
+- Tap targets at least 44×44px, with at least 8px between neighbouring targets.
 - The first WhatsApp button must be visible without scrolling on a 360×740 screen.
-- Body text never under 1rem on mobile. Only small/meta text (captions, footer details) may go down to 0.875rem.
+- Body text never under 1rem on phones. Only small/meta text and card info lines may go down to 0.8125rem.
 - Animations: none required. Any motion must stop under `prefers-reduced-motion: reduce`.

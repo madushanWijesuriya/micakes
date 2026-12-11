@@ -105,7 +105,8 @@ Base unit 4px (Tailwind default scale). Layout spacing uses `1` (0.25rem), `2` (
 **Hero (Home)**
 - A `plum` panel (radius 28px, padding 48px 40px; 32px 24px on phones). Two columns that wrap on phones: text, then the image.
 - Text: a small pill tag (`pink` text on 18% `pink`), then the `h1` in `white`, then the lede in `on-dark`, then the WhatsApp button (default size).
-- Image: one **cake cutout** up to 420px wide, standing on a darker circle (`#5A2F75`, decoration, `aria-hidden`), with the dark cutout shadow. On phones the cutout is up to 260px wide and comes after the text, so the button stays above the fold on a 360×740 screen.
+- Image: a **slideshow of 5 cake cutouts** (owner, 2026-12-12). They cross-fade (0.8s) every 4s inside a fixed box (1:1.05, up to 420px wide, 260px on phones), so the layout never moves. Below the box sit 5 dot buttons (28px tap area; the current dot is an 18px pink pill) and a 36px pause/play button. Picking a dot stops autoplay. Under `prefers-reduced-motion: reduce` it starts paused and has no fade. Only the first image loads eagerly; the other four load after the page has loaded. Hidden slides get `aria-hidden`. Slides now: pink butterfly, unicorn, My Love, Birthday Queen, purple stars.
+- (Before 2026-12-12: one **cake cutout** up to 420px wide, standing on a darker circle (`#5A2F75`, decoration, `aria-hidden`), with the dark cutout shadow.) On phones the cutout is up to 260px wide and comes after the text, so the button stays above the fold on a 360×740 screen.
 
 **Page-title panel (Cakes, Flavours, Gallery, Contact)**
 - A `plum` panel (radius 28px, padding 40px; 32px 24px on phones). It holds the `h1` in `white` and a lede in `on-dark`, plus a WhatsApp button on Gallery and Contact.

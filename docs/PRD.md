@@ -15,6 +15,7 @@ A cake catalogue that builds trust and gets found on Google. Most orders today c
 ## Ordering (owner, 2026-12-12)
 - Orders need **at least 4 days notice**.
 - **Delivery** across Colombo District, or **pickup in Nugegoda** (the exact pickup place is given on WhatsApp, not on the site).
+- **Custom cakes:** from "Plan a custom cake" on the Cakes page the customer picks an occasion and describes their idea, then sends a reference photo in the WhatsApp chat. The custom notice period (4 days, or longer) is still to be confirmed with the owner.
 - Before WhatsApp opens, an order sheet asks for the flavour, size, date, message on the cake, and delivery or pickup. Only the cake is required; every other field is optional. Nothing is stored: the answers only go into the WhatsApp message.
 
 ## User journey

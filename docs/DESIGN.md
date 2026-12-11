@@ -152,6 +152,11 @@ Base unit 4px (Tailwind default scale). Layout spacing uses `1` (0.25rem), `2` (
 - Labels are 0.875rem Raleway 700 `plum`. Fields have min height 48px, a 2px `lilac` border and radius 14px. Chips are the same as the filter chips. Focus outline as below.
 - Message lines: `<greeting> <cake>` / `Flavour: …` / `Size: …` / `Date: 20 Dec 2026` / `Message on cake: "…"` / `Delivery to: …` or `Pickup from Nugegoda`. Leave out any line that is empty.
 
+**Custom cake** (Cakes page, above the grid; also reachable from the empty state)
+- A white panel (radius 20px): "Can't find it? Tell us your idea" (Raleway 700, `plum`) with one line under it, and a secondary pill button "Plan a custom cake" (2px `plum` border, `plum` text, white).
+- The button opens the order sheet in custom mode. The thumbnail becomes a small `purple` line icon of a cake, the title is "Your custom cake", and it adds **Occasion** chips (Birthday, Kids birthday, Anniversary, Wedding or homecoming, Other) and a **Your idea** text area (300 characters max) with the hint "After WhatsApp opens, send us a photo of the design you like." The rest of the sheet is the same.
+- Message: `Hi Mi Cakes, I'd like a custom cake.` / `Occasion: …` / `Idea: …` / the normal lines / `I'll send a reference photo in this chat.` (A wa.me link carries text only, so the customer sends the photo in the chat.)
+
 **Review bubble**
 - A white chat bubble (radius 16px, bottom-left 4px) on the `lavender` page, max width 520px. Review text in `ink`, 1.0625rem; the customer name in Raleway 700 below it. Real reviews only, from the owner.
 

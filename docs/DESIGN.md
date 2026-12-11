@@ -97,7 +97,7 @@ Base unit 4px (Tailwind default scale). Layout spacing uses `1` (0.25rem), `2` (
 - A secondary action (only "Call +94 …" on Contact) is a pill with a 2px `plum` border, `plum` text and a transparent background. It is never pink.
 
 **Header**
-- Sits on the `lavender` page, 76px tall. Logo `assets/raw/logo/logo-long-trimmed.png` at **56px** height on the left. The original `logo-long.png` has wide empty margins, so at 42px the name looked tiny; always use the trimmed file.
+- Sits on the `lavender` page, 76px tall. Brand on the left, as a link home: the **logo mark** (`assets/raw/logo/logo-mark.png`, the butterfly and cake slice) at 52px high, then **"Mi Cakes" as live text** in Raleway 1.6rem ("Mi" 700 in `purple`, "Cakes" 400 in `purple-mid`, which is allowed here because it is large text at 3.7:1 on `lavender`), and under it the tagline "Bringing Your Imaginations to Life" in 0.75rem Raleway 600 `purple`, hidden under 480px. The text inside the logo image is too small to read at header size, so it is rebuilt as text, which also keeps it sharp and readable by screen readers. Owner to confirm the colours.
 - Nav on the right is a **white pill** (4px padding) holding pill links (padding 10px 18px, Raleway 700, `ink`). The current page is `plum` with `white` text and `aria-current="page"`.
 - Nav order: Home, Cakes, Flavours, Gallery, Contact. Link only to pages that exist.
 - Under 700px: the nav is hidden behind a round white 44px menu button. The logo stays.

@@ -12,6 +12,11 @@ A cake catalogue that builds trust and gets found on Google. Most orders today c
 
 - Customers pick a cake by **kind**, **flavour** and **icing** (owner, 2026-12-11). Any design can be made in any flavour and size. The flavour the customer picks goes into the WhatsApp message.
 
+## Ordering (owner, 2026-12-12)
+- Orders need **at least 4 days notice**.
+- **Delivery** across Colombo District, or **pickup in Nugegoda** (the exact pickup place is given on WhatsApp, not on the site).
+- Before WhatsApp opens, an order sheet asks for the flavour, size, date, message on the cake, and delivery or pickup. Only the cake is required; every other field is optional. Nothing is stored: the answers only go into the WhatsApp message.
+
 ## User journey
 Open link → browse cakes (filter by kind, flavour, icing) → tap WhatsApp CTA → chat. Max 3 clicks. Mobile-first (most visitors arrive from WhatsApp/Instagram on a phone).
 

@@ -145,6 +145,13 @@ Base unit 4px (Tailwind default scale). Layout spacing uses `1` (0.25rem), `2` (
 **Info card (Contact)**
 - A `white` card, radius 20px, padding 24px. It has a small `purple` label, a big value (1.5rem, Raleway 700) and one line of text. 2 columns, 1 under 700px.
 
+**Order sheet** (opens from any card's WhatsApp button)
+- A dialog (`role="dialog"`, `aria-modal`, labelled by the cake name) on a 55% `ink` backdrop. On phones it is a bottom sheet (top corners 24px, max height 92vh, scrolls); from 700px up it is a centred card (radius 24px, max width 560px).
+- From the top: a 72px thumbnail with the cake name and a round 44px close button; **Flavour** chips (hidden for plain cakes); **Size** chips (500g, 750g, 1kg, 1.5kg, Bigger; cupcakes: Single, Box of 12, Box of 24; bento: 250g); **date** input with `min` set to today + 4 days and the hint "Please order at least 4 days ahead" (an earlier date shows a polite note and is not blocked); **message on the cake** (text, 40 characters max, optional); **Delivery / Pickup in Nugegoda** chips, where Delivery reveals an area field.
+- A `lavender` box shows the live WhatsApp message, then the default-size WhatsApp button, then the note "Only the cake is needed. We will ask about anything you leave out."
+- Labels are 0.875rem Raleway 700 `plum`. Fields have min height 48px, a 2px `lilac` border and radius 14px. Chips are the same as the filter chips. Focus outline as below.
+- Message lines: `<greeting> <cake>` / `Flavour: …` / `Size: …` / `Date: 20 Dec 2026` / `Message on cake: "…"` / `Delivery to: …` or `Pickup from Nugegoda`. Leave out any line that is empty.
+
 **Review bubble**
 - A white chat bubble (radius 16px, bottom-left 4px) on the `lavender` page, max width 520px. Review text in `ink`, 1.0625rem; the customer name in Raleway 700 below it. Real reviews only, from the owner.
 

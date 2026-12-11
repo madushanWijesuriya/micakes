@@ -65,7 +65,7 @@ v2, from the owner's WhatsApp Business catalogue (about 55 items), agreed on 202
 
 ## Flavours, icing and sizes
 - **Flavours:** Chocolate, Butter, Chocolate ganache, Ribbon, Sponge, Fresh fruit (pineapple has been made; mango and strawberry are possible). Any design can be made in any flavour, and all of them are also sold plain.
-- **Icing:** Buttercream, Fondant, Light icing. Light icing (a thin layer of cream) works with any flavour. Each cake design is tagged with its icing by the owner (T13), because a fondant design differs from a buttercream one.
+- **Icing:** Buttercream, Fondant, Ganache, Light icing. Ganache (a glossy chocolate coating, as on the "Happy Birthday DAD" cake) was added on 2026-12-12. Light icing (a thin layer of cream) works with any flavour. Each cake design is tagged with its icing by the owner (T13), because a fondant design differs from a buttercream one.
 - **Sizes:** 500g, 750g, 1kg, 1.5kg, or bigger on request. Bento is 250g. Cupcakes come in boxes of 12 or 24. Sizes are shown as text, never with a price, and there is no size filter.
 - Never say "healthy" (it would be a health claim). Describe what is true instead: "fresh pineapple", "light icing".
 - Not offered yet (owner to decide later): red velvet, black forest, coffee, love cake, rich cake and other ideas from the 2026-12-11 list. A new item goes on the site only after the owner has made it and photographed it.

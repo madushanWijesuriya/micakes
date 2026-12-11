@@ -97,7 +97,7 @@ Base unit 4px (Tailwind default scale). Layout spacing uses `1` (0.25rem), `2` (
 - A secondary action (only "Call +94 …" on Contact) is a pill with a 2px `plum` border, `plum` text and a transparent background. It is never pink.
 
 **Header**
-- Sits on the `lavender` page, 76px tall. Logo `logo-long` at 42px height on the left.
+- Sits on the `lavender` page, 76px tall. Logo `assets/raw/logo/logo-long-trimmed.png` at **56px** height on the left. The original `logo-long.png` has wide empty margins, so at 42px the name looked tiny; always use the trimmed file.
 - Nav on the right is a **white pill** (4px padding) holding pill links (padding 10px 18px, Raleway 700, `ink`). The current page is `plum` with `white` text and `aria-current="page"`.
 - Nav order: Home, Cakes, Flavours, Gallery, Contact. Link only to pages that exist.
 - Under 700px: the nav is hidden behind a round white 44px menu button. The logo stays.

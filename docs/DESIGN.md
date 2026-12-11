@@ -125,6 +125,7 @@ Base unit 4px (Tailwind default scale). Layout spacing uses `1` (0.25rem), `2` (
 
 **Cake card**
 - A `white` card, radius 20px. At the top, a **1:1 white tile** (radius 14px, 8px inset) holding the cake cutout with `object-fit: contain`, 14px padding and the cutout shadow.
+- The tile is a fixed square: `position: relative; overflow: hidden; aspect-ratio: 1/1`, with the image absolutely positioned inside it. A tall cutout must never stretch the tile, so every card in a row has its photo, name and button at the same height. (A plain `aspect-ratio` box grows with its content; this was a real bug in the prototype.)
 - Below it: the cake name (Raleway 700); the info line in `purple` ("Buttercream · Any flavour · 500g, 750g, 1kg, 1.5kg or bigger", or with the flavour picked: "Buttercream · Chocolate · …"); then the card-size WhatsApp button, pinned to the bottom of the card.
 - Plain cakes with no photo yet show a `lavender` tile with "Photo coming: <name>" in `plum`. Never use a stock or borrowed photo.
 - No price, no "from", no size table.

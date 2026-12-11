@@ -1,5 +1,6 @@
 ---
 description: Pick the next unchecked task from docs/TASKS.md and run the build → QA → review → commit loop
+model: sonnet
 ---
 
 Run exactly one task from `docs/TASKS.md`, following these steps in order. Talk to the owner in Singlish (romanized Sinhala, English letters only).

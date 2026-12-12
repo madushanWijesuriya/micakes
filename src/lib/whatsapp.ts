@@ -1,6 +1,11 @@
 /** The only CTA label on the site (DESIGN.md: WhatsApp button). */
 export const CTA_LABEL = 'Order / Ask price on WhatsApp';
 
+/** Accessible name of a button that names its cake. The visible label stays first, so it is inside the name (WCAG 2.5.3). */
+export function ctaName(cakeName: string): string {
+  return `${CTA_LABEL}: ${cakeName}`;
+}
+
 const GREETING = 'Hi Mi Cakes,';
 
 /** Build a wa.me link. `number` is international format, digits only. */

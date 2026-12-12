@@ -42,7 +42,12 @@ const chip =
     </div>
   </div>
 
-  <p data-filter-result aria-live="polite" class="mt-4 mb-0 font-bold text-plum">{resultLine(cakes.length, '')}</p>
+  <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
+    <p data-filter-result aria-live="polite" class="m-0 font-bold text-plum">{resultLine(cakes.length, '')}</p>
+    <button type="button" data-filter-clear data-filter-clear-all hidden class="inline-flex min-h-11 items-center font-bold text-purple underline underline-offset-4">
+      Clear all
+    </button>
+  </div>
 
   <div data-filter-empty hidden class="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-[20px] bg-white p-5">
     <div class="min-w-0 flex-[1_1_280px]">
@@ -89,6 +94,7 @@ const chip =
     const cards = [...root.querySelectorAll<HTMLElement>('[data-filter-card]')];
     const result = root.querySelector<HTMLElement>('[data-filter-result]')!;
     const empty = root.querySelector<HTMLElement>('[data-filter-empty]')!;
+    const clearAll = root.querySelector<HTMLElement>('[data-filter-clear-all]')!;
 
     root.querySelector<HTMLElement>('[data-filters-nojs]')!.hidden = true;
     root.querySelector<HTMLElement>('[data-filters-js]')!.hidden = false;
@@ -126,6 +132,7 @@ const chip =
 
       result.textContent = resultLine(count, flavourName);
       empty.hidden = count > 0;
+      clearAll.hidden = !(filters.cat || filters.flavour || filters.icing);
       history.replaceState(null, '', `${location.pathname}${filtersQuery(filters)}`);
     };
 
@@ -139,6 +146,7 @@ const chip =
       } else if (target.closest('[data-filter-clear]')) {
         filters = { cat: '', flavour: '', icing: '' };
         render();
+        // The button that was pressed is gone now (hidden), so focus goes back to the first chip.
         root.querySelector<HTMLElement>('[data-filter]')?.focus();
       }
     });

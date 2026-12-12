@@ -84,3 +84,12 @@ choice for the owner adds it here. Strike an item out once the owner has confirm
 - **Copy by Claude:** "Pickup in Nugegoda is also possible", "Made to order in Nugegoda."
 - **Send if you want them in the footer:** Facebook / Instagram / TikTok links (none are on the site yet), and
   opening hours (T08).
+
+## UX quick wins, T28 (2026-12-13)
+- **Copy by Claude, please check:** order sheet "When do you need your cake?", "What should we write on the cake?",
+  "Your order is confirmed on WhatsApp."; Home hero line "Order at least 4 days ahead · Delivery across Colombo
+  District · Pickup in Nugegoda" and button "Browse cakes"; "Clear all" on /cakes/.
+- **Info line now shortened:** "Buttercream · Any flavour · 500g+". Cupcakes read "Single+" (single, box of 12, box
+  of 24) and bento cakes "250g" (one size). Tell Claude if you want different wording for cupcakes.
+- **/cakes/ order changed:** the custom cake panel is now under the cake grid; "Plan a custom cake" stays as a small
+  link at the top.

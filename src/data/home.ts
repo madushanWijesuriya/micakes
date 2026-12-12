@@ -8,6 +8,8 @@ export const HOME = {
   heroTag: 'Homemade in Nugegoda',
   h1: 'Homemade cakes from Nugegoda',
   lede: 'Bringing your imaginations to life: birthday, wedding and custom design cakes, made to order and delivered across Colombo District.',
+  /** Facts from the PRD "Ordering" section only. */
+  heroFacts: 'Order at least 4 days ahead · Delivery across Colombo District · Pickup in Nugegoda',
   recentIntro:
     'Looking for a cake near me? Mi Cakes bakes in Nugegoda, with cake delivery to Maharagama and across Colombo District. Every design can be changed for you.',
 };

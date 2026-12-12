@@ -5,7 +5,7 @@ import { parse } from 'node-html-parser';
 import { describe, expect, it } from 'vitest';
 import { FLAVOURS, ICINGS } from '../../src/data/menu';
 import { FLAVOUR_CARDS } from '../../src/data/flavours';
-import { CTA_LABEL, flavourCardMessage } from '../../src/lib/whatsapp';
+import { CTA_LABEL, ctaName, flavourCardMessage } from '../../src/lib/whatsapp';
 
 const root = parse(readFileSync(join(process.cwd(), 'dist/flavours/index.html'), 'utf8'));
 const ld = root
@@ -31,6 +31,7 @@ describe('/flavours/', () => {
     cards.forEach((card, i) => {
       const a = card.querySelector('a[href^="https://wa.me/"]')!;
       expect(a.textContent.trim()).toBe(CTA_LABEL);
+      expect(a.getAttribute('aria-label')).toBe(ctaName(`${FLAVOURS[i]} cake`));
       expect(new URL(a.getAttribute('href')!).searchParams.get('text')).toBe(flavourCardMessage(FLAVOURS[i]));
       expect(a.getAttribute('data-order-flavour')).toBe(FLAVOURS[i]);
       expect(card.textContent).toContain('Also sold as a normal cake');

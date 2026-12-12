@@ -5,7 +5,7 @@ import { parse } from 'node-html-parser';
 import { describe, expect, it } from 'vitest';
 import { SHOWN_CATEGORIES, cakes } from '../../src/data/cakes';
 import { FLAVOURS, OCCASIONS, orderKindFor, sizesFor } from '../../src/data/menu';
-import { cakeMessage, plainCakeMessage } from '../../src/lib/whatsapp';
+import { cakeMessage, ctaName, plainCakeMessage } from '../../src/lib/whatsapp';
 
 const DIST = join(process.cwd(), 'dist');
 const load = (path: string) => parse(readFileSync(join(DIST, path, 'index.html'), 'utf8'));
@@ -24,6 +24,14 @@ describe.each(['/', ...SHOWN_CATEGORIES.map((c) => `/cakes/${c.slug}/`)])('%s ca
       expect(a?.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/\d+\?text=/);
       const flavour = a?.getAttribute('data-order-flavour');
       expect(waText(a!.getAttribute('href')!)).toBe(flavour ? plainCakeMessage(flavour) : cakeMessage(name));
+    }
+  });
+
+  it('keep the visible label but name the cake in the accessible name (T28)', () => {
+    for (const card of root.querySelectorAll('[data-cake]')) {
+      const a = card.querySelector('a[data-order-sheet="cake"]')!;
+      expect(a.textContent.trim()).toBe('Order / Ask price on WhatsApp');
+      expect(a.getAttribute('aria-label'), card.getAttribute('data-cake') ?? '').toBe(ctaName(a.getAttribute('data-order-name')!));
     }
   });
 
@@ -70,9 +78,34 @@ describe('order sheet dialog', () => {
     expect(dialog.querySelector('#order-idea')?.getAttribute('maxlength')).toBe('300');
   });
 
-  it('shows the 4-day hint and the "only the cake" note', () => {
+  it('shows the 4-day hint', () => {
     expect(dialog.textContent).toContain('Please order at least 4 days ahead');
-    expect(dialog.textContent).toContain('Only the cake is needed. We will ask about anything you leave out.');
+  });
+
+  it('puts the "only the cake" note right under the title, before any field (T28)', () => {
+    const note = 'Only the cake is needed. We will ask about anything you leave out.';
+    const text = dialog.textContent.replace(/\s+/g, ' ');
+    expect(text.split(note)).toHaveLength(2); // once, not repeated at the bottom
+    expect(text.indexOf(note)).toBeGreaterThan(text.indexOf('Order a cake'));
+    expect(text.indexOf(note)).toBeLessThan(text.indexOf('Flavour'));
+    expect(text.indexOf(note)).toBeLessThan(text.indexOf('Your idea'));
+  });
+
+  it('asks for the date and the cake message in plain words (T28)', () => {
+    expect(dialog.querySelector('label[for="order-date"]')?.textContent.trim()).toBe('When do you need your cake?');
+    expect(dialog.querySelector('label[for="order-cake-message"]')?.textContent.trim()).toBe('What should we write on the cake?');
+  });
+
+  it('says the order is confirmed on WhatsApp, next to a sticky send button (T28)', () => {
+    const send = dialog.querySelector('[data-order-send]')!;
+    const footer = send.closest('[data-order-footer]')!;
+    expect(footer).not.toBeNull();
+    expect(footer.textContent).toContain('Your order is confirmed on WhatsApp.');
+    const classes = footer.getAttribute('class')?.split(/\s+/) ?? [];
+    expect(classes).toContain('sticky');
+    expect(classes).toContain('bottom-0');
+    // The footer is a direct child of the dialog, so it sticks to the scrolling sheet itself.
+    expect(footer.parentNode).toBe(dialog);
   });
 
   it('has no form that could post the answers anywhere', () => {
@@ -83,8 +116,20 @@ describe('order sheet dialog', () => {
 describe('/cakes/ custom cake panel', () => {
   const root = load('/cakes/');
 
+  it('comes after the cake grid, with a compact link to it near the top (T28)', () => {
+    const main = root.querySelector('main')!;
+    const html = main.innerHTML;
+    const panel = main.querySelector('#custom-cake')!;
+    expect(panel).not.toBeNull();
+    expect(html.indexOf('id="custom-cake"')).toBeGreaterThan(html.lastIndexOf('data-filter-card'));
+    const link = main.querySelector('a[data-order-sheet="custom"]')!;
+    expect(link.textContent.trim()).toBe('Plan a custom cake');
+    expect(link.getAttribute('href')).toBe('#custom-cake');
+    expect(html.indexOf('data-order-sheet="custom"')).toBeLessThan(html.indexOf('data-cake-filters'));
+  });
+
   it('has "Plan a custom cake" opening the sheet in custom mode', () => {
-    const button = root.querySelector('main button[data-order-sheet="custom"]');
+    const button = root.querySelector('#custom-cake button[data-order-sheet="custom"]');
     expect(button?.textContent.trim()).toBe('Plan a custom cake');
     expect(root.querySelector('main')?.textContent).toContain("Can't find it? Tell us your idea");
   });

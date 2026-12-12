@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { parse } from 'node-html-parser';
 import { describe, expect, it } from 'vitest';
 import { cakes as allCakes } from '../../src/data/cakes';
-import { CTA_LABEL, cakeMessage } from '../../src/lib/whatsapp';
+import { CTA_LABEL, cakeMessage, ctaName } from '../../src/lib/whatsapp';
 
 /** Real order photos only: plain cakes still waiting for a photo are left out. */
 const cakes = allCakes.filter((c) => c.photo);
@@ -30,6 +30,7 @@ describe('/gallery/', () => {
     items.forEach((item, i) => {
       const a = item.querySelector('a[href^="https://wa.me/"]')!;
       expect(a.textContent.trim()).toBe(CTA_LABEL);
+      expect(a.getAttribute('aria-label')).toBe(ctaName(cakes[i].name));
       expect(new URL(a.getAttribute('href')!).searchParams.get('text')).toBe(cakeMessage(cakes[i].name));
     });
   });

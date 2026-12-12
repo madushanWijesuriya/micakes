@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   CTA_LABEL,
   cakeMessage,
+  ctaName,
   customOrderMessage,
   flavourCardMessage,
   formatOrderDate,
@@ -159,5 +160,12 @@ describe('order dates', () => {
   it('sets the earliest date to today + 4 days, across month ends', () => {
     expect(minOrderDate(new Date(2026, 11, 12))).toBe('2026-12-16');
     expect(minOrderDate(new Date(2026, 11, 30))).toBe('2027-01-03');
+  });
+});
+
+describe('ctaName (T28)', () => {
+  it('keeps the visible label first and adds the cake name', () => {
+    expect(ctaName('Pink butterfly birthday cake')).toBe('Order / Ask price on WhatsApp: Pink butterfly birthday cake');
+    expect(ctaName('X').startsWith(CTA_LABEL)).toBe(true);
   });
 });

@@ -52,17 +52,15 @@ export function cakeMatches(cake: Filterable, filters: Filters): boolean {
   return true;
 }
 
-/** `500g, 750g, 1kg, 1.5kg or bigger`; `Single, box of 12 or box of 24`. */
-export function sizesText(list: readonly string[]): string {
-  const sizes = list.map((s, i) => (i === 0 ? s : s.charAt(0).toLowerCase() + s.slice(1)));
-  if (sizes.length === 1) return sizes[0];
-  return `${sizes.slice(0, -1).join(', ')} or ${sizes[sizes.length - 1]}`;
+/** `500g+` for a range of sizes (the smallest one, then "+"); a single size stays as it is: `250g`. */
+export function sizeHint(list: readonly string[]): string {
+  return list.length === 1 ? list[0] : `${list[0]}+`;
 }
 
-/** Card info line: `Buttercream · Any flavour · 500g, …`. A plain cake always shows its own flavour. */
+/** Card info line: `Buttercream · Any flavour · 500g+`. A plain cake always shows its own flavour. */
 export function infoLine(cake: Filterable, pickedFlavour = ''): string {
   const flavour = cake.flavour ?? (pickedFlavour || 'Any flavour');
-  return `${cake.icing} · ${flavour} · ${sizesText(cake.sizes ?? sizesFor(orderKindFor(cake.category)))}`;
+  return `${cake.icing} · ${flavour} · ${sizeHint(cake.sizes ?? sizesFor(orderKindFor(cake.category)))}`;
 }
 
 /** The live line under the filter panel. */

@@ -14,13 +14,20 @@ import { CAKES_INDEX } from '../../data/cakes';
     { name: 'Cakes', path: '/cakes/' },
   ]}
 >
-  <PageTitle h1={CAKES_INDEX.h1} lede={CAKES_INDEX.intro} />
-
-  <section class="container-page mt-8">
-    <CustomCakePanel />
-  </section>
+  <PageTitle h1={CAKES_INDEX.h1} lede={CAKES_INDEX.intro}>
+    <!-- Compact way in to the custom cake panel (below the grid). With JS it opens the sheet; without, it jumps to the panel. -->
+    <a
+      href="#custom-cake"
+      data-order-sheet="custom"
+      class="inline-flex min-h-11 items-center font-bold text-white underline underline-offset-4">Plan a custom cake</a
+    >
+  </PageTitle>
 
   <section class="container-page mt-8">
     <CakeFilters />
+  </section>
+
+  <section id="custom-cake" class="container-page mt-8 scroll-mt-4">
+    <CustomCakePanel />
   </section>
 </BaseLayout>

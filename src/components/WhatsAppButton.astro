@@ -1,19 +1,21 @@
 ---
 // DESIGN.md "WhatsApp button": the only CTA style. Pink pill, plum text, WhatsApp logo in a white icon dot.
 import { business } from '../data/business';
-import { CTA_LABEL, generalMessage, whatsappLink } from '../lib/whatsapp';
+import { CTA_LABEL, ctaName, generalMessage, whatsappLink } from '../lib/whatsapp';
 
 interface Props {
   /** Pre-filled message; build it with cakeMessage / categoryMessage. Defaults to the general one. */
   message?: string;
   /** default: 48px; card: 44px, full card width, no dot under 480px. */
   size?: 'default' | 'card';
+  /** The cake this button is for. The label stays the same; the accessible name adds the cake (ctaName). */
+  cakeName?: string;
   class?: string;
   /** data-* hooks, e.g. `data-order-sheet` to open the order sheet. */
   [data: `data-${string}`]: string | undefined;
 }
 
-const { message = generalMessage(), size = 'default', class: extra = '', ...data } = Astro.props;
+const { message = generalMessage(), size = 'default', cakeName, class: extra = '', ...data } = Astro.props;
 if (!business.whatsapp) throw new Error('business.whatsapp is not set');
 const href = whatsappLink(business.whatsapp, message);
 
@@ -35,6 +37,7 @@ const look = {
   href={href}
   target="_blank"
   rel="noopener"
+  aria-label={cakeName ? ctaName(cakeName) : undefined}
   {...data}
   class:list={['items-center rounded-full bg-pink leading-tight font-bold text-plum no-underline', look.link, extra]}
 >

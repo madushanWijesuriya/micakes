@@ -14,13 +14,14 @@ import WhatsAppButton from './WhatsAppButton.astro';
   <button
     type="button"
     data-order-sheet="custom"
+    data-custom-panel-button
     class="inline-flex min-h-12 items-center rounded-full border-2 border-plum bg-white px-5 font-bold text-plum"
   >
     Plan a custom cake
   </button>
   <noscript>
     <style>
-      [data-order-sheet='custom'] {
+      [data-custom-panel-button] {
         display: none;
       }
     </style>

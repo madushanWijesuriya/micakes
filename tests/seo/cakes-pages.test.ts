@@ -51,6 +51,12 @@ describe('/cakes/', () => {
     }
   });
 
+  it('has a "Clear all" button that starts hidden, for when a filter is active (T28)', () => {
+    const clear = root.querySelector('[data-cake-filters] button[data-filter-clear-all]')!;
+    expect(clear.textContent.trim()).toBe('Clear all');
+    expect(clear.hasAttribute('hidden')).toBe(true);
+  });
+
   it('has the filter panel: Cakes, Flavour and Icing chips with aria-pressed, and a live result line', () => {
     const panel = root.querySelector('[data-cake-filters]')!;
     const chips = (key: string) => panel.querySelectorAll(`button[data-filter="${key}"]`);

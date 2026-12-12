@@ -9,6 +9,7 @@
 //                              (plain cakes, Flavours cards): the Flavour chips are hidden.
 //   data-order-sheet="custom"  "Plan a custom cake": occasion and idea, then the same fields.
 // Nothing is stored or sent anywhere: the answers only go into the wa.me link.
+// The send button sits in a sticky footer ([data-order-footer]) so it is always in view.
 import { FLAVOURS, IDEA_MAX, MESSAGE_ON_CAKE_MAX, OCCASIONS, sizesFor } from '../data/menu';
 import WhatsAppButton from './WhatsAppButton.astro';
 
@@ -51,6 +52,8 @@ const hint = 'mt-1 text-sm text-ink';
       </button>
     </div>
 
+    <p class="-mt-2 mb-0 text-sm text-ink">Only the cake is needed. We will ask about anything you leave out.</p>
+
     <div data-order-custom-only hidden class="flex flex-col gap-5">
       <div role="group" aria-labelledby="order-occasion-label">
         <p id="order-occasion-label" class={label}>Occasion</p>
@@ -89,14 +92,14 @@ const hint = 'mt-1 text-sm text-ink';
     }
 
     <div>
-      <label for="order-date" class={label}>Date</label>
+      <label for="order-date" class={label}>When do you need your cake?</label>
       <input id="order-date" type="date" data-order-field="date" aria-describedby="order-date-hint order-date-note" class={field} />
       <p id="order-date-hint" class={hint}>Please order at least 4 days ahead</p>
       <p id="order-date-note" data-order-date-note aria-live="polite" class="mt-1 text-sm font-bold text-plum"></p>
     </div>
 
     <div>
-      <label for="order-cake-message" class={label}>Message on the cake</label>
+      <label for="order-cake-message" class={label}>What should we write on the cake?</label>
       <input id="order-cake-message" type="text" data-order-field="messageOnCake" maxlength={MESSAGE_ON_CAKE_MAX} class={field} />
     </div>
 
@@ -117,10 +120,12 @@ const hint = 'mt-1 text-sm text-ink';
       <p data-order-preview class="m-0 rounded-[14px] bg-lavender p-4 break-words whitespace-pre-line text-ink"></p>
     </div>
 
-    <div>
-      <WhatsAppButton data-order-send />
-      <p class="mt-3 text-sm text-ink">Only the cake is needed. We will ask about anything you leave out.</p>
-    </div>
+  </div>
+
+  <!-- Sticky: the send button stays in view while the sheet scrolls on a phone. -->
+  <div data-order-footer class="sticky bottom-0 flex flex-col gap-2 border-t border-lilac bg-white px-5 py-3 min-[700px]:px-6">
+    <WhatsAppButton data-order-send />
+    <p class="m-0 text-sm text-ink">Your order is confirmed on WhatsApp.</p>
   </div>
 </dialog>
 

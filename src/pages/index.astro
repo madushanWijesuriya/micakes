@@ -17,7 +17,15 @@ import { HOME, heroSlides, recentCakes } from '../data/home';
         <p class="mb-3 inline-block rounded-full bg-pink/18 px-[14px] py-[6px] text-sm font-bold text-pink">{HOME.heroTag}</p>
         <h1 class="h1-home">{HOME.h1}</h1>
         <p class="mt-4 mb-7 max-w-[42ch] text-lg">{HOME.lede}</p>
-        <WhatsAppButton />
+        <div class="flex flex-wrap items-center gap-3">
+          <WhatsAppButton />
+          <a
+            href="/cakes/"
+            class="inline-flex min-h-12 items-center rounded-full border-2 border-white px-5 font-bold text-white no-underline hover:bg-white hover:text-plum"
+            >Browse cakes</a
+          >
+        </div>
+        <p class="mt-5 mb-0 text-sm text-on-dark">{HOME.heroFacts}</p>
       </div>
       <div class="flex min-w-0 flex-[1_1_300px] justify-center">
         <HeroSlideshow cakes={heroSlides} />

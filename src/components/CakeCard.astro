@@ -57,6 +57,7 @@ const message = cake.flavour ? plainCakeMessage(cake.flavour) : cakeMessage(cake
     <WhatsAppButton
       message={message}
       size="card"
+      cakeName={cake.name}
       class="mt-auto"
       data-order-sheet="cake"
       data-order-name={cake.name}

@@ -30,14 +30,14 @@ test('a full cake order builds the WhatsApp message and keeps focus in the sheet
   const sheet = page.getByRole('dialog', { name: cake.name });
   await expect(sheet).toBeVisible();
 
-  const date = sheet.getByLabel('Date');
+  const date = sheet.getByLabel('When do you need your cake?');
   await expect(date).toHaveAttribute('min', minOrderDate());
 
   await sheet.getByRole('button', { name: 'Chocolate', exact: true }).click();
   await sheet.getByRole('button', { name: '1kg', exact: true }).click();
   const day = isoInDays(10);
   await date.fill(day);
-  await sheet.getByLabel('Message on the cake').fill('Happy birthday Amma');
+  await sheet.getByLabel('What should we write on the cake?').fill('Happy birthday Amma');
   await sheet.getByRole('button', { name: 'Delivery', exact: true }).click();
   await sheet.getByLabel('Delivery area').fill('Maharagama');
 

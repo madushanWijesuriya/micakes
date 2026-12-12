@@ -60,7 +60,7 @@ const gallerySchema = imageGallerySchema({ name: page.h1, path: '/gallery/', sit
               />
               <figcaption class="flex flex-1 flex-col gap-3 px-2 pt-3 pb-2">
                 <span class="leading-[1.35] font-bold">{cake.name}</span>
-                <WhatsAppButton message={cakeMessage(cake.name)} size="card" class="mt-auto" />
+                <WhatsAppButton message={cakeMessage(cake.name)} size="card" cakeName={cake.name} class="mt-auto" />
               </figcaption>
             </figure>
           </li>

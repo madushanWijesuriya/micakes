@@ -53,7 +53,7 @@ No WhatsApp green: the owner tried it and chose pink. The WhatsApp logo marks th
 | Lede | 1.0625–1.125rem | 1.6 | Max width 42–58ch |
 | Body | 1.0625rem (17px) | 1.6 | Max width 60–65ch |
 | Card name | 1rem, Raleway 700 | 1.35 | |
-| Card info line | 0.8125rem, Raleway 600, `purple` | 1.45 | Icing · flavour · sizes |
+| Card info line | 0.8125rem, Raleway 600, `purple` | 1.45 | Icing · flavour · smallest size + "+" |
 | Small / meta | 0.875rem | 1.5 | Never below 0.8125rem |
 
 Sentence case everywhere ("How ordering works", not "How Ordering Works").
@@ -79,7 +79,7 @@ Base unit 4px (Tailwind default scale). Layout spacing uses `1` (0.25rem), `2` (
 ## Components
 
 **WhatsApp button** (the only CTA style)
-- Label always exactly "Order / Ask price on WhatsApp". It is the same on every button, including the card ones.
+- Label always exactly "Order / Ask price on WhatsApp". It is the same on every button, including the card ones. A button that belongs to one cake or card keeps that visible label but has an `aria-label` of "Order / Ask price on WhatsApp: <cake name>" (label first, so the visible text is inside the accessible name).
 - Pill shape, `pink` background, `plum` text, Raleway 700. Before the label, a **white circle (the icon dot) with the WhatsApp logo** in `plum` (`aria-hidden`).
 - Default size: min height 48px, padding `6px 20px 6px 6px`, dot 36px, logo 22px, text 1rem.
 - Card size: min height 44px, padding `4px 12px 4px 4px`, dot 34px, logo 18px, text 0.8125rem. Full card width, text left-aligned.
@@ -104,7 +104,7 @@ Base unit 4px (Tailwind default scale). Layout spacing uses `1` (0.25rem), `2` (
 
 **Hero (Home)**
 - A `plum` panel (radius 28px, padding 48px 40px; 32px 24px on phones). Two columns that wrap on phones: text, then the image.
-- Text: a small pill tag (`pink` text on 18% `pink`), then the `h1` in `white`, then the lede in `on-dark`, then the WhatsApp button (default size).
+- Text: a small pill tag (`pink` text on 18% `pink`), then the `h1` in `white`, then the lede in `on-dark`, then the WhatsApp button (default size) with a secondary outline pill "Browse cakes" (2px `white` border, `white` text, links to `/cakes/`) beside it, then one small line in `on-dark`: "Order at least 4 days ahead · Delivery across Colombo District · Pickup in Nugegoda" (T28). The facts line sits under the buttons so the button stays above the fold on phones.
 - Image: a **slideshow of 5 cake cutouts** (owner, 2026-12-12). They cross-fade (0.8s) every 4s inside a fixed box (1:1.05, up to 420px wide, 260px on phones), so the layout never moves. Below the box sit 5 dot buttons (28px tap area; the current dot is an 18px pink pill) and a 36px pause/play button. Picking a dot stops autoplay. Under `prefers-reduced-motion: reduce` it starts paused and has no fade. Only the first image loads eagerly; the other four load after the page has loaded. Hidden slides get `aria-hidden`. Slides now: pink butterfly, unicorn, My Love, Birthday Queen, purple stars.
 - (Before 2026-12-12: one **cake cutout** up to 420px wide, standing on a darker circle (`#5A2F75`, decoration, `aria-hidden`), with the dark cutout shadow.) On phones the cutout is up to 260px wide and comes after the text, so the button stays above the fold on a 360×740 screen.
 
@@ -118,7 +118,7 @@ Base unit 4px (Tailwind default scale). Layout spacing uses `1` (0.25rem), `2` (
 **Filter panel (Cakes page)**
 - A white panel (radius 20px, padding 20px) holding three labelled chip groups: **Cakes**, **Flavour** and **Icing**. Each label is 0.875rem, Raleway 700, `plum`.
 - Chips are pill `<button>`s with `aria-pressed`, min height 44px, padding `0.45rem 1rem`, gap 0.5rem. Not selected: `lavender` with `ink` text. Selected: `plum` with `white` text. They wrap onto more lines and never scroll sideways.
-- Below the panel, a live line (`aria-live="polite"`) such as "Showing 12 cakes. Every design can be made in butter."
+- Below the panel, a live line (`aria-live="polite"`) such as "Showing 12 cakes. Every design can be made in butter." Next to it a "Clear all" text button (`purple`, underlined, 44px tall) that shows only while a filter is active (T28).
 - With JavaScript off, the category pages still work as plain links (see PRD), and the chips fall back to links to them.
 
 **Category chips (Home, Gallery)**
@@ -128,7 +128,7 @@ Base unit 4px (Tailwind default scale). Layout spacing uses `1` (0.25rem), `2` (
 - A `white` card, radius 20px. At the top, a **1:1 white tile** (radius 14px, 8px inset) holding the cake cutout with `object-fit: contain`, 14px padding and the cutout shadow.
 - The tile is a fixed square: `position: relative; overflow: hidden; aspect-ratio: 1/1`, with the image absolutely positioned inside it. A tall cutout must never stretch the tile, so every card in a row has its photo, name and button at the same height. (A plain `aspect-ratio` box grows with its content; this was a real bug in the prototype.)
 - A normal cake still waiting for its slice photo shows a `lavender` tile with "Slice photo coming" (`purple`, Raleway 700), the same as the Flavours card, until the photo exists (T13).
-- Below it: the cake name (Raleway 700); the info line in `purple` ("Buttercream · Any flavour · 500g, 750g, 1kg, 1.5kg or bigger", or with the flavour picked: "Buttercream · Chocolate · …"); then the card-size WhatsApp button, pinned to the bottom of the card.
+- Below it: the cake name (Raleway 700); the info line in `purple` ("Buttercream · Any flavour · 500g+", or with the flavour picked: "Buttercream · Chocolate · 500g+"; the size is the smallest the design comes in, then "+". A cake sold in one size shows it without the "+", e.g. "250g"); then the card-size WhatsApp button, pinned to the bottom of the card.
 - **Only cakes with an edited cutout appear on the Cakes, category and Home pages** (owner, 2026-12-12). Cakes that only have a raw photo appear in Gallery until their cutout is ready. A category chip or category with no cutouts yet stays hidden. Never use a stock or borrowed photo.
 - No price, no "from", no size table.
 - Cakes page grid: 4 columns, 2 columns under 900px.
@@ -149,12 +149,12 @@ Base unit 4px (Tailwind default scale). Layout spacing uses `1` (0.25rem), `2` (
 
 **Order sheet** (opens from any card's WhatsApp button)
 - A dialog (`role="dialog"`, `aria-modal`, labelled by the cake name) on a 55% `ink` backdrop. On phones it is a bottom sheet (top corners 24px, max height 92vh, scrolls); from 700px up it is a centred card (radius 24px, max width 560px).
-- From the top: a 72px thumbnail with the cake name and a round 44px close button; **Flavour** chips (hidden for normal cakes); **Size** chips (500g, 750g, 1kg, 1.5kg, Bigger; cupcakes: Single, Box of 12, Box of 24; bento: 250g; a tall design shows only the sizes it can be made in); **date** input with `min` set to today + 4 days and the hint "Please order at least 4 days ahead" (an earlier date shows a polite note and is not blocked); **message on the cake** (text, 40 characters max, optional); **Delivery / Pickup in Nugegoda** chips, where Delivery reveals an area field.
-- A `lavender` box shows the live WhatsApp message, then the default-size WhatsApp button, then the note "Only the cake is needed. We will ask about anything you leave out."
+- From the top: a 72px thumbnail with the cake name and a round 44px close button; right under it the note "Only the cake is needed. We will ask about anything you leave out." (T28, no longer at the bottom); **Flavour** chips (hidden for normal cakes); **Size** chips (500g, 750g, 1kg, 1.5kg, Bigger; cupcakes: Single, Box of 12, Box of 24; bento: 250g; a tall design shows only the sizes it can be made in); **date** input labelled "When do you need your cake?" with `min` set to today + 4 days and the hint "Please order at least 4 days ahead" (an earlier date shows a polite note and is not blocked); **message on the cake** labelled "What should we write on the cake?" (text, 40 characters max, optional); **Delivery / Pickup in Nugegoda** chips, where Delivery reveals an area field.
+- A `lavender` box shows the live WhatsApp message at the end of the scrolling part. The default-size WhatsApp button and the line "Your order is confirmed on WhatsApp." sit in a **sticky footer** (white, 1px `lilac` top border, stuck to the bottom of the sheet) so the send button is always in view, also on phones.
 - Labels are 0.875rem Raleway 700 `plum`. Fields have min height 48px, a 2px `lilac` border and radius 14px. Chips are the same as the filter chips. Focus outline as below.
 - Message lines: `<greeting> <cake>` / `Flavour: …` / `Size: …` / `Date: 20 Dec 2026` / `Message on cake: "…"` / `Delivery to: …` or `Pickup from Nugegoda`. Leave out any line that is empty.
 
-**Custom cake** (Cakes page, above the grid; also reachable from the empty state)
+**Custom cake** (Cakes page, below the grid with `id="custom-cake"`; also reachable from the empty state, and from a compact underlined "Plan a custom cake" link in the page-title panel at the top, which opens the sheet, or jumps to the panel without JS)
 - A white panel (radius 20px): "Can't find it? Tell us your idea" (Raleway 700, `plum`) with one line under it, and a secondary pill button "Plan a custom cake" (2px `plum` border, `plum` text, white).
 - The button opens the order sheet in custom mode. The thumbnail becomes a small `purple` line icon of a cake, the title is "Your custom cake", and it adds **Occasion** chips (Birthday, Kids birthday, Wedding or engagement, Anniversary, Other) and a **Your idea** text area (300 characters max) with the hint "After WhatsApp opens, send us a photo of the design you like." The rest of the sheet is the same.
 - Message: `Hi Mi Cakes, I'd like a custom cake.` / `Occasion: …` / `Idea: …` / the normal lines / `I'll send a reference photo in this chat.` (A wa.me link carries text only, so the customer sends the photo in the chat.)

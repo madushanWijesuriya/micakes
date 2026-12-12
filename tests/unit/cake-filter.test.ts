@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { cakes } from '../../src/data/cakes';
-import { cakeMatches, filtersQuery, infoLine, parseFilters, resultLine, sizesText, valueOf, type Filters } from '../../src/lib/cake-filter';
+import { cakeMatches, filtersQuery, infoLine, parseFilters, resultLine, sizeHint, valueOf, type Filters } from '../../src/lib/cake-filter';
 import { cakeFlavourMessage, cakeMessage } from '../../src/lib/whatsapp';
 
 const allowed = {
@@ -63,27 +63,31 @@ describe('cakeMatches', () => {
 });
 
 describe('infoLine and sizes', () => {
-  it('lists sizes the DESIGN.md way', () => {
-    expect(sizesText(['500g', '750g', '1kg', '1.5kg', 'Bigger'])).toBe('500g, 750g, 1kg, 1.5kg or bigger');
-    expect(sizesText(['Single', 'Box of 12', 'Box of 24'])).toBe('Single, box of 12 or box of 24');
-    expect(sizesText(['250g'])).toBe('250g');
+  it('shortens sizes to the smallest one with a "+" (T28)', () => {
+    expect(sizeHint(['500g', '750g', '1kg', '1.5kg', 'Bigger'])).toBe('500g+');
+    expect(sizeHint(['Single', 'Box of 12', 'Box of 24'])).toBe('Single+');
+    expect(sizeHint(['250g'])).toBe('250g');
   });
 
   it('says "Any flavour" until a flavour is picked, then names it', () => {
     const design = { category: 'birthday-cakes', icing: 'Buttercream' };
-    expect(infoLine(design)).toBe('Buttercream · Any flavour · 500g, 750g, 1kg, 1.5kg or bigger');
-    expect(infoLine(design, 'Chocolate')).toBe('Buttercream · Chocolate · 500g, 750g, 1kg, 1.5kg or bigger');
+    expect(infoLine(design)).toBe('Buttercream · Any flavour · 500g+');
+    expect(infoLine(design, 'Chocolate')).toBe('Buttercream · Chocolate · 500g+');
   });
 
-  it('shows only the sizes a design can be made in', () => {
+  it('starts from the smallest size a design can be made in', () => {
     const tall = { category: 'birthday-cakes', icing: 'Buttercream', sizes: ['1kg', '1.5kg', 'Bigger'] };
-    expect(infoLine(tall)).toBe('Buttercream · Any flavour · 1kg, 1.5kg or bigger');
+    expect(infoLine(tall)).toBe('Buttercream · Any flavour · 1kg+');
   });
 
   it('a plain cake keeps its own flavour whatever is picked', () => {
     const plain = { category: 'normal-cakes', icing: 'No icing', flavour: 'Ribbon' };
-    expect(infoLine(plain)).toBe('No icing · Ribbon · 500g, 750g, 1kg, 1.5kg or bigger');
+    expect(infoLine(plain)).toBe('No icing · Ribbon · 500g+');
     expect(infoLine(plain, 'Butter')).toBe(infoLine(plain));
+  });
+
+  it('a bento cake has one size, so no "+"', () => {
+    expect(infoLine({ category: 'bento-cakes', icing: 'Buttercream' })).toBe('Buttercream · Any flavour · 250g');
   });
 
   it('every real cake has an info line', () => {

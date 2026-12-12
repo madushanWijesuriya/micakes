@@ -59,6 +59,15 @@ describe('home', () => {
     expect(decodeURIComponent(new URL(a.getAttribute('href')!).searchParams.get('text')!)).toBe(generalMessage());
   });
 
+  it('states the order facts in the hero and links to all cakes (T28)', () => {
+    const hero = main.querySelector('[data-hero]')!;
+    expect(hero.textContent.replace(/\s+/g, ' ')).toContain(
+      'Order at least 4 days ahead · Delivery across Colombo District · Pickup in Nugegoda',
+    );
+    const browse = hero.querySelector('a[href="/cakes/"]')!;
+    expect(browse.textContent.trim()).toBe('Browse cakes');
+  });
+
   it('explains ordering in 3 fixed step cards', () => {
     const steps = main.querySelectorAll('[data-steps] > li h3').map((h) => h.textContent.trim());
     expect(steps).toEqual(['Pick a cake', 'Message us on WhatsApp', 'Get your price']);

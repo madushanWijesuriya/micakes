@@ -114,7 +114,25 @@ None yet. Build a reviews section that stays hidden until the owner adds real re
 
 ## Reference sites (liked / disliked)
 - Liked: https://www.cakefactory.lk (owner: "hodai wage" — looks good; no specifics given)
+- Liked: https://coho.lk (owner, 2026-12-12: "inspiration"). See "Ideas from coho.lk" below.
 - Disliked: none given
+
+## Ideas from coho.lk (2026-12-12, proposed)
+Read on 2026-12-12: the home page and the Bestsellers page. The product page did not load (rate limited), so nothing is taken from it. Each idea below is **proposed**: it goes into `docs/TASKS.md` only after the owner says yes, and every fact in it (claims, answers, picks) comes from the owner.
+
+**Take (fits our rules):**
+1. **"Why Mi Cakes" strip on Home.** Coho shows 4 short icon points (made fresh, on-time delivery, gift wrapping, natural ingredients). Ours would be 3–4 true points chosen by the owner, for example "Baked to order", "Any design in any flavour", "Delivered across Colombo District". No claim the owner has not confirmed ("no preservatives", "halal", "healthy" are claims and need the owner's OK; "healthy" is never used, see Flavours).
+2. **FAQ with order and delivery answers.** Coho answers delivery questions right on Home. Ours: a short FAQ (on Home or Contact) built from facts already in this PRD (4 days notice, Colombo District delivery, Nugegoda pickup, custom cakes, how the WhatsApp order works) plus owner answers still missing (payment methods, delivery charge rule, how to change an order). `FAQPage` schema is allowed only with the exact visible text.
+3. **"Popular cakes" row on Home.** Coho leads with bestsellers. Ours: 4–8 cakes the owner picks as favourites, as normal cake cards with the WhatsApp/order-sheet CTA. No sales counts, no prices.
+4. **Gift / occasion browsing.** Coho has "Shop gifts". Already planned as occasion pages (T21); keep it there.
+5. **Urgent order line.** Coho has an "In a pinch?" same-day banner. Ours can only be "Need a cake sooner? Ask on WhatsApp", and only if the owner wants to take short-notice orders. Otherwise skip it (our rule is 4 days notice).
+6. **Social links in the footer** (Instagram, Facebook, TikTok). Already planned as T20.
+7. **Review counts on cards.** Coho shows a review count per product. Ours stays as the hidden reviews section until the owner has real reviews (see Reviews); no per-cake counts or stars until then.
+
+**Do not take:**
+- Prices, "regular price" strike-through, discount badges, "Buy X get Y free" offers (no prices on the site).
+- Cart, checkout, online payment, customer login (non-goals; ordering stays on WhatsApp).
+- Free-delivery-over-an-amount messaging (it shows a price).
 
 ## Design direction v2 (2026-12-11)
 - Owner feedback on combo 04: "too much white", and the WhatsApp button "does not look modern, too dark".

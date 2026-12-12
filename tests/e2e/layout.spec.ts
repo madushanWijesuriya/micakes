@@ -98,3 +98,13 @@ for (const width of [390, 1280]) {
     else expect(new Set(boxes.map((b) => Math.round(b.top))).size).toBe(1);
   });
 }
+
+test('footer logo loads eagerly and home review bubbles in a row are equal height', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  const logo = page.locator('footer img').first();
+  await expect(logo).toHaveAttribute('loading', 'eager');
+  await expect.poll(() => logo.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  const heights = await page.locator('[data-reviews] li > p:first-child').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
+  expect(new Set(heights).size).toBe(1);
+});

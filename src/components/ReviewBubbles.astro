@@ -1,5 +1,5 @@
 ---
-// DESIGN.md "Reviews": white chat bubbles. Renders nothing until real reviews exist (T09).
+// DESIGN.md "Reviews": white chat bubbles. Sample reviews show while sample mode is on (TASKS.md); real ones only at launch (T31). Hidden if the list is empty.
 import { reviews } from '../data/reviews';
 ---
 
@@ -10,7 +10,7 @@ import { reviews } from '../data/reviews';
       <ul class="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(260px,1fr))]">
         {reviews.map((review) => (
           <li class="flex flex-col gap-[10px]">
-            <p class="rounded-[20px] rounded-bl-[6px] bg-white px-5 py-[18px] text-[1.0625rem] text-ink shadow-[0_6px_16px_-10px_rgba(123,68,156,.5)]">
+            <p class="flex-1 rounded-[20px] rounded-bl-[6px] bg-white px-5 py-[18px] text-[1.0625rem] text-ink shadow-[0_6px_16px_-10px_rgba(123,68,156,.5)]">
               {review.text}
               {review.month && <span class="mt-2 block text-right text-xs text-purple">{review.month}</span>}
             </p>

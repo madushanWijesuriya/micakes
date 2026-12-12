@@ -1,4 +1,8 @@
 import { business, isBusinessComplete, type BusinessHours } from '../data/business';
+import type { Review } from '../data/reviews';
+
+/** Stable @id of the main Bakery node. */
+export const bakeryId = (site: URL) => new URL('/#bakery', site).href;
 
 export interface Crumb {
   name: string;
@@ -24,6 +28,7 @@ export function bakerySchema(site: URL, image: string, hours: BusinessHours | nu
   return {
     '@context': 'https://schema.org',
     '@type': 'Bakery',
+    '@id': bakeryId(site),
     name: business.name,
     slogan: business.tagline,
     url: site.href,
@@ -60,7 +65,7 @@ export function imageGallerySchema(opts: { name: string; path: string; site: URL
 }
 
 /** `Review` JSON-LD for real (non-sample) reviews only. No rating is invented. */
-export function reviewSchemas(reviews: { sample: boolean; name: string; text: string }[]) {
+export function reviewSchemas(reviews: Review[], site: URL) {
   return reviews
     .filter((r) => !r.sample)
     .map((r) => ({
@@ -68,6 +73,6 @@ export function reviewSchemas(reviews: { sample: boolean; name: string; text: st
       '@type': 'Review',
       reviewBody: r.text,
       author: { '@type': 'Person', name: r.name },
-      itemReviewed: { '@type': 'Bakery', name: business.name },
+      itemReviewed: { '@id': bakeryId(site) },
     }));
 }

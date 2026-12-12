@@ -21,7 +21,7 @@ const link = 'inline-flex min-h-11 items-center leading-snug text-on-dark no-und
     <div class="flex flex-wrap items-center justify-between gap-6">
       <a href="/" aria-label={`${business.name}, home`} class="flex items-center gap-3 no-underline">
         <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white">
-          <Image src={logoMark} alt={`${business.name} logo`} height={40} densities={[1, 2]} class="h-10 w-auto" />
+          <Image src={logoMark} alt={`${business.name} logo`} height={40} densities={[1, 2]} loading="eager" class="h-10 w-auto" />
         </span>
         <span class="flex flex-col">
           <span class="text-xl leading-none font-bold text-white">{business.name}</span>

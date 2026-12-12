@@ -30,16 +30,17 @@ describe('imageGallerySchema', () => {
 
 describe('reviewSchemas', () => {
   const sampleReview = { sample: true, name: 'Sample customer', text: 'Ordering on WhatsApp was easy.' };
+  const site = new URL('https://example.com/');
   const realReview = { sample: false, name: 'Nadeesha, Nugegoda', text: 'Lovely cake.' };
 
   it('emits nothing for sample reviews', () => {
-    expect(reviewSchemas([sampleReview, sampleReview])).toEqual([]);
+    expect(reviewSchemas([sampleReview, sampleReview], site)).toEqual([]);
   });
 
   it('emits a Review for each real review only, with no rating', () => {
-    const out = reviewSchemas([sampleReview, realReview]) as Record<string, unknown>[];
+    const out = reviewSchemas([sampleReview, realReview], site) as Record<string, unknown>[];
     expect(out).toHaveLength(1);
-    expect(out[0]).toMatchObject({ '@type': 'Review', reviewBody: 'Lovely cake.', author: { '@type': 'Person', name: 'Nadeesha, Nugegoda' } });
+    expect(out[0]).toMatchObject({ '@type': 'Review', itemReviewed: { '@id': 'https://example.com/#bakery' }, reviewBody: 'Lovely cake.', author: { '@type': 'Person', name: 'Nadeesha, Nugegoda' } });
     expect(JSON.stringify(out)).not.toContain('reviewRating');
   });
 });

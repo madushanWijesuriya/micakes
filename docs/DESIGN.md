@@ -170,6 +170,7 @@ Base unit 4px (Tailwind default scale). Layout spacing uses `1` (0.25rem), `2` (
 - An `h2` "What our customers say", then a grid of review cards (`auto-fit, minmax(260px, 1fr)`, gap 16px; they stack on phones).
 - Each review is a white chat bubble (radius 20px, bottom-left 6px, the only soft shadow: `0 6px 16px -10px rgba(123,68,156,.5)`, padding 18px 20px). The text is the customer's own words in `ink` 1.0625rem, with the month at the bottom right in 0.75rem `purple`. Below the bubble: a 36px `pink` circle with the first initial and the first name and area in Raleway 700, e.g. "Nadeesha, Nugegoda".
 - Real reviews only, typed out from WhatsApp with the customer's OK. Never paste screenshots (they show phone numbers and photos). The section stays hidden until there is at least one real review. `Review` JSON-LD only for those.
+- Sample reviews show while sample mode is on (see `docs/TASKS.md`); only real reviews at launch (T31). Bubbles in a row are equal height.
 
 **Footer**
 - A `plum` panel (radius 28px, padding 32–40px) inside the content width, 16px from the bottom of the page, in `on-dark` text. Bottom padding leaves room for the floating button.

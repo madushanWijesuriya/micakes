@@ -99,3 +99,6 @@ choice for the owner adds it here. Strike an item out once the owner has confirm
 
 ## Compact filters on phones, T30 (2026-12-13)
 - Under 700px the Flavour/Icing/Cakes chips sit behind a "Filters" button showing "Filters (2)" when 2 are active. Category link chips stay visible. Wording "Filters" is Claude's, please check.
+
+## Add to home screen, T26 (2026-12-13)
+- Installed app name and short name are both "Mi Cakes". Icon is the butterfly-and-cake logo mark (no wordmark) centred on lavender; the maskable one has extra padding. Please check it on a phone home screen. No offline mode.

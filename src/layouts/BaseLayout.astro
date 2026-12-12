@@ -9,6 +9,7 @@ import raleway400 from '@fontsource/raleway/files/raleway-latin-400-normal.woff2
 import { getImage } from 'astro:assets';
 import logoMain from '../../assets/raw/logo/logo-main.png';
 import { business } from '../data/business';
+import { PLUM } from '../lib/brand';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
@@ -46,6 +47,9 @@ const schemas = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <meta name="theme-color" content={PLUM} />
     <link rel="icon" type="image/png" href={(await getImage({ src: logoMain, width: 64, format: 'png' })).src} />
     <link rel="preload" href={youngSerif400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={raleway400} as="font" type="font/woff2" crossorigin />

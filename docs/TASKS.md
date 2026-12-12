@@ -2,6 +2,8 @@
 
 Format: `- [ ] <ID> <title> — acceptance: <criteria>`. `/next-task` takes the first unchecked line. **(owner input)** = `/next-task` asks the owner and stops until answered; `/run-all` parks the questions in `docs/OWNER-QUESTIONS.md` and skips the task until they are answered.
 
+**Sample mode (lead, 2026-12-13):** look and feel first. Owner-input tasks are built with sample content instead of waiting: sample values live in the data files marked `sample: true` (or a `SAMPLE` comment for single values), plain and neutral but realistic; never a price; never in JSON-LD (no `Review`, `openingHours`, `sameAs`, `FAQPage` from sample data); no fake external URLs or accounts. The question stays open in `docs/OWNER-QUESTIONS.md`. Pushing sample content to the test hosting is fine. Still skipped (need real accounts/domain): T25, T10.
+
 - [x] D1 Collect inputs (owner input) — acceptance: logo + 10–15 photos in `assets/raw/`, 2–3 reference sites noted in PRD, brand colours extracted into PRD
 - [x] D2 2–3 throwaway homepage mockups via `frontend-design` in `mockups/` (owner input) — acceptance: owner picks or mixes one
 - [x] D3 Lock design — acceptance: `docs/DESIGN.md` filled (colours, fonts, spacing, components, image ratios, mobile rules), owner approves
@@ -38,4 +40,5 @@ Format: `- [ ] <ID> <title> — acceptance: <criteria>`. `/next-task` takes the 
 - [ ] T25 Analytics (owner input: approve a cookie-free tool, e.g. Plausible or Cloudflare Web Analytics, and create the account) — acceptance: script loaded `defer` from the chosen tool only in production builds; custom event on every WhatsApp button click (cake name, no personal data); no cookie banner needed; Lighthouse Perf still ≥90; qa:fast green
 - [x] T26 Add to home screen (PWA basics) — acceptance: `manifest.webmanifest` (name, short name, theme colour plum, background lavender, icons 192/512 + maskable from the logo mark), linked on every page; no offline caching beyond what's needed for install; SEO test checks the manifest link; qa:fast green
 - [ ] T27 Sinhala version (owner input: approve the Sinhala text for every page, or the person who checks it) — acceptance: Astro i18n with `/si/` routes for every page; language switch in the header; `hreflang` + `lang="si"`; Sinhala WhatsApp messages; a Sinhala web font per DESIGN.md (added to DESIGN.md first, owner OK); SEO tests run for both languages; qa:fast green
+- [ ] T31 Replace sample content (owner input: answers in `docs/OWNER-QUESTIONS.md`) — acceptance: every `sample: true` / `SAMPLE` value replaced with the owner's answer unchanged, or removed; JSON-LD turned on for the real data (reviews, hours, FAQ, sameAs); a unit test fails if any sample marker remains; qa:fast green
 - [ ] T10 Launch SEO pass (owner input: domain) — acceptance: `site` set to the real domain, canonical + OG image on every page, 404 page, sitemap/robots current, no broken links; owner/CI confirms qa:full green

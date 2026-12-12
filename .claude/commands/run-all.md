@@ -31,7 +31,8 @@ Everything else: decide through the roles, or park it and keep going.
 1. **Pick.** The first `- [ ]` line in `docs/TASKS.md` whose ID is not in `skipped`. None left → go to End.
 2. **Owner input?** If the line has `(owner input`, look in `docs/OWNER-QUESTIONS.md` under `## Answered` for that ID.
    - Answered → go on, and give those answers to `engineer`.
-   - Not answered → ask `ba` for the exact questions the task needs (ANSWER: PARK), add them under `## Open` as `- [T05] question`, unless already there. Log it, add the ID to `skipped`, go to 1.
+   - Not answered, and `docs/TASKS.md` says **Sample mode** and the task is not in its "still skipped" list → make sure its questions are in `## Open`, then go on and tell `engineer` "Sample mode: build with sample content per the TASKS.md Sample mode rule".
+   - Not answered otherwise → ask `ba` for the exact questions the task needs (ANSWER: PARK), add them under `## Open` as `- [T05] question`, unless already there. Log it, add the ID to `skipped`, go to 1.
 3. **Build.** Start `engineer` with the task line (+ owner answers). Keep its agent ID.
 4. **Questions.** For each `QUESTIONS` line, send it to the named role (`ba`, `uiux`, `devops`; send independent ones in parallel).
    - DECIDED / DEFAULT / FIXED → continue the same engineer (SendMessage to its ID; if that fails, start a new `engineer` with the task, the answers, and "work in the tree is yours, continue"). DEFAULT answers also go in `docs/OWNER-CHECK.md` under the task.

@@ -148,6 +148,9 @@ Base unit 4px (Tailwind default scale). Layout spacing uses `1` (0.25rem), `2` (
 - Grid: 3 columns, 2 under 900px, 1 under 700px.
 - Below the grid: icing cards (white, radius 20px, padding 20px; title and one line each), then a white panel of size pills (`lavender` pills, Raleway 700, min height 40px).
 
+**About card (Contact)**
+- A normal `h2` "About Mi Cakes" on the lavender page (same as "How ordering works"), `mt-16` above it, then one `white` card (radius 20px, padding 24px) with the owner's paragraphs, max width 65ch. With an owner photo: a 200px square photo (radius 14px) on the left from 700px up, above the text on phones. Without a photo the card is text only.
+
 **Info card (Contact)**
 - A `white` card, radius 20px, padding 24px. It has a small `purple` label, a big value (1.5rem, Raleway 700) and one line of text. 2 columns, 1 under 700px.
 

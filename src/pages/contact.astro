@@ -4,6 +4,8 @@ import PageTitle from '../components/PageTitle.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import OrderSteps from '../components/OrderSteps.astro';
 import { business } from '../data/business';
+import { about } from '../data/about';
+import { Image } from 'astro:assets';
 
 // PRD keyword: "cake delivery".
 const page = {
@@ -47,7 +49,7 @@ const value = 'mt-1 text-2xl leading-tight font-bold text-ink';
     </div>
   </PageTitle>
 
-  <!-- DESIGN.md "Info card (Contact)". Later cards (About, Before you order, Delivery areas: T07, T17, T19) go in this grid. -->
+  <!-- DESIGN.md "Info card (Contact)". Later cards (Before you order, Delivery areas: T07, T17, T19) go in this grid. -->
   <section class="container-page mt-8" aria-label="Contact details">
     <ul data-info-cards class="m-0 grid list-none grid-cols-1 gap-4 p-0 min-[700px]:grid-cols-2">
       {
@@ -76,6 +78,18 @@ const value = 'mt-1 text-2xl leading-tight font-bold text-ink';
         )
       }
     </ul>
+  </section>
+
+  <section class="container-page mt-16" aria-labelledby="about-h">
+    <h2 id="about-h">About Mi Cakes</h2>
+    <div data-about class="rounded-[20px] bg-white p-6">
+      <div class={about.photo ? 'grid items-center gap-5 min-[700px]:grid-cols-[200px_1fr]' : ''}>
+        {about.photo && <Image src={about.photo.src} alt={about.photo.alt} width={200} height={200} class="aspect-square w-full rounded-[14px] object-cover" />}
+        <div>
+          {about.story.map((p, i) => <p class={i === 0 ? 'm-0 max-w-[65ch]' : 'mt-3 max-w-[65ch]'}>{p}</p>)}
+        </div>
+      </div>
+    </div>
   </section>
 
   <OrderSteps />

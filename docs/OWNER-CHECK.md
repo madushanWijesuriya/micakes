@@ -114,3 +114,7 @@ choice for the owner adds it here. Strike an item out once the owner has confirm
 
 ## Visual sweep fixes (2026-12-13)
 - Cupcake gift box is now a single-size item (shows "Single", no "+", order sheet offers Single only). Check that is right.
+
+## About block, T07 (2026-12-13, SAMPLE story)
+- The "About Mi Cakes" section on `/contact/` shows a SAMPLE story using only PRD facts (based in Nugegoda, WhatsApp ordering, delivery across Colombo District, Nugegoda pickup, order 4 days ahead). Please send your own short story; it replaces `story` in `src/data/about.ts` unchanged and `sample` becomes false. Under about 120 words it stays on Contact; longer needs a separate `/about/` page.
+- No owner photo yet: the card looks finished without one. Send a photo and it appears on the left of the text.

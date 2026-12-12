@@ -1,7 +1,8 @@
 ---
 // DESIGN.md "Category chips": pill links; the current one is plum with white text and aria-current.
-// Wraps, never scrolls. Chips not selected are white on the lavender page, lavender on a white panel.
-import { CATEGORIES } from '../data/cakes';
+// Only categories that have cakes (SHOWN_CATEGORIES). Wraps, never scrolls. Chips not selected are white on
+// the lavender page, lavender on a white panel.
+import { SHOWN_CATEGORIES } from '../data/cakes';
 
 interface Props {
   current: string;
@@ -14,7 +15,7 @@ const idle = on === 'white' ? 'bg-lavender text-ink hover:bg-pink' : 'bg-white t
 <nav aria-label="Cake categories">
   <ul class="flex flex-wrap gap-2">
     {
-      CATEGORIES.map((c) => {
+      SHOWN_CATEGORIES.map((c) => {
         const active = c.slug === current;
         return (
           <li>

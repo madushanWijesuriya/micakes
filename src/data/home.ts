@@ -1,5 +1,4 @@
 import { cakes, type Cake } from './cakes';
-import { hasCutout } from '../lib/cutouts';
 
 /** Home copy. Keywords from PRD: main "cake nugegoda"; also cake near me, cake maharagama, cake delivery. */
 export const HOME = {
@@ -29,8 +28,8 @@ export const HERO_SLIDE_SLUGS = [
   'purple-star-birthday-cake',
 ];
 
-/** Only slides with an edited cutout show; the rest join as T12 makes their cutouts. */
-export const heroSlides = pick(HERO_SLIDE_SLUGS.filter(hasCutout));
+/** Only slides with an edited cutout show (`cake.cutout`); the rest join when their cutout is made. */
+export const heroSlides = pick(HERO_SLIDE_SLUGS).filter((cake) => cake.cutout);
 
 /** "Recently made" row: 8 cakes with an edited cutout (DESIGN.md Cake card). The first four follow the prototype. */
 export const recentCakes = pick([

@@ -3,15 +3,15 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'node-html-parser';
 import { describe, expect, it } from 'vitest';
-import { CATEGORIES, cakesIn } from '../../src/data/cakes';
-import { FLAVOURS, OCCASIONS, sizesFor } from '../../src/data/menu';
-import { cakeMessage } from '../../src/lib/whatsapp';
+import { SHOWN_CATEGORIES, cakes } from '../../src/data/cakes';
+import { FLAVOURS, OCCASIONS, orderKindFor, sizesFor } from '../../src/data/menu';
+import { cakeMessage, plainCakeMessage } from '../../src/lib/whatsapp';
 
 const DIST = join(process.cwd(), 'dist');
 const load = (path: string) => parse(readFileSync(join(DIST, path, 'index.html'), 'utf8'));
 const waText = (href: string) => new URL(href).searchParams.get('text') ?? '';
 
-describe.each(['/', ...CATEGORIES.map((c) => `/cakes/${c.slug}/`)])('%s cake cards', (path) => {
+describe.each(['/', ...SHOWN_CATEGORIES.map((c) => `/cakes/${c.slug}/`)])('%s cake cards', (path) => {
   const root = load(path);
 
   it('open the order sheet, and stay a wa.me link naming the cake without JS', () => {
@@ -22,15 +22,15 @@ describe.each(['/', ...CATEGORIES.map((c) => `/cakes/${c.slug}/`)])('%s cake car
       const name = a?.getAttribute('data-order-name') ?? '';
       expect(name, card.getAttribute('data-cake') ?? '').toBeTruthy();
       expect(a?.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/\d+\?text=/);
-      expect(waText(a!.getAttribute('href')!)).toBe(cakeMessage(name));
+      const flavour = a?.getAttribute('data-order-flavour');
+      expect(waText(a!.getAttribute('href')!)).toBe(flavour ? plainCakeMessage(flavour) : cakeMessage(name));
     }
   });
 
-  it('give cupcakes their own sizes', () => {
+  it('give cupcakes and plain cakes their own kind of order', () => {
     for (const card of root.querySelectorAll('[data-cake]')) {
-      const slug = card.getAttribute('data-cake');
-      const isCupcake = cakesIn('cupcakes').some((c) => c.slug === slug);
-      expect(card.querySelector('a[data-order-sheet]')?.getAttribute('data-order-kind')).toBe(isCupcake ? 'cupcakes' : 'cake');
+      const cake = cakes.find((c) => c.slug === card.getAttribute('data-cake'))!;
+      expect(card.querySelector('a[data-order-sheet]')?.getAttribute('data-order-kind')).toBe(orderKindFor(cake.category));
     }
   });
 });

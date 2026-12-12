@@ -13,13 +13,15 @@ const page = {
   title: 'Homemade Cake Gallery, Nugegoda | Mi Cakes',
   h1: 'Homemade cake gallery',
   description:
-    'Homemade cake gallery from Mi Cakes, Nugegoda: birthday, wedding and custom design cakes and cupcakes we have made. Ask the price on WhatsApp.',
+    'Homemade cake gallery from Mi Cakes, Nugegoda: birthday, kids, theme and anniversary cakes and cupcakes we have made. Ask the price on WhatsApp.',
   intro: 'Every cake here was made to order in our Nugegoda kitchen. See one you like? Send it to us on WhatsApp and we can make it again or change it for you.',
 };
 
 const site = Astro.site ?? new URL(Astro.url.origin);
+// Real order photos only: a plain cake still waiting for its photo is not in the gallery.
+const shown = cakes.filter((cake) => cake.photo);
 const images = await Promise.all(
-  cakes.map(async (cake) => ({
+  shown.map(async (cake) => ({
     src: (await getImage({ src: cakeImage(cake), width: 960, format: 'webp' })).src,
     name: cake.name,
     caption: `${cake.name} (${categoryBySlug(cake.category)?.name ?? ''})`,
@@ -45,7 +47,7 @@ const gallerySchema = imageGallerySchema({ name: page.h1, path: '/gallery/', sit
   <section class="container-page mt-8">
     <ul data-gallery class="grid grid-cols-2 gap-3 min-[480px]:gap-4 min-[900px]:grid-cols-4">
       {
-        cakes.map((cake) => (
+        shown.map((cake) => (
           <li class="flex" data-cake={cake.slug}>
             <figure class="flex w-full flex-col rounded-[20px] bg-white p-2">
               <Image

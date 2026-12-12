@@ -5,11 +5,11 @@ import CakeCard from '../../components/CakeCard.astro';
 import CategoryChips from '../../components/CategoryChips.astro';
 import PageTitle from '../../components/PageTitle.astro';
 import WhatsAppButton from '../../components/WhatsAppButton.astro';
-import { CATEGORIES, cakesIn, type Category } from '../../data/cakes';
+import { SHOWN_CATEGORIES, cakesIn, type Category } from '../../data/cakes';
 import { categoryMessage } from '../../lib/whatsapp';
 
 export const getStaticPaths = (() =>
-  CATEGORIES.map((category) => ({ params: { category: category.slug }, props: { category } }))) satisfies GetStaticPaths;
+  SHOWN_CATEGORIES.map((category) => ({ params: { category: category.slug }, props: { category } }))) satisfies GetStaticPaths;
 
 interface Props {
   category: Category;

@@ -3,9 +3,11 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'node-html-parser';
 import { describe, expect, it } from 'vitest';
-import { cakes } from '../../src/data/cakes';
+import { cakes as allCakes } from '../../src/data/cakes';
 import { CTA_LABEL, cakeMessage } from '../../src/lib/whatsapp';
 
+/** Real order photos only: plain cakes still waiting for a photo are left out. */
+const cakes = allCakes.filter((c) => c.photo);
 const root = parse(readFileSync(join(process.cwd(), 'dist/gallery/index.html'), 'utf8'));
 const ld = root
   .querySelectorAll('script[type="application/ld+json"]')

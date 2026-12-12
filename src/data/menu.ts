@@ -5,6 +5,11 @@
 
 /** PRD flavours. Every design can be made in any of them, and each is also sold plain. */
 export const FLAVOURS = ['Chocolate', 'Butter', 'Chocolate ganache', 'Ribbon', 'Sponge', 'Fresh fruit'] as const;
+export type Flavour = (typeof FLAVOURS)[number];
+
+/** PRD icing types. Each cake design is tagged with one (a fondant design differs from a buttercream one). */
+export const ICINGS = ['Buttercream', 'Fondant', 'Ganache', 'Light icing'] as const;
+export type Icing = (typeof ICINGS)[number];
 
 /** cake: any design; plain: a plain cake of one flavour; cupcakes and bento have their own sizes. */
 export type OrderKind = 'cake' | 'plain' | 'cupcakes' | 'bento';

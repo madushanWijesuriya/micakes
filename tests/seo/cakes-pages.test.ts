@@ -3,8 +3,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'node-html-parser';
 import { describe, expect, it } from 'vitest';
-import { CATEGORIES, cakesIn } from '../../src/data/cakes';
-import { CTA_LABEL, cakeMessage, categoryMessage } from '../../src/lib/whatsapp';
+import { CATEGORIES, SHOWN_CATEGORIES, cakesIn } from '../../src/data/cakes';
+import { CTA_LABEL, cakeMessage, categoryMessage, plainCakeMessage } from '../../src/lib/whatsapp';
 
 const DIST = join(process.cwd(), 'dist');
 const load = (path: string) => {
@@ -24,7 +24,15 @@ describe('/cakes/', () => {
 
   it('links a tile to every category', () => {
     const hrefs = root.querySelectorAll('main a').map((a) => a.getAttribute('href'));
-    for (const c of CATEGORIES) expect(hrefs).toContain(`/cakes/${c.slug}/`);
+    for (const c of SHOWN_CATEGORIES) expect(hrefs).toContain(`/cakes/${c.slug}/`);
+  });
+
+  it('has no page or link for a category without cakes yet', () => {
+    const hrefs = root.querySelectorAll('a').map((a) => a.getAttribute('href'));
+    for (const c of CATEGORIES.filter((k) => !SHOWN_CATEGORIES.includes(k))) {
+      expect(existsSync(join(DIST, 'cakes', c.slug)), c.slug).toBe(false);
+      expect(hrefs, c.slug).not.toContain(`/cakes/${c.slug}/`);
+    }
   });
 
   it('is in the header nav as Cakes', () => {
@@ -33,7 +41,7 @@ describe('/cakes/', () => {
   });
 });
 
-describe.each(CATEGORIES)('/cakes/$slug/', (category) => {
+describe.each(SHOWN_CATEGORIES)('/cakes/$slug/', (category) => {
   const root = load(`/cakes/${category.slug}/`);
   const cards = root.querySelectorAll('[data-cake]');
 
@@ -51,8 +59,10 @@ describe.each(CATEGORIES)('/cakes/$slug/', (category) => {
     for (const [i, card] of cards.entries()) {
       const a = card.querySelector('a[href^="https://wa.me/"]');
       expect(a?.textContent.trim()).toBe(CTA_LABEL);
-      expect(waText(a!.getAttribute('href')!)).toBe(cakeMessage(cakes[i].name));
-      expect(card.querySelector('img')?.getAttribute('alt')).toBe(cakes[i].alt);
+      const flavour = cakes[i].flavour;
+      expect(waText(a!.getAttribute('href')!)).toBe(flavour ? plainCakeMessage(flavour) : cakeMessage(cakes[i].name));
+      if (cakes[i].photo) expect(card.querySelector('img')?.getAttribute('alt')).toBe(cakes[i].alt);
+      else expect(card.querySelector('[data-tile="coming"]')?.textContent.trim()).toBe('Slice photo coming');
     }
   });
 

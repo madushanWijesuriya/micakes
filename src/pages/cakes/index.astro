@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CategoryTile from '../../components/CategoryTile.astro';
 import CustomCakePanel from '../../components/CustomCakePanel.astro';
 import PageTitle from '../../components/PageTitle.astro';
-import { CAKES_INDEX, CATEGORIES, cakesIn } from '../../data/cakes';
+import { CAKES_INDEX, SHOWN_CATEGORIES, coverOf } from '../../data/cakes';
 ---
 
 <BaseLayout
@@ -24,9 +24,9 @@ import { CAKES_INDEX, CATEGORIES, cakesIn } from '../../data/cakes';
     <h2>Cake categories</h2>
     <ul class="grid grid-cols-2 gap-3 min-[480px]:gap-4 min-[900px]:grid-cols-4">
       {
-        CATEGORIES.map((category, i) => (
+        SHOWN_CATEGORIES.map((category, i) => (
           <li>
-            <CategoryTile category={category} cover={cakesIn(category.slug)[0]} eager={i < 2} />
+            <CategoryTile category={category} cover={coverOf(category.slug)} eager={i < 2} />
           </li>
         ))
       }

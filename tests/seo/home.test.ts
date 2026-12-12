@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'node-html-parser';
 import { describe, expect, it } from 'vitest';
-import { CATEGORIES } from '../../src/data/cakes';
+import { SHOWN_CATEGORIES } from '../../src/data/cakes';
 import { heroSlides } from '../../src/data/home';
 import { CTA_LABEL, generalMessage } from '../../src/lib/whatsapp';
 
@@ -66,7 +66,7 @@ describe('home', () => {
 
   it('links a chip to every category and shows recently made cakes', () => {
     const hrefs = main.querySelectorAll('a').map((a) => a.getAttribute('href'));
-    for (const c of CATEGORIES) expect(hrefs).toContain(`/cakes/${c.slug}/`);
+    for (const c of SHOWN_CATEGORIES) expect(hrefs).toContain(`/cakes/${c.slug}/`);
     expect(main.querySelectorAll('[data-cake]')).toHaveLength(8);
   });
 

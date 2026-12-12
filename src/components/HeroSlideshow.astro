@@ -14,7 +14,7 @@ const { cakes } = Astro.props;
 const sizes = '(min-width: 700px) 420px, 260px';
 const slides = await Promise.all(
   cakes.map(async (cake) => {
-    const img = await getImage({ src: cutoutImage(cake.slug), widths: [260, 420, 520, 840], format: 'webp' });
+    const img = await getImage({ src: cutoutImage(cake.cutout ?? ''), widths: [260, 420, 520, 840], format: 'webp' });
     return { cake, img };
   }),
 );

@@ -1,13 +1,14 @@
 ---
 // DESIGN.md "Cake card": white card (20px), a fixed 1:1 photo tile (14px, 8px inset), the name, then the
 // card-size WhatsApp button pinned to the bottom. No price. The cake's cutout (contain, 14px padding, cutout
-// shadow) when it has one, else its real photo (cover) until its cutout is ready.
+// shadow) when it has one, else its real photo (cover). A plain cake still waiting for its photo shows the
+// lavender "Slice photo coming" tile (DESIGN.md "Flavours"), and its message names it by flavour.
 import { Image } from 'astro:assets';
 import type { Cake } from '../data/cakes';
 import { cakeImage } from '../lib/cake-images';
-import { cutoutImage, hasCutout } from '../lib/cutouts';
+import { cutoutImage } from '../lib/cutouts';
 import { orderKindFor } from '../data/menu';
-import { cakeMessage } from '../lib/whatsapp';
+import { cakeMessage, plainCakeMessage } from '../lib/whatsapp';
 import WhatsAppButton from './WhatsAppButton.astro';
 
 interface Props {
@@ -18,31 +19,39 @@ interface Props {
   sizes?: string;
 }
 const { cake, heading: Heading = 'h3', sizes = '(min-width: 1120px) 260px, (min-width: 900px) 22vw, 45vw' } = Astro.props;
-const cutout = hasCutout(cake.slug);
+const tile = cake.cutout ? 'cutout' : cake.photo ? 'photo' : 'coming';
+const message = cake.flavour ? plainCakeMessage(cake.flavour) : cakeMessage(cake.name);
 ---
 
 <article class="flex w-full flex-col rounded-[20px] bg-white p-2" data-cake={cake.slug}>
   <!-- Fixed square: the image is absolutely positioned so a tall photo never stretches the tile. -->
-  <div class="relative aspect-square overflow-hidden rounded-[14px] bg-white" data-tile={cutout ? 'cutout' : 'photo'}>
-    <Image
-      src={cutout ? cutoutImage(cake.slug) : cakeImage(cake)}
-      alt={cake.alt}
-      widths={[240, 360, 540]}
-      sizes={sizes}
-      class={cutout ? 'cutout-shadow absolute inset-0 h-full w-full object-contain p-[14px]' : 'absolute inset-0 h-full w-full object-cover'}
-      loading="lazy"
-    />
+  <div class:list={['relative aspect-square overflow-hidden rounded-[14px]', tile === 'coming' ? 'bg-lavender' : 'bg-white']} data-tile={tile}>
+    {
+      tile === 'coming' ? (
+        <p class="absolute inset-0 m-0 flex items-center justify-center p-4 text-center text-sm font-bold text-purple">Slice photo coming</p>
+      ) : (
+        <Image
+          src={cake.cutout ? cutoutImage(cake.cutout) : cakeImage(cake)}
+          alt={cake.alt}
+          widths={[240, 360, 540]}
+          sizes={sizes}
+          class={cake.cutout ? 'cutout-shadow absolute inset-0 h-full w-full object-contain p-[14px]' : 'absolute inset-0 h-full w-full object-cover'}
+          loading="lazy"
+        />
+      )
+    }
   </div>
   <div class="flex flex-1 flex-col gap-3 px-2 pt-3 pb-2">
     <Heading class="m-0 font-sans text-base leading-[1.35] font-bold text-ink">{cake.name}</Heading>
     <!-- With JS it opens the order sheet (OrderSheet.astro); without JS it stays a wa.me link naming the cake. -->
     <WhatsAppButton
-      message={cakeMessage(cake.name)}
+      message={message}
       size="card"
       class="mt-auto"
       data-order-sheet="cake"
       data-order-name={cake.name}
       data-order-kind={orderKindFor(cake.category)}
+      data-order-flavour={cake.flavour}
     />
   </div>
 </article>

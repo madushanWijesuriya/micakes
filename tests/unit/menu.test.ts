@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { FLAVOURS, OCCASIONS, orderKindFor, sizesFor } from '../../src/data/menu';
+import { FLAVOURS, ICINGS, OCCASIONS, orderKindFor, sizesFor } from '../../src/data/menu';
 
 describe('menu (PRD "Flavours, icing and sizes", DESIGN.md "Order sheet")', () => {
   it('lists the PRD flavours', () => {
     expect(FLAVOURS).toEqual(['Chocolate', 'Butter', 'Chocolate ganache', 'Ribbon', 'Sponge', 'Fresh fruit']);
+  });
+
+  it('lists the PRD icing types', () => {
+    expect(ICINGS).toEqual(['Buttercream', 'Fondant', 'Ganache', 'Light icing']);
   });
 
   it('gives the sizes per kind of order', () => {

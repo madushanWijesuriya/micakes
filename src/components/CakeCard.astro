@@ -10,6 +10,7 @@ import { cutoutImage } from '../lib/cutouts';
 import { orderKindFor } from '../data/menu';
 import { infoLine } from '../lib/cake-filter';
 import { cakeMessage, plainCakeMessage } from '../lib/whatsapp';
+import { ALLERGEN_NOTE, ingredientsFor } from '../data/ingredients';
 import WhatsAppButton from './WhatsAppButton.astro';
 
 interface Props {
@@ -22,6 +23,7 @@ interface Props {
 const { cake, heading: Heading = 'h3', sizes = '(min-width: 1120px) 260px, (min-width: 900px) 22vw, 45vw' } = Astro.props;
 const tile = cake.cutout ? 'cutout' : cake.photo ? 'photo' : 'coming';
 const sizeList = sizesOf(cake).join('|');
+const ingredients = ingredientsFor(cake);
 const message = cake.flavour ? plainCakeMessage(cake.flavour) : cakeMessage(cake.name);
 ---
 
@@ -53,6 +55,15 @@ const message = cake.flavour ? plainCakeMessage(cake.flavour) : cakeMessage(cake
   <div class="flex flex-1 flex-col gap-3 px-2 pt-3 pb-2">
     <Heading class="m-0 font-sans text-base leading-[1.35] font-bold text-ink">{cake.name}</Heading>
     <p data-info class="m-0 text-[0.8125rem] leading-snug text-purple">{infoLine(cake)}</p>
+    <!-- DESIGN.md "Ingredients": native details, works without JS. -->
+    <details data-ingredients class="rounded-[14px] bg-lavender px-3 text-[0.8125rem] leading-snug text-ink">
+      <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 font-bold text-plum [&::-webkit-details-marker]:hidden">
+        <span>Ingredients<span class="sr-only"> of {cake.name}</span></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 shrink-0 fill-none stroke-current stroke-[3] motion-safe:transition-transform [details[open]_&]:rotate-180"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </summary>
+      <p data-ingredients-list class="m-0 pb-2">{ingredients}</p>
+      <p data-allergen class="m-0 pb-3 font-bold text-plum">{ALLERGEN_NOTE}</p>
+    </details>
     <!-- With JS it opens the order sheet (OrderSheet.astro); without JS it stays a wa.me link naming the cake. -->
     <WhatsAppButton
       message={message}

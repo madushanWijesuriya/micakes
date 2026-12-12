@@ -149,6 +149,8 @@ export interface Cake {
   /** Edited cutout in src/assets/cutouts/ (`npm run photos`), without `.webp`. */
   cutout?: string;
   alt: string;
+  /** Own ingredient list, exactly as the owner gave it; otherwise the category list in ingredients.ts is used. */
+  ingredients?: string;
   /** Only when the design cannot be made in every size of its kind (e.g. a tall cake has no 500g). See `sizesOf`. */
   sizes?: readonly string[];
   /** Original photo, for tracing back: `cake-NN.jpeg` in assets/raw/photos/, or the owner's "Raw photos" folder. */

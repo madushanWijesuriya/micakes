@@ -102,3 +102,6 @@ choice for the owner adds it here. Strike an item out once the owner has confirm
 
 ## Add to home screen, T26 (2026-12-13)
 - Installed app name and short name are both "Mi Cakes". Icon is the butterfly-and-cake logo mark (no wordmark) centred on lavender; the maskable one has extra padding. Please check it on a phone home screen. No offline mode.
+
+## Ingredients, T05 (2026-12-13, SAMPLE)
+- Every cake card has an "Ingredients" fold-out with the list and an allergen note. **All wording is sample text by Claude**, one list per category in `src/data/ingredients.ts` plus one general allergen note. Please send the real lists (per cake or per category) and which allergens to show; a single cake can get its own list.

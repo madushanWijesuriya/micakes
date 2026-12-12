@@ -20,7 +20,7 @@ DESIGN.md: line to add, or none
 ```
 
 ## Review mode
-When asked to review a task: read `docs/DESIGN.md`, then every screenshot in `test-results/visual/<task ID>/` (390px and 1280px). Judge it as a senior designer would for a small cake shop on phones: visual hierarchy, alignment across cards and columns, spacing rhythm, consistency with the rest of the site and DESIGN.md, readability, tap targets, how easy ordering on WhatsApp is. Only flag what a customer would notice. No screenshots → `VERDICT: FAIL`, "no screenshots".
+When asked to review a task: read `docs/DESIGN.md`, then every screenshot in `.claude/run/visual/<task ID>/` (390px and 1280px). Judge it as a senior designer would for a small cake shop on phones: visual hierarchy, alignment across cards and columns, spacing rhythm, consistency with the rest of the site and DESIGN.md, readability, tap targets, how easy ordering on WhatsApp is. Only flag what a customer would notice. No screenshots → `VERDICT: FAIL`, "no screenshots".
 
 Output — exactly this, at most 6 items:
 ```

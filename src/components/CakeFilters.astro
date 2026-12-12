@@ -39,7 +39,20 @@ const chip =
         </div>
       )
     }
-    <div data-filters-js hidden class="flex flex-col gap-5">
+    <div data-filters-js hidden>
+      <button
+        type="button"
+        data-filters-toggle
+        aria-expanded="false"
+        aria-controls="filter-groups"
+        class="mb-0 flex min-h-11 w-full items-center justify-between rounded-full bg-lavender px-5 font-bold text-ink hover:bg-pink min-[700px]:hidden"
+      >
+        <span data-filters-toggle-label>Filters</span>
+        <svg aria-hidden="true" viewBox="0 0 12 8" width="12" height="8" class="transition-transform [[aria-expanded=true]>&]:rotate-180">
+          <path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+      <div id="filter-groups" data-filters-body data-collapsed="true" class="mt-5 flex flex-col gap-5 max-[699px]:data-[collapsed=true]:hidden min-[700px]:mt-0">
       {
         groups.map((g) => (
           <div role="group" aria-labelledby={`filter-label-${g.key}`}>
@@ -54,6 +67,7 @@ const chip =
           </div>
         ))
       }
+      </div>
     </div>
   </div>
 
@@ -115,6 +129,10 @@ const chip =
     if (nojs) nojs.hidden = true;
     root.querySelector<HTMLElement>('[data-filters-js]')!.hidden = false;
 
+    const toggle = root.querySelector<HTMLButtonElement>('[data-filters-toggle]')!;
+    const toggleLabel = root.querySelector<HTMLElement>('[data-filters-toggle-label]')!;
+    const body = root.querySelector<HTMLElement>('[data-filters-body]')!;
+
     let filters = parseFilters(location.search, { cat: values('cat'), flavour: values('flavour'), icing: values('icing') });
 
     const render = () => {
@@ -148,14 +166,20 @@ const chip =
 
       result.textContent = resultLine(count, flavourName);
       empty.hidden = count > 0;
-      clearAll.hidden = !(filters.cat || filters.flavour || filters.icing);
+      const active = [filters.cat, filters.flavour, filters.icing].filter(Boolean).length;
+      toggleLabel.textContent = active ? `Filters (${active})` : 'Filters';
+      clearAll.hidden = !active;
       history.replaceState(null, '', `${location.pathname}${filtersQuery(filters)}`);
     };
 
     root.addEventListener('click', (event) => {
       const target = event.target as Element;
       const chip = target.closest<HTMLButtonElement>('[data-filter]');
-      if (chip) {
+      if (target.closest('[data-filters-toggle]')) {
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(open));
+        body.dataset.collapsed = String(!open);
+      } else if (chip) {
         const key = chip.dataset.filter as keyof Filters;
         filters = { ...filters, [key]: filters[key] === chip.dataset.value ? '' : (chip.dataset.value ?? '') };
         render();
@@ -163,7 +187,9 @@ const chip =
         filters = { cat: '', flavour: '', icing: '' };
         render();
         // The button that was pressed is gone now (hidden), so focus goes back to the first chip.
-        root.querySelector<HTMLElement>('[data-filter]')?.focus();
+        // On a phone with the groups closed that chip is not visible, so the Filters button gets focus instead.
+        const first = root.querySelector<HTMLElement>('[data-filter]');
+        (first && first.offsetParent !== null ? first : toggle).focus();
       }
     });
 

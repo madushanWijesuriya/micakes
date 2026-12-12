@@ -74,6 +74,47 @@ test('a category page filters only its own cards and keeps the state in the URL'
   await expect(cards).toHaveCount(expected);
 });
 
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('the filters collapse behind a button that shows the count', async ({ page }) => {
+    await page.goto('/cakes/');
+    const toggle = page.getByRole('button', { name: /^Filters/ });
+    const chocolate = page.getByRole('button', { name: 'Chocolate', exact: true });
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(chocolate).toBeHidden();
+    await expect(page.locator('[data-filter-result]')).toBeVisible();
+
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await chocolate.click();
+    await expect(toggle).toHaveText(/Filters \(1\)/);
+
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(chocolate).toBeHidden();
+    await expect(page.locator('[data-filter-result]')).toContainText('chocolate');
+
+    await page.getByRole('button', { name: 'Clear all' }).click();
+    await expect(toggle).toHaveText('Filters');
+    await expect(toggle).toBeFocused();
+  });
+
+  test('a category page collapses too and keeps its category chips', async ({ page }) => {
+    await page.goto('/cakes/birthday-cakes/');
+    await expect(page.getByRole('button', { name: /^Filters/ })).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('[data-filter="icing"]').first()).toBeHidden();
+    await expect(page.locator('[data-category-chips]')).toBeVisible();
+  });
+});
+
+test('from 700px the filters stay open and there is no Filters button', async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 900 });
+  await page.goto('/cakes/');
+  await expect(page.getByRole('button', { name: /^Filters/ })).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Chocolate', exact: true })).toBeVisible();
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 

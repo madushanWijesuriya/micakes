@@ -96,3 +96,6 @@ choice for the owner adds it here. Strike an item out once the owner has confirm
 
 ## Category page filters, T29 (2026-12-13)
 - Category pages now show the same Flavour and Icing chips as /cakes/ (no Cakes group; the category chips stay links). Filters apply only to that page.
+
+## Compact filters on phones, T30 (2026-12-13)
+- Under 700px the Flavour/Icing/Cakes chips sit behind a "Filters" button showing "Filters (2)" when 2 are active. Category link chips stay visible. Wording "Filters" is Claude's, please check.

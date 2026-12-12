@@ -2,7 +2,7 @@
 // `npm run build` writes dist/, and `wrangler deploy` uploads it. No Worker script, no SSR adapter.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "micakes",
+  "name": "micakesclaude",
   "compatibility_date": "2025-09-01",
   "assets": {
     "directory": "./dist",

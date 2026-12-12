@@ -92,7 +92,7 @@ export const CAKES_INDEX = {
   title: 'Cakes in Sri Lanka, made in Nugegoda | Mi Cakes',
   h1: 'Cakes in Sri Lanka, made in Nugegoda',
   description: 'Birthday, kids, theme and anniversary cakes, cup cakes and plain cakes by Mi Cakes, Nugegoda, delivered across Colombo District. Ask the price on WhatsApp.',
-  intro: 'Pick a category to see cakes we have made. Every cake is made to order, so any design can be changed for you.',
+  intro: 'Filter by kind, flavour or icing to see cakes we have made. Every cake is made to order, so any design can be changed for you.',
 };
 
 export interface Cake {

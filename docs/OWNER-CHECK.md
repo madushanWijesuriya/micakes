@@ -18,3 +18,10 @@ choice for the owner adds it here. Strike an item out once the owner has confirm
   5 show "Slice photo coming" until T15.
 - **Cutouts not used yet** (real photo is HEIC only): "Happy Birthday DAD" chocolate cake, peach macaron drip
   cake, single yellow rose cupcake. Send a JPG to add them.
+
+## T14 Cakes page filters
+- **/cakes/ shows every cake**, also the ones without an edited cutout (they show the real photo), like the
+  category pages do. DESIGN.md says only cutout cakes should appear there. Pick one: show all, or only cutouts
+  (then DESIGN.md or the code changes).
+- **Page intro** changed to "Filter by kind, flavour or icing to see cakes we have made. …".
+- **Empty state** copy: "Nothing matches that yet" + WhatsApp button, "Plan a custom cake" and "Clear filters".

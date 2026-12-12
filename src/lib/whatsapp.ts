@@ -15,6 +15,11 @@ export function cakeMessage(cakeName: string): string {
   return `${GREETING} I'd like to order / ask the price of: ${cakeName}`;
 }
 
+/** Cake with a flavour picked in the Cakes page filter (DESIGN.md "Messages"). */
+export function cakeFlavourMessage(cakeName: string, flavour: string): string {
+  return `${cakeMessage(cakeName)} (${flavour.toLowerCase()})`;
+}
+
 /** `label` is the category's singular WhatsApp label from PRD, e.g. "birthday cake". */
 export function categoryMessage(label: string): string {
   return `${GREETING} I'd like to order / ask the price of a ${label}`;

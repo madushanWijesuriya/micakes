@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CategoryTile from '../../components/CategoryTile.astro';
+import CakeFilters from '../../components/CakeFilters.astro';
 import CustomCakePanel from '../../components/CustomCakePanel.astro';
 import PageTitle from '../../components/PageTitle.astro';
-import { CAKES_INDEX, SHOWN_CATEGORIES, coverOf } from '../../data/cakes';
+import { CAKES_INDEX } from '../../data/cakes';
 ---
 
 <BaseLayout
@@ -20,16 +20,7 @@ import { CAKES_INDEX, SHOWN_CATEGORIES, coverOf } from '../../data/cakes';
     <CustomCakePanel />
   </section>
 
-  <section class="container-page mt-16">
-    <h2>Cake categories</h2>
-    <ul class="grid grid-cols-2 gap-3 min-[480px]:gap-4 min-[900px]:grid-cols-4">
-      {
-        SHOWN_CATEGORIES.map((category, i) => (
-          <li>
-            <CategoryTile category={category} cover={coverOf(category.slug)} eager={i < 2} />
-          </li>
-        ))
-      }
-    </ul>
+  <section class="container-page mt-8">
+    <CakeFilters />
   </section>
 </BaseLayout>

@@ -8,6 +8,7 @@ import type { Cake } from '../data/cakes';
 import { cakeImage } from '../lib/cake-images';
 import { cutoutImage } from '../lib/cutouts';
 import { orderKindFor } from '../data/menu';
+import { infoLine } from '../lib/cake-filter';
 import { cakeMessage, plainCakeMessage } from '../lib/whatsapp';
 import WhatsAppButton from './WhatsAppButton.astro';
 
@@ -23,7 +24,13 @@ const tile = cake.cutout ? 'cutout' : cake.photo ? 'photo' : 'coming';
 const message = cake.flavour ? plainCakeMessage(cake.flavour) : cakeMessage(cake.name);
 ---
 
-<article class="flex w-full flex-col rounded-[20px] bg-white p-2" data-cake={cake.slug}>
+<article
+  class="flex w-full flex-col rounded-[20px] bg-white p-2"
+  data-cake={cake.slug}
+  data-category={cake.category}
+  data-icing={cake.icing}
+  data-flavour={cake.flavour}
+>
   <!-- Fixed square: the image is absolutely positioned so a tall photo never stretches the tile. -->
   <div class:list={['relative aspect-square overflow-hidden rounded-[14px]', tile === 'coming' ? 'bg-lavender' : 'bg-white']} data-tile={tile}>
     {
@@ -43,6 +50,7 @@ const message = cake.flavour ? plainCakeMessage(cake.flavour) : cakeMessage(cake
   </div>
   <div class="flex flex-1 flex-col gap-3 px-2 pt-3 pb-2">
     <Heading class="m-0 font-sans text-base leading-[1.35] font-bold text-ink">{cake.name}</Heading>
+    <p data-info class="m-0 text-[0.8125rem] leading-snug text-purple">{infoLine(cake)}</p>
     <!-- With JS it opens the order sheet (OrderSheet.astro); without JS it stays a wa.me link naming the cake. -->
     <WhatsAppButton
       message={message}

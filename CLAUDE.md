@@ -27,4 +27,5 @@ Astro + Tailwind (static), Vitest, Playwright, Lighthouse CI, GitHub Actions. Se
 - `docs/PHOTOS.md` — photo edit prompt + cutout pipeline
 
 ## Workflow
-Use `/next-task`. One task per session; owner runs `/clear` between tasks.
+- `/run-all` — runs every task it can, through role agents (`engineer`, `ba`, `uiux`, `qa`, `reviewer`, `devops`, `pa`), parks owner questions in `docs/OWNER-QUESTIONS.md`, ends with a daily summary in `docs/daily/`. No `/clear` needed.
+- `/next-task` — one task by hand; owner runs `/clear` between tasks.

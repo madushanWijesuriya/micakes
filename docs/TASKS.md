@@ -1,6 +1,6 @@
 # Task Queue
 
-Format: `- [ ] <ID> <title> — acceptance: <criteria>`. `/next-task` takes the first unchecked line. **(owner input)** = Claude asks the owner and stops until answered.
+Format: `- [ ] <ID> <title> — acceptance: <criteria>`. `/next-task` takes the first unchecked line. **(owner input)** = `/next-task` asks the owner and stops until answered; `/run-all` parks the questions in `docs/OWNER-QUESTIONS.md` and skips the task until they are answered.
 
 - [x] D1 Collect inputs (owner input) — acceptance: logo + 10–15 photos in `assets/raw/`, 2–3 reference sites noted in PRD, brand colours extracted into PRD
 - [x] D2 2–3 throwaway homepage mockups via `frontend-design` in `mockups/` (owner input) — acceptance: owner picks or mixes one

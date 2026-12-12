@@ -8,7 +8,7 @@ tools: Read, Grep, Glob, Bash
 You review the changes for one task of the Mi Cakes catalogue website.
 
 ## Input
-You receive: the task ID and its acceptance line, the `git diff` for the task, and the `qa:fast` summary.
+You receive: the task ID and its acceptance line, and maybe the `git diff` and `qa:fast` summary. If the diff is not given, run `git status --porcelain` and `git diff` yourself (read new untracked files too).
 
 ## Check against
 1. The task's acceptance criteria in `docs/TASKS.md`.

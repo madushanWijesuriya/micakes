@@ -12,22 +12,21 @@ const FLAVOUR_TEXT: Record<Flavour, string | null> = {
   Butter: null,
   'Chocolate ganache': null,
   Ribbon: null,
-  Sponge: null,
-  'Fresh fruit': null,
+  Marble: null,
 };
 
-/** One line per icing type. Ganache and Light icing use the PRD's own wording; the rest wait for the owner. */
+/** One line per icing type. Ganache uses the PRD's wording and No icing the owner's (2026-12-12); the rest wait for the owner. */
 const ICING_TEXT: Record<Icing, string | null> = {
   Buttercream: null,
-  Fondant: null,
+  'Fondant topper': null,
   Ganache: 'A glossy chocolate coating.',
-  'Light icing': 'A thin layer of cream. Works with any flavour.',
+  'No icing': 'Just the cake, with no icing on top.',
 };
 
 export interface FlavourCard {
   name: Flavour;
   description: string | null;
-  /** The flavour's plain cake, when it has a photo; null shows the "Slice photo coming" tile. */
+  /** The flavour's normal cake, when it has a photo; null shows the "Slice photo coming" tile. */
   photo: Cake | null;
 }
 

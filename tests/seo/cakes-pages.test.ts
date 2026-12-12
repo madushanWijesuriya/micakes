@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'node-html-parser';
 import { describe, expect, it } from 'vitest';
-import { CATEGORIES, SHOWN_CATEGORIES, cakes, cakesIn } from '../../src/data/cakes';
+import { CATEGORIES, SHOWN_CATEGORIES, cakes, cakesIn, sizesOf } from '../../src/data/cakes';
 import { FLAVOURS, ICINGS } from '../../src/data/menu';
 import { infoLine } from '../../src/lib/cake-filter';
 import { CTA_LABEL, cakeMessage, categoryMessage, generalMessage, plainCakeMessage } from '../../src/lib/whatsapp';
@@ -43,6 +43,9 @@ describe('/cakes/', () => {
     for (const [i, card] of cards.entries()) {
       expect(card.querySelector('[data-info]')?.textContent).toBe(infoLine(cakes[i]));
       const a = card.querySelector('a[href^="https://wa.me/"]');
+      // The card's own sizes reach the filter script and the order sheet.
+      expect(card.getAttribute('data-sizes'), cakes[i].slug).toBe(sizesOf(cakes[i]).join('|'));
+      expect(a?.getAttribute('data-order-sizes-allowed'), cakes[i].slug).toBe(sizesOf(cakes[i]).join('|'));
       expect(a?.textContent.trim()).toBe(CTA_LABEL);
       expect(waText(a!.getAttribute('href')!)).toBe(cakes[i].flavour ? plainCakeMessage(cakes[i].flavour!) : cakeMessage(cakes[i].name));
     }

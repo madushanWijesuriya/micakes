@@ -1,8 +1,8 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { CATEGORIES, SHOWN_CATEGORIES, cakes, cakesIn, plainCakeFor } from '../../src/data/cakes';
-import { FLAVOURS, ICINGS } from '../../src/data/menu';
+import { CATEGORIES, SHOWN_CATEGORIES, cakes, cakesIn, categoryBySlug, plainCakeFor, sizesOf } from '../../src/data/cakes';
+import { FLAVOURS, ICINGS, orderKindFor, sizesFor } from '../../src/data/menu';
 import { findPriceText } from '../../src/lib/price-guard';
 
 const PHOTOS = join(process.cwd(), 'src/assets/cakes');
@@ -12,15 +12,19 @@ const CUTOUTS = join(process.cwd(), 'src/assets/cutouts');
 const CUTOUTS_WAITING = ['chocolate-happy-birthday-dad-cake', 'peach-macaron-drip-birthday-cake', 'single-yellow-rose-cupcake'];
 
 describe('categories (PRD v2)', () => {
-  it('are the 7 PRD v2 categories and URLs, in filter order', () => {
+  it('are the 11 PRD categories and URLs, in filter order', () => {
     expect(CATEGORIES.map((c) => c.slug)).toEqual([
       'birthday-cakes',
       'kids-cakes',
       'theme-cakes',
+      'wedding-cakes',
       'anniversary-cakes',
       'bento-cakes',
+      'slab-cakes',
       'cupcakes',
-      'plain-cakes',
+      'brownies',
+      'cookies',
+      'normal-cakes',
     ]);
   });
 
@@ -54,7 +58,7 @@ describe('cakes', () => {
     expect(ICINGS).toContain(cake.icing);
     expect(cake.name.trim()).toBeTruthy();
     expect(cake.alt.trim().length).toBeGreaterThan(15);
-    if (cake.category !== 'plain-cakes') expect(cake.photo, 'only plain cakes may wait for a photo').toBeTruthy();
+    if (cake.category !== 'normal-cakes') expect(cake.photo, 'only normal cakes may wait for a photo').toBeTruthy();
     if (cake.photo) {
       // Keyword file name: kebab-case, says cake(s)/cupcake(s), no camera-style names.
       expect(cake.photo).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*\.jpe?g$/);
@@ -78,11 +82,51 @@ describe('cakes', () => {
   it('have a plain cake for every flavour, and only plain cakes carry a flavour', () => {
     for (const f of FLAVOURS) {
       const plain = plainCakeFor(f);
-      expect(plain?.category, f).toBe('plain-cakes');
+      expect(plain?.category, f).toBe('normal-cakes');
       expect(plain?.flavour, f).toBe(f);
     }
-    expect(cakesIn('plain-cakes')).toHaveLength(FLAVOURS.length);
-    for (const c of cakes) expect(Boolean(c.flavour), c.slug).toBe(c.category === 'plain-cakes');
+    expect(cakesIn('normal-cakes')).toHaveLength(FLAVOURS.length);
+    for (const c of cakes) expect(Boolean(c.flavour), c.slug).toBe(c.category === 'normal-cakes');
+  });
+
+  it('show only cakes with an edited cutout, plus the normal cakes (owner, 2026-12-12)', () => {
+    for (const c of cakes) {
+      if (c.category !== 'normal-cakes') expect(c.cutout, c.slug).toBeTruthy();
+    }
+    expect(cakesIn('normal-cakes')).toHaveLength(FLAVOURS.length);
+  });
+
+  it('split wedding and engagement from anniversary and love; an empty category gets no page', () => {
+    expect(cakesIn('wedding-cakes').map((c) => c.slug)).toEqual(['ring-topper-wedding-cake']);
+    expect(cakesIn('anniversary-cakes')).toEqual([]);
+    expect(SHOWN_CATEGORIES.map((c) => c.slug)).not.toContain('anniversary-cakes');
+  });
+
+  it('hide Brownies and Cookies until they have photos (owner, 2026-12-12)', () => {
+    expect(categoryBySlug('brownies')?.name).toBe('Brownies');
+    expect(categoryBySlug('cookies')?.name).toBe('Cookies');
+    const shown = SHOWN_CATEGORIES.map((c) => c.slug);
+    expect(shown).not.toContain('brownies');
+    expect(shown).not.toContain('cookies');
+  });
+
+  it('offer only sizes of their kind, in order; a design can list its own sizes', () => {
+    for (const cake of cakes) {
+      const all = sizesFor(orderKindFor(cake.category));
+      const own = sizesOf(cake);
+      expect(own.length, cake.slug).toBeGreaterThan(0);
+      expect(own, cake.slug).toEqual(all.filter((s) => own.includes(s)));
+    }
+    expect(sizesOf({ category: 'birthday-cakes', sizes: ['1kg', '1.5kg', 'Bigger'] })).toEqual(['1kg', '1.5kg', 'Bigger']);
+    expect(sizesOf(cakes.find((c) => c.slug === 'pink-butterfly-birthday-cake')!)).toEqual(sizesFor('cake'));
+  });
+
+  it('normal cakes are named "Normal" and have no icing, except the ganache one (owner, 2026-12-12)', () => {
+    for (const c of cakesIn('normal-cakes')) {
+      expect(c.name, c.slug).toMatch(/^Normal /);
+      expect(c.slug, c.slug).toMatch(/^normal-/);
+      expect(c.icing, c.slug).toBe(c.flavour === 'Chocolate ganache' ? 'Ganache' : 'No icing');
+    }
   });
 
   it('carry no price field or price text (SEO #10)', () => {

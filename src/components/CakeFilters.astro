@@ -102,7 +102,12 @@ const chip =
       let count = 0;
       for (const li of cards) {
         const card = li.querySelector<HTMLElement>('[data-cake]')!;
-        const cake = { category: card.dataset.category ?? '', icing: card.dataset.icing ?? '', flavour: card.dataset.flavour };
+        const cake = {
+          category: card.dataset.category ?? '',
+          icing: card.dataset.icing ?? '',
+          flavour: card.dataset.flavour,
+          sizes: card.dataset.sizes?.split('|'),
+        };
         const show = cakeMatches(cake, filters);
         li.hidden = !show;
         if (!show) continue;

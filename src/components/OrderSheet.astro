@@ -2,7 +2,8 @@
 // DESIGN.md "Order sheet" and "Custom cake". One native <dialog> per page (BaseLayout). Any element with
 // `data-order-sheet` opens it:
 //   data-order-sheet="cake"    a card's WhatsApp link; also data-order-name (the title) and data-order-kind
-//                              (cake | plain | cupcakes | bento, picks the sizes). The link's own ?text= is the
+//                              (cake | plain | cupcakes | bento, picks the sizes). data-order-sizes-allowed="1kg|…"
+//                              hides the sizes that design cannot be made in. The link's own ?text= is the
 //                              first message line, so a card keeps working as a plain wa.me link without JS.
 //                              data-order-flavour="<flavour>" marks a card whose flavour is already set
 //                              (plain cakes, Flavours cards): the Flavour chips are hidden.
@@ -242,6 +243,9 @@ const hint = 'mt-1 text-sm text-ink';
       flavours.hidden = fixedFlavour;
       const sizeKind = kind === 'plain' ? 'cake' : kind;
       for (const set of sizeSets) set.hidden = set.dataset.orderSizes !== sizeKind;
+      // A tall design cannot be made in the smallest sizes: show only the ones it allows.
+      const allowed = custom ? null : from.dataset.orderSizesAllowed?.split('|');
+      for (const c of chips) if (c.dataset.chip === 'size') c.hidden = Boolean(allowed && !allowed.includes(c.dataset.value ?? ''));
 
       update();
       dialog.showModal();

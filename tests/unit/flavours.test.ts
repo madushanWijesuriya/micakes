@@ -13,7 +13,7 @@ describe('flavours page data (T15)', () => {
 
   it('uses the plain cake photo as the slice photo, or null for the "Slice photo coming" tile', () => {
     const ganache = FLAVOUR_CARDS.find((f) => f.name === 'Chocolate ganache')!;
-    expect(ganache.photo?.photo).toBe('plain-chocolate-ganache-cake.jpeg');
+    expect(ganache.photo?.photo).toBe('normal-chocolate-ganache-cake.jpeg');
     expect(FLAVOUR_CARDS.find((f) => f.name === 'Butter')!.photo).toBeNull();
   });
 

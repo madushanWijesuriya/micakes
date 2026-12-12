@@ -4,7 +4,7 @@
 // shadow) when it has one, else its real photo (cover). A plain cake still waiting for its photo shows the
 // lavender "Slice photo coming" tile (DESIGN.md "Flavours"), and its message names it by flavour.
 import { Image } from 'astro:assets';
-import type { Cake } from '../data/cakes';
+import { sizesOf, type Cake } from '../data/cakes';
 import { cakeImage } from '../lib/cake-images';
 import { cutoutImage } from '../lib/cutouts';
 import { orderKindFor } from '../data/menu';
@@ -21,6 +21,7 @@ interface Props {
 }
 const { cake, heading: Heading = 'h3', sizes = '(min-width: 1120px) 260px, (min-width: 900px) 22vw, 45vw' } = Astro.props;
 const tile = cake.cutout ? 'cutout' : cake.photo ? 'photo' : 'coming';
+const sizeList = sizesOf(cake).join('|');
 const message = cake.flavour ? plainCakeMessage(cake.flavour) : cakeMessage(cake.name);
 ---
 
@@ -30,6 +31,7 @@ const message = cake.flavour ? plainCakeMessage(cake.flavour) : cakeMessage(cake
   data-category={cake.category}
   data-icing={cake.icing}
   data-flavour={cake.flavour}
+  data-sizes={sizeList}
 >
   <!-- Fixed square: the image is absolutely positioned so a tall photo never stretches the tile. -->
   <div class:list={['relative aspect-square overflow-hidden rounded-[14px]', tile === 'coming' ? 'bg-lavender' : 'bg-white']} data-tile={tile}>
@@ -60,6 +62,7 @@ const message = cake.flavour ? plainCakeMessage(cake.flavour) : cakeMessage(cake
       data-order-name={cake.name}
       data-order-kind={orderKindFor(cake.category)}
       data-order-flavour={cake.flavour}
+      data-order-sizes-allowed={sizeList}
     />
   </div>
 </article>

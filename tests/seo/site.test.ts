@@ -9,6 +9,8 @@ import { describe, expect, it } from 'vitest';
 import { findPriceText } from '../../src/lib/price-guard';
 import { business, isBusinessComplete, locationLine } from '../../src/data/business';
 import { CTA_LABEL } from '../../src/lib/whatsapp';
+import { SHOWN_CATEGORIES } from '../../src/data/cakes';
+import { NAV_ITEMS } from '../../src/lib/nav';
 
 const DIST = join(process.cwd(), 'dist');
 
@@ -119,6 +121,22 @@ describe.each(pages)('$path', ({ path, root }) => {
     expect(footer).toContain(business.name);
     expect(footer).toContain(locationLine);
     expect(footer).toContain(business.telephone ?? '');
+  });
+
+  it('has a full footer: page links, category links, WhatsApp, order notes and copyright (DESIGN.md Footer)', () => {
+    const footer = root.querySelector('footer')!;
+    const hrefs = footer.querySelectorAll('a').map((a) => a.getAttribute('href'));
+    const pagePaths = new Set(pages.map((p) => p.path));
+    for (const item of NAV_ITEMS.filter((n) => pagePaths.has(n.href))) expect(hrefs, item.href).toContain(item.href);
+    for (const c of SHOWN_CATEGORIES) expect(hrefs, c.slug).toContain(`/cakes/${c.slug}/`);
+    const wa = footer.querySelector(`a[href^="https://wa.me/${business.whatsapp}?text="]`);
+    expect(wa?.textContent.trim()).toBe(CTA_LABEL);
+    const text = footer.textContent.replace(/\s+/g, ' ');
+    expect(text).toContain(business.tagline);
+    expect(text).toContain('Please order at least 4 days ahead');
+    expect(text).toContain('Pickup in Nugegoda');
+    expect(text).toContain(`© ${new Date().getFullYear()} ${business.name}`);
+    expect(footer.querySelector('nav[aria-label]'), 'footer nav is labelled').not.toBeNull();
   });
 
   it('has a WhatsApp CTA to the owner number with the fixed label', () => {

@@ -51,29 +51,37 @@ Mi Cakes
 - Opening hours: not given yet (asked in T08)
 
 ## Cake categories
-v2, from the owner's WhatsApp Business catalogue (about 55 items), agreed on 2026-12-11. These replace the 4 categories from T02. The site has not launched yet, so the old URLs need no redirects.
+v2, from the owner's WhatsApp Business catalogue (about 55 items), agreed on 2026-12-11. These replace the 4 categories from T02. The site has not launched yet, so the old URLs need no redirects. On 2026-12-12 the owner split Love & anniversary into Wedding & engagement and Anniversary & love, and added Slab cakes.
 
 | Category | URL | Main keyword | WhatsApp label (singular) |
 |---|---|---|---|
 | Birthday | `/cakes/birthday-cakes/` | birthday cake near me | birthday cake |
 | Kids | `/cakes/kids-cakes/` | kids birthday cake *(proposed)* | kids cake |
 | Theme | `/cakes/theme-cakes/` | custom design cake | theme cake |
-| Love & anniversary | `/cakes/anniversary-cakes/` | anniversary cake *(proposed)*; also wedding cake, homecoming cake | anniversary or homecoming cake |
+| Wedding & engagement | `/cakes/wedding-cakes/` | wedding cake; also engagement cake, homecoming cake | wedding or engagement cake |
+| Anniversary & love | `/cakes/anniversary-cakes/` | anniversary cake *(proposed)* | anniversary cake |
 | Bento | `/cakes/bento-cakes/` | bento cake *(proposed)* | bento cake |
+| Slab | `/cakes/slab-cakes/` | slab cake *(proposed)* | slab cake |
 | Cupcakes & eclairs | `/cakes/cupcakes/` | cup cakes, wedding cup cakes | cupcake order |
-| Plain cakes | `/cakes/plain-cakes/` | ribbon cake, butter cake *(proposed)* | plain cake |
+| Brownies | `/cakes/brownies/` | brownies *(proposed)* | brownie order |
+| Cookies | `/cakes/cookies/` | cookies *(proposed)* | cookie order |
+| Normal cakes | `/cakes/normal-cakes/` | ribbon cake, butter cake *(proposed)* | normal cake |
 
-- Love & anniversary covers anniversary, engagement ("Mr & Mrs to be") and **homecoming** cakes. The two-tier rose cake is a real homecoming cake, not a display structure.
+- Wedding & engagement covers wedding, engagement ("Mr & Mrs to be") and **homecoming** cakes. The two-tier rose cake is a real homecoming cake, not a display structure.
+- Anniversary & love covers anniversary cakes and other love cakes (red hearts, couple portraits).
+- Slab cakes, Bento, Brownies and Cookies (Brownies and Cookies added by the owner on 2026-12-12) have no photos yet, so they get no page or link until they do.
+- **Only cakes with an edited cutout are on the site** (owner, 2026-12-12), on the cake cards and in the Gallery. A cake without a cutout comes back once its cutout is made. Normal cakes stay, with "Slice photo coming" until their photo. Anniversary & love has no cutout yet, so it has no page for now.
 - Theme covers hobby and job themes: gym, chef, makeup, tuxedo, guitar, "Best Dad".
-- Plain cakes have no decoration. Each flavour is sold plain, and each needs a slice photo.
+- Normal cakes (the owner's name for plain cakes, 2026-12-12) have no icing and no decoration. Each flavour is sold as a normal cake, and each needs a slice photo.
 - The cigarette-theme cake stays off the site (T02 decision), even though it is in the catalogue.
 - Keywords marked *(proposed)* are not on the owner's list yet. The owner confirms them in T13.
 
 ## Flavours, icing and sizes
-- **Flavours:** Chocolate, Butter, Chocolate ganache, Ribbon, Sponge, Fresh fruit (pineapple has been made; mango and strawberry are possible). Any design can be made in any flavour, and all of them are also sold plain.
-- **Icing:** Buttercream, Fondant, Ganache, Light icing. Ganache (a glossy chocolate coating, as on the "Happy Birthday DAD" cake) was added on 2026-12-12. Light icing (a thin layer of cream) works with any flavour. Each cake design is tagged with its icing by the owner (T13), because a fondant design differs from a buttercream one.
+- **Flavours:** Chocolate, Butter, Chocolate ganache, Ribbon, Marble. Any design can be made in any flavour, and all of them are also sold as normal cakes. (Owner, 2026-12-12: Marble added; Sponge and Fresh fruit removed.)
+- **Icing:** Buttercream, Fondant topper, Ganache, No icing. Owner, 2026-12-12: "Fondant" is called "Fondant topper"; Light icing is not a real kind of cake, so it became "No icing", which lets a customer filter for cakes without icing (the normal cakes). Ganache (a glossy chocolate coating, as on the "Happy Birthday DAD" cake) was added on 2026-12-12. Each cake design is tagged with its icing by the owner (T13), because a fondant design differs from a buttercream one.
 - **Sizes:** 500g, 750g, 1kg, 1.5kg, or bigger on request. Bento is 250g. Cupcakes come in boxes of 12 or 24. Sizes are shown as text, never with a price, and there is no size filter.
-- Never say "healthy" (it would be a health claim). Describe what is true instead: "fresh pineapple", "light icing".
+- **Sizes per design** (owner, 2026-12-12): the size depends on the design, and some tall cakes cannot be made as 500g. Such a cake lists only the sizes it can be made in, on its card and in the order sheet.
+- Never say "healthy" (it would be a health claim). Describe what is true instead, such as "no icing".
 - Not offered yet (owner to decide later): red velvet, black forest, coffee, love cake, rich cake and other ideas from the 2026-12-11 list. A new item goes on the site only after the owner has made it and photographed it.
 
 ## Target keywords

@@ -4,18 +4,18 @@ import { cakeMatches, filtersQuery, infoLine, parseFilters, resultLine, sizesTex
 import { cakeFlavourMessage, cakeMessage } from '../../src/lib/whatsapp';
 
 const allowed = {
-  cat: ['birthday-cakes', 'plain-cakes'],
+  cat: ['birthday-cakes', 'normal-cakes'],
   flavour: ['butter', 'chocolate-ganache'],
-  icing: ['buttercream', 'light-icing'],
+  icing: ['buttercream', 'no-icing'],
 };
 const none: Filters = { cat: '', flavour: '', icing: '' };
 
 describe('parseFilters / filtersQuery (state in the URL)', () => {
   it('reads cat, flavour and icing from the query', () => {
-    expect(parseFilters('?cat=plain-cakes&flavour=chocolate-ganache&icing=light-icing', allowed)).toEqual({
-      cat: 'plain-cakes',
+    expect(parseFilters('?cat=normal-cakes&flavour=chocolate-ganache&icing=no-icing', allowed)).toEqual({
+      cat: 'normal-cakes',
       flavour: 'chocolate-ganache',
-      icing: 'light-icing',
+      icing: 'no-icing',
     });
   });
 
@@ -33,24 +33,25 @@ describe('parseFilters / filtersQuery (state in the URL)', () => {
 
   it('makes a URL value from a name', () => {
     expect(valueOf('Chocolate ganache')).toBe('chocolate-ganache');
-    expect(valueOf('Light icing')).toBe('light-icing');
+    expect(valueOf('Fondant topper')).toBe('fondant-topper');
+    expect(valueOf('No icing')).toBe('no-icing');
   });
 });
 
 describe('cakeMatches', () => {
   const design = { category: 'birthday-cakes', icing: 'Buttercream' };
-  const plainButter = { category: 'plain-cakes', icing: 'Light icing', flavour: 'Butter' };
-  const plainRibbon = { category: 'plain-cakes', icing: 'Light icing', flavour: 'Ribbon' };
+  const plainButter = { category: 'normal-cakes', icing: 'No icing', flavour: 'Butter' };
+  const plainRibbon = { category: 'normal-cakes', icing: 'No icing', flavour: 'Ribbon' };
 
   it('shows everything with no filter', () => {
     for (const c of [design, plainButter, plainRibbon]) expect(cakeMatches(c, none)).toBe(true);
   });
 
   it('category and icing filter every cake', () => {
-    expect(cakeMatches(design, { ...none, cat: 'plain-cakes' })).toBe(false);
-    expect(cakeMatches(plainButter, { ...none, cat: 'plain-cakes' })).toBe(true);
-    expect(cakeMatches(design, { ...none, icing: 'light-icing' })).toBe(false);
-    expect(cakeMatches(plainButter, { ...none, icing: 'light-icing' })).toBe(true);
+    expect(cakeMatches(design, { ...none, cat: 'normal-cakes' })).toBe(false);
+    expect(cakeMatches(plainButter, { ...none, cat: 'normal-cakes' })).toBe(true);
+    expect(cakeMatches(design, { ...none, icing: 'no-icing' })).toBe(false);
+    expect(cakeMatches(plainButter, { ...none, icing: 'no-icing' })).toBe(true);
   });
 
   it('flavour filters only plain cakes; a design can be made in any flavour', () => {
@@ -63,9 +64,9 @@ describe('cakeMatches', () => {
 
 describe('infoLine and sizes', () => {
   it('lists sizes the DESIGN.md way', () => {
-    expect(sizesText('cake')).toBe('500g, 750g, 1kg, 1.5kg or bigger');
-    expect(sizesText('cupcakes')).toBe('Single, box of 12 or box of 24');
-    expect(sizesText('bento')).toBe('250g');
+    expect(sizesText(['500g', '750g', '1kg', '1.5kg', 'Bigger'])).toBe('500g, 750g, 1kg, 1.5kg or bigger');
+    expect(sizesText(['Single', 'Box of 12', 'Box of 24'])).toBe('Single, box of 12 or box of 24');
+    expect(sizesText(['250g'])).toBe('250g');
   });
 
   it('says "Any flavour" until a flavour is picked, then names it', () => {
@@ -74,9 +75,14 @@ describe('infoLine and sizes', () => {
     expect(infoLine(design, 'Chocolate')).toBe('Buttercream · Chocolate · 500g, 750g, 1kg, 1.5kg or bigger');
   });
 
+  it('shows only the sizes a design can be made in', () => {
+    const tall = { category: 'birthday-cakes', icing: 'Buttercream', sizes: ['1kg', '1.5kg', 'Bigger'] };
+    expect(infoLine(tall)).toBe('Buttercream · Any flavour · 1kg, 1.5kg or bigger');
+  });
+
   it('a plain cake keeps its own flavour whatever is picked', () => {
-    const plain = { category: 'plain-cakes', icing: 'Light icing', flavour: 'Ribbon' };
-    expect(infoLine(plain)).toBe('Light icing · Ribbon · 500g, 750g, 1kg, 1.5kg or bigger');
+    const plain = { category: 'normal-cakes', icing: 'No icing', flavour: 'Ribbon' };
+    expect(infoLine(plain)).toBe('No icing · Ribbon · 500g, 750g, 1kg, 1.5kg or bigger');
     expect(infoLine(plain, 'Butter')).toBe(infoLine(plain));
   });
 

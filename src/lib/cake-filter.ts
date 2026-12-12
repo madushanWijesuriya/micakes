@@ -1,8 +1,8 @@
 /**
  * Cakes page filters (DESIGN.md "Filter panel"). Pure functions, shared by the page script and the unit tests.
- * Filter values are URL-friendly slugs: `?cat=birthday-cakes&flavour=chocolate-ganache&icing=light-icing`.
+ * Filter values are URL-friendly slugs: `?cat=birthday-cakes&flavour=chocolate-ganache&icing=no-icing`.
  */
-import { orderKindFor, sizesFor, type OrderKind } from '../data/menu';
+import { orderKindFor, sizesFor } from '../data/menu';
 
 export interface Filters {
   cat: string;
@@ -40,6 +40,8 @@ export interface Filterable {
   category: string;
   icing: string;
   flavour?: string;
+  /** Only when the design cannot be made in every size of its kind. */
+  sizes?: readonly string[];
 }
 
 /** Category and icing filter every cake. Flavour filters only plain cakes: any design can be made in any flavour. */
@@ -51,8 +53,8 @@ export function cakeMatches(cake: Filterable, filters: Filters): boolean {
 }
 
 /** `500g, 750g, 1kg, 1.5kg or bigger`; `Single, box of 12 or box of 24`. */
-export function sizesText(kind: OrderKind): string {
-  const sizes = sizesFor(kind).map((s, i) => (i === 0 ? s : s.charAt(0).toLowerCase() + s.slice(1)));
+export function sizesText(list: readonly string[]): string {
+  const sizes = list.map((s, i) => (i === 0 ? s : s.charAt(0).toLowerCase() + s.slice(1)));
   if (sizes.length === 1) return sizes[0];
   return `${sizes.slice(0, -1).join(', ')} or ${sizes[sizes.length - 1]}`;
 }
@@ -60,7 +62,7 @@ export function sizesText(kind: OrderKind): string {
 /** Card info line: `Buttercream · Any flavour · 500g, …`. A plain cake always shows its own flavour. */
 export function infoLine(cake: Filterable, pickedFlavour = ''): string {
   const flavour = cake.flavour ?? (pickedFlavour || 'Any flavour');
-  return `${cake.icing} · ${flavour} · ${sizesText(orderKindFor(cake.category))}`;
+  return `${cake.icing} · ${flavour} · ${sizesText(cake.sizes ?? sizesFor(orderKindFor(cake.category)))}`;
 }
 
 /** The live line under the filter panel. */

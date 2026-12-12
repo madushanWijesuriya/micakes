@@ -12,8 +12,8 @@ const page = {
   title: 'Chocolate Cake & Butter Cake Flavours, Nugegoda | Mi Cakes',
   h1: 'Chocolate cake, butter cake, ribbon cake and more',
   description:
-    'Cake flavours at Mi Cakes, Nugegoda: chocolate cake, butter cake, ribbon cake, sponge, chocolate ganache and fresh fruit. Ask on WhatsApp.',
-  intro: 'Any design can be made in any of these flavours, and each one is also sold as a plain cake. Pick one and ask us on WhatsApp.',
+    'Cake flavours at Mi Cakes, Nugegoda: chocolate cake, butter cake, ribbon cake, marble and chocolate ganache. Ask on WhatsApp.',
+  intro: 'Any design can be made in any of these flavours, and each one is also sold as a normal cake. Pick one and ask us on WhatsApp.',
 };
 const card = 'rounded-[20px] bg-white';
 ---
@@ -28,7 +28,7 @@ const card = 'rounded-[20px] bg-white';
 >
   <PageTitle h1={page.h1} lede={page.intro} />
 
-  <!-- DESIGN.md "Flavour card": 4:3 slice photo (or "Slice photo coming"), name, owner's text, plain note, CTA. -->
+  <!-- DESIGN.md "Flavour card": 4:3 slice photo (or "Slice photo coming"), name, owner's text, normal cake note, CTA. -->
   <section class="container-page mt-8" aria-labelledby="flavours-heading">
     <h2 id="flavours-heading">Flavours</h2>
     <ul class="mt-4 grid grid-cols-1 gap-4 min-[700px]:grid-cols-2 min-[900px]:grid-cols-3">
@@ -53,7 +53,7 @@ const card = 'rounded-[20px] bg-white';
               <div class="flex flex-1 flex-col gap-2 px-2 pt-3 pb-2">
                 <h3 class="m-0 font-sans text-xl leading-[1.35] font-bold text-ink">{f.name}</h3>
                 <p data-description class="m-0 text-ink">{f.description ?? 'Description coming'}</p>
-                <p class="m-0 text-sm text-purple">Also sold as a plain cake</p>
+                <p class="m-0 text-sm text-purple">Also sold as a normal cake</p>
                 <WhatsAppButton
                   message={flavourCardMessage(f.name)}
                   size="card"

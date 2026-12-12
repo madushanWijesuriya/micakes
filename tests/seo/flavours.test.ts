@@ -33,7 +33,7 @@ describe('/flavours/', () => {
       expect(a.textContent.trim()).toBe(CTA_LABEL);
       expect(new URL(a.getAttribute('href')!).searchParams.get('text')).toBe(flavourCardMessage(FLAVOURS[i]));
       expect(a.getAttribute('data-order-flavour')).toBe(FLAVOURS[i]);
-      expect(card.textContent).toContain('Also sold as a plain cake');
+      expect(card.textContent).toContain('Also sold as a normal cake');
     });
   });
 

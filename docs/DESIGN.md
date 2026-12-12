@@ -88,7 +88,7 @@ Base unit 4px (Tailwind default scale). Layout spacing uses `1` (0.25rem), `2` (
 - Messages:
   - Cake: `Hi Mi Cakes, I'd like to order / ask the price of: <cake name>`
   - Cake with a flavour picked in the filter: `... of: <cake name> (<flavour, lower case>)`
-  - Plain cake: `... of: plain <flavour> cake`
+  - Normal cake: `... of: normal <flavour> cake`
   - Flavour card: `... of: a <flavour> cake`
   - Category: `... of a <label>`
   - General: `Hi Mi Cakes, I'd like to order a cake.`
@@ -127,7 +127,7 @@ Base unit 4px (Tailwind default scale). Layout spacing uses `1` (0.25rem), `2` (
 **Cake card**
 - A `white` card, radius 20px. At the top, a **1:1 white tile** (radius 14px, 8px inset) holding the cake cutout with `object-fit: contain`, 14px padding and the cutout shadow.
 - The tile is a fixed square: `position: relative; overflow: hidden; aspect-ratio: 1/1`, with the image absolutely positioned inside it. A tall cutout must never stretch the tile, so every card in a row has its photo, name and button at the same height. (A plain `aspect-ratio` box grows with its content; this was a real bug in the prototype.)
-- A plain cake still waiting for its slice photo shows a `lavender` tile with "Slice photo coming" (`purple`, Raleway 700), the same as the Flavours card, until the photo exists (T13).
+- A normal cake still waiting for its slice photo shows a `lavender` tile with "Slice photo coming" (`purple`, Raleway 700), the same as the Flavours card, until the photo exists (T13).
 - Below it: the cake name (Raleway 700); the info line in `purple` ("Buttercream · Any flavour · 500g, 750g, 1kg, 1.5kg or bigger", or with the flavour picked: "Buttercream · Chocolate · …"); then the card-size WhatsApp button, pinned to the bottom of the card.
 - **Only cakes with an edited cutout appear on the Cakes, category and Home pages** (owner, 2026-12-12). Cakes that only have a raw photo appear in Gallery until their cutout is ready. A category chip or category with no cutouts yet stays hidden. Never use a stock or borrowed photo.
 - No price, no "from", no size table.
@@ -140,7 +140,7 @@ Base unit 4px (Tailwind default scale). Layout spacing uses `1` (0.25rem), `2` (
 
 **Flavour card (Flavours page)**
 - A `white` card, radius 20px. At the top, a 4:3 tile (radius 14px, 8px inset) with the **slice photo**. Until the photo exists it is a `lavender` tile with "Slice photo coming".
-- Below it: the flavour name (`h3`, 1.25rem), the owner's description, "Also sold as a plain cake" in `purple`, and the card-size WhatsApp button.
+- Below it: the flavour name (`h3`, 1.25rem), the owner's description, "Also sold as a normal cake" in `purple`, and the card-size WhatsApp button.
 - Grid: 3 columns, 2 under 900px, 1 under 700px.
 - Below the grid: icing cards (white, radius 20px, padding 20px; title and one line each), then a white panel of size pills (`lavender` pills, Raleway 700, min height 40px).
 
@@ -149,14 +149,14 @@ Base unit 4px (Tailwind default scale). Layout spacing uses `1` (0.25rem), `2` (
 
 **Order sheet** (opens from any card's WhatsApp button)
 - A dialog (`role="dialog"`, `aria-modal`, labelled by the cake name) on a 55% `ink` backdrop. On phones it is a bottom sheet (top corners 24px, max height 92vh, scrolls); from 700px up it is a centred card (radius 24px, max width 560px).
-- From the top: a 72px thumbnail with the cake name and a round 44px close button; **Flavour** chips (hidden for plain cakes); **Size** chips (500g, 750g, 1kg, 1.5kg, Bigger; cupcakes: Single, Box of 12, Box of 24; bento: 250g); **date** input with `min` set to today + 4 days and the hint "Please order at least 4 days ahead" (an earlier date shows a polite note and is not blocked); **message on the cake** (text, 40 characters max, optional); **Delivery / Pickup in Nugegoda** chips, where Delivery reveals an area field.
+- From the top: a 72px thumbnail with the cake name and a round 44px close button; **Flavour** chips (hidden for normal cakes); **Size** chips (500g, 750g, 1kg, 1.5kg, Bigger; cupcakes: Single, Box of 12, Box of 24; bento: 250g; a tall design shows only the sizes it can be made in); **date** input with `min` set to today + 4 days and the hint "Please order at least 4 days ahead" (an earlier date shows a polite note and is not blocked); **message on the cake** (text, 40 characters max, optional); **Delivery / Pickup in Nugegoda** chips, where Delivery reveals an area field.
 - A `lavender` box shows the live WhatsApp message, then the default-size WhatsApp button, then the note "Only the cake is needed. We will ask about anything you leave out."
 - Labels are 0.875rem Raleway 700 `plum`. Fields have min height 48px, a 2px `lilac` border and radius 14px. Chips are the same as the filter chips. Focus outline as below.
 - Message lines: `<greeting> <cake>` / `Flavour: …` / `Size: …` / `Date: 20 Dec 2026` / `Message on cake: "…"` / `Delivery to: …` or `Pickup from Nugegoda`. Leave out any line that is empty.
 
 **Custom cake** (Cakes page, above the grid; also reachable from the empty state)
 - A white panel (radius 20px): "Can't find it? Tell us your idea" (Raleway 700, `plum`) with one line under it, and a secondary pill button "Plan a custom cake" (2px `plum` border, `plum` text, white).
-- The button opens the order sheet in custom mode. The thumbnail becomes a small `purple` line icon of a cake, the title is "Your custom cake", and it adds **Occasion** chips (Birthday, Kids birthday, Anniversary, Wedding or homecoming, Other) and a **Your idea** text area (300 characters max) with the hint "After WhatsApp opens, send us a photo of the design you like." The rest of the sheet is the same.
+- The button opens the order sheet in custom mode. The thumbnail becomes a small `purple` line icon of a cake, the title is "Your custom cake", and it adds **Occasion** chips (Birthday, Kids birthday, Wedding or engagement, Anniversary, Other) and a **Your idea** text area (300 characters max) with the hint "After WhatsApp opens, send us a photo of the design you like." The rest of the sheet is the same.
 - Message: `Hi Mi Cakes, I'd like a custom cake.` / `Occasion: …` / `Idea: …` / the normal lines / `I'll send a reference photo in this chat.` (A wa.me link carries text only, so the customer sends the photo in the chat.)
 
 **Reviews (Home, after "Recently made")**
@@ -165,7 +165,10 @@ Base unit 4px (Tailwind default scale). Layout spacing uses `1` (0.25rem), `2` (
 - Real reviews only, typed out from WhatsApp with the customer's OK. Never paste screenshots (they show phone numbers and photos). The section stays hidden until there is at least one real review. `Review` JSON-LD only for those.
 
 **Footer**
-- A `plum` panel (radius 28px, padding 32–40px) inside the content width, 16px from the bottom of the page, in `on-dark` text: the business name in `white`, then location, phone and, once given, hours. Bottom padding leaves room for the floating button.
+- A `plum` panel (radius 28px, padding 32–40px) inside the content width, 16px from the bottom of the page, in `on-dark` text. Bottom padding leaves room for the floating button.
+- Top row: the logo mark in a 56px white circle, the business name in `white` and the tagline (a link home), and the default WhatsApp button on the right (it wraps below on phones).
+- Then, after a thin `white` 15% rule, three columns (Raleway 700 `white` headings): **Pages** (the header nav), **Cakes** (every category that has a page) and **Ordering** (location line, "Pickup in Nugegoda is also possible", "Please order at least 4 days ahead", hours once given, phone). On phones, Pages and Cakes sit side by side and Ordering goes full width below. Links are `on-dark`, 44px tall, and turn `white` and underlined on hover.
+- Last, after another rule: "© <year> Mi Cakes. Made to order in Nugegoda."
 
 **WhatsApp message preview** (prototype only)
 - The canvas shows the message in a sticky `plum` panel. The real site opens WhatsApp instead and does not build this panel.
@@ -181,7 +184,7 @@ Source photos are 960×1280 (3:4). There are two kinds:
 |---|---|---|---|
 | **Cake cutout** (edited with the prompt in `docs/PHOTOS.md`, transparent background) | Cake cards, Home hero, Home "Recently made" | WebP with alpha | Shown in a 1:1 tile with `contain`, plus the cutout shadow |
 | **Real photo** (original, untouched apart from the crop) | Gallery | WebP | 3:4, `cover` |
-| **Slice photo** (one per flavour) | Flavours cards, plain-cake cards | WebP | 4:3 (Flavours) or 1:1 (cards), `cover` |
+| **Slice photo** (one per flavour) | Flavours cards, normal-cake cards | WebP | 4:3 (Flavours) or 1:1 (cards), `cover` |
 | Open Graph image | — | — | 1.91:1 (1200×630), built per page |
 | Logo | Header | as supplied | `contain` |
 

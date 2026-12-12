@@ -31,9 +31,9 @@ export function generalMessage(): string {
 
 const ASK = `${GREETING} I'd like to order / ask the price of:`;
 
-/** Plain cake card: named by its flavour (DESIGN.md "Messages"). */
+/** Normal cake card: named by its flavour (DESIGN.md "Messages"). */
 export function plainCakeMessage(flavour: string): string {
-  return `${ASK} plain ${flavour.toLowerCase()} cake`;
+  return `${ASK} normal ${flavour.toLowerCase()} cake`;
 }
 
 /** Flavour card on /flavours/ (DESIGN.md "Messages"). */

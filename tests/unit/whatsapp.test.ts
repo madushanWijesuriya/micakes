@@ -83,10 +83,10 @@ describe('order sheet messages (DESIGN.md "Order sheet")', () => {
   });
 
   it('names a plain cake by its flavour and asks for pickup', () => {
-    expect(plainCakeMessage('Ribbon')).toBe("Hi Mi Cakes, I'd like to order / ask the price of: plain ribbon cake");
+    expect(plainCakeMessage('Ribbon')).toBe("Hi Mi Cakes, I'd like to order / ask the price of: normal ribbon cake");
     expect(orderMessage(plainCakeMessage('Ribbon'), { size: '500g', fulfilment: 'pickup' })).toBe(
       [
-        "Hi Mi Cakes, I'd like to order / ask the price of: plain ribbon cake",
+        "Hi Mi Cakes, I'd like to order / ask the price of: normal ribbon cake",
         'Size: 500g',
         'Pickup from Nugegoda',
       ].join('\n'),

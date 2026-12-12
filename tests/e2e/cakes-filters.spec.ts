@@ -43,7 +43,7 @@ test('flavour hides only the plain cakes of other flavours, and a mismatch shows
   const cards = page.locator('[data-filter-card]:visible');
   await expect(cards).toHaveCount(designs.length + 1);
 
-  await page.getByRole('button', { name: 'Fondant', exact: true }).click();
+  await page.getByRole('button', { name: 'Fondant topper', exact: true }).click();
   await page.getByRole('button', { name: 'Kids Cakes', exact: true }).click();
   await expect(cards).toHaveCount(0);
   await expect(page.locator('[data-filter-result]')).toHaveText('No cakes match these filters.');

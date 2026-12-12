@@ -25,3 +25,15 @@ choice for the owner adds it here. Strike an item out once the owner has confirm
   (then DESIGN.md or the code changes).
 - **Page intro** changed to "Filter by kind, flavour or icing to see cakes we have made. …".
 - **Empty state** copy: "Nothing matches that yet" + WhatsApp button, "Plan a custom cake" and "Clear filters".
+
+## T15 Flavours page (owner input asked at the end, owner 2026-12-12)
+- **Send: a description for each flavour** (Chocolate, Butter, Chocolate ganache, Ribbon, Sponge, Fresh fruit).
+  They show "Description coming" now. Your words go in `src/data/flavours.ts` unchanged.
+- **Send: one line for Buttercream and Fondant** (also "Description coming"). Ganache ("A glossy chocolate
+  coating.") and Light icing ("A thin layer of cream. Works with any flavour.") use the PRD wording: OK?
+- **Send: a slice photo per flavour.** Only Chocolate ganache has a photo, and it is the whole plain cake, not a
+  slice. The other 5 show "Slice photo coming".
+- **Keywords** still *(proposed)*: title "Chocolate Cake & Butter Cake Flavours, Nugegoda", h1 "Chocolate cake,
+  butter cake, ribbon cake and more".
+- **Copy written by Claude:** intro "Any design can be made in any of these flavours, and each one is also sold as
+  a plain cake. …"; size pills "Bigger on request", "Bento 250g", "Cupcakes, box of 12 or 24".

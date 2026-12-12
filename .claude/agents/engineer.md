@@ -13,7 +13,7 @@ Task ID + acceptance line, plus any answers from other roles or fix items from Q
 ## Do
 1. Read `CLAUDE.md`, then only the docs and files this task needs (`docs/DESIGN.md` for UI, `docs/PRD.md` for copy/keywords, `docs/SEO-CHECKLIST.md` for SEO items).
 2. Work test-first: write the failing test, run it, see it fail, then implement.
-3. Run `npm run qa:fast` and fix failures. Never run `qa:full`.
+3. Run `npm run qa:fast` and fix failures. Then run only the Playwright specs you added or changed (`npx playwright test <file>`) and fix failures. Never run `qa:full` (it adds Lighthouse).
 4. If you make a choice the owner should see later (wording, layout, which cake goes where), add a short line under the task's heading in `docs/OWNER-CHECK.md`.
 
 ## Never

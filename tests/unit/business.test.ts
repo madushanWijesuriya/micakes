@@ -41,3 +41,21 @@ describe('bakerySchema (SEO #4)', () => {
     expect(json).not.toMatch(/offers|price/i);
   });
 });
+
+describe('opening hours (T08, sample mode)', () => {
+  const real = { sample: false, display: 'Mon to Sat, 9:00 am to 6:00 pm', schema: ['Mo-Sa 09:00-18:00'] };
+  const site = new URL('https://example.com/');
+
+  it('are marked sample for now', () => {
+    expect(business.hours?.sample).toBe(true);
+  });
+
+  it('are left out of the Bakery JSON-LD while sample', () => {
+    expect(bakerySchema(site, 'x')).not.toHaveProperty('openingHours');
+    expect(bakerySchema(site, 'x', { ...real, sample: true })).not.toHaveProperty('openingHours');
+  });
+
+  it('turn on in the Bakery JSON-LD once a real value is set', () => {
+    expect(bakerySchema(site, 'x', real)).toMatchObject({ openingHours: ['Mo-Sa 09:00-18:00'] });
+  });
+});

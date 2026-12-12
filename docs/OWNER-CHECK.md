@@ -105,3 +105,9 @@ choice for the owner adds it here. Strike an item out once the owner has confirm
 
 ## Ingredients, T05 (2026-12-13, SAMPLE)
 - Every cake card has an "Ingredients" fold-out with the list and an allergen note. **All wording is sample text by Claude**, one list per category in `src/data/ingredients.ts` plus one general allergen note. Please send the real lists (per cake or per category) and which allergens to show; a single cake can get its own list.
+
+## Contact page, T08 (2026-12-13, SAMPLE hours)
+- `/contact/` has the WhatsApp button, a "Call +94 75 857 3043" outline pill (same number as WhatsApp), info cards, the 3 step cards and a map. Added "Contact" nav link (already in the nav list).
+- **Opening hours are SAMPLE** ("Monday to Saturday, 9:00 am to 6:00 pm"), shown on Contact and in the footer, and NOT in the Google schema. Please send the real hours; then set `sample: false` in `src/data/business.ts` and they go into the schema too.
+- Map: no street address is published, so it is a "Show map" button (loads Google Maps for Nugegoda only when tapped) plus a plain link. Please check you are happy with Google Maps.
+- Page title/h1 wording ("Cake delivery from Nugegoda: contact us") is Claude's, please check.

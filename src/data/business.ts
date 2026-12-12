@@ -17,8 +17,17 @@ export interface Business {
   } | null;
   /** Delivery area, shown in the footer and as schema areaServed. */
   areaServed: string;
-  /** Opening hours: owner input in T08. Not shown until then. */
-  hours: string | null;
+  /** Opening hours (T08). `sample: true` shows them on the page but keeps them out of JSON-LD. */
+  hours: BusinessHours | null;
+}
+
+export interface BusinessHours {
+  /** SAMPLE until the owner confirms: shown on the site, never in `openingHours` schema. */
+  sample: boolean;
+  /** Visible text on Contact and in the footer. */
+  display: string;
+  /** schema.org `openingHours` strings, e.g. `Mo-Sa 09:00-18:00`. */
+  schema: string[];
 }
 
 export const business: Business = {
@@ -32,7 +41,8 @@ export const business: Business = {
     addressCountry: 'LK',
   },
   areaServed: 'Colombo District',
-  hours: null,
+  // SAMPLE (T08): ask the owner. Set `sample: false` once confirmed and `openingHours` turns on in the schema.
+  hours: { sample: true, display: 'Monday to Saturday, 9:00 am to 6:00 pm', schema: ['Mo-Sa 09:00-18:00'] },
 };
 
 export const isBusinessComplete =

@@ -1,4 +1,4 @@
-import { business, isBusinessComplete } from '../data/business';
+import { business, isBusinessComplete, type BusinessHours } from '../data/business';
 
 export interface Crumb {
   name: string;
@@ -19,7 +19,7 @@ export function breadcrumbSchema(crumbs: Crumb[], site: URL) {
 }
 
 /** Bakery (LocalBusiness) schema; null while NAP is incomplete. */
-export function bakerySchema(site: URL, image: string) {
+export function bakerySchema(site: URL, image: string, hours: BusinessHours | null = business.hours) {
   if (!isBusinessComplete || !business.address) return null;
   return {
     '@context': 'https://schema.org',
@@ -31,6 +31,8 @@ export function bakerySchema(site: URL, image: string) {
     telephone: business.telephone,
     address: { '@type': 'PostalAddress', ...business.address },
     areaServed: { '@type': 'AdministrativeArea', name: business.areaServed },
+    // Sample hours never go into JSON-LD.
+    ...(hours && !hours.sample ? { openingHours: hours.schema } : {}),
   };
 }
 

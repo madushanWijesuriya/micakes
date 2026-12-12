@@ -52,7 +52,7 @@ const link = 'inline-flex min-h-11 items-center leading-snug text-on-dark no-und
           <li>{locationLine}</li>
           <li>Pickup in Nugegoda is also possible</li>
           <li>Please order at least 4 days ahead</li>
-          {business.hours && <li>{business.hours}</li>}
+          {business.hours && <li>{business.hours.display}</li>}
           {
             business.telephone && (
               <li>

@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageTitle from '../components/PageTitle.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import OrderSteps from '../components/OrderSteps.astro';
+import { business } from '../data/business';
+
+// PRD keyword: "cake delivery".
+const page = {
+  title: 'Cake Delivery in Nugegoda, Contact | Mi Cakes',
+  h1: 'Cake delivery from Nugegoda: contact us',
+  description:
+    'Contact Mi Cakes for cake delivery across Colombo District or pickup in Nugegoda. Message us on WhatsApp or call, and we will tell you the price.',
+  lede: 'Message us on WhatsApp with the cake you like and the date you need it. We reply with the price.',
+};
+
+const telHref = business.telephone ? `tel:+${business.telephone.replace(/\D/g, '')}` : null;
+const mapQuery = `${business.address?.addressLocality ?? 'Nugegoda'}, Sri Lanka`;
+const mapLink = `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}`;
+const mapEmbed = `${mapLink}&output=embed`;
+const label = 'text-sm font-bold text-purple';
+const value = 'mt-1 text-2xl leading-tight font-bold text-ink';
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Contact', path: '/contact/' },
+  ]}
+>
+  <PageTitle h1={page.h1} lede={page.lede}>
+    <div class="flex flex-wrap items-center gap-3">
+      <WhatsAppButton />
+      {
+        telHref && business.telephone && (
+          <a
+            href={telHref}
+            data-call
+            class="inline-flex min-h-12 items-center rounded-full border-2 border-white px-5 text-base font-bold text-white no-underline"
+          >
+            Call {business.telephone}
+          </a>
+        )
+      }
+    </div>
+  </PageTitle>
+
+  <!-- DESIGN.md "Info card (Contact)". Later cards (About, Before you order, Delivery areas: T07, T17, T19) go in this grid. -->
+  <section class="container-page mt-8" aria-label="Contact details">
+    <ul data-info-cards class="m-0 grid list-none grid-cols-1 gap-4 p-0 min-[700px]:grid-cols-2">
+      {
+        business.telephone && telHref && (
+          <li class="rounded-[20px] bg-white p-6">
+            <p class={label}>Phone and WhatsApp</p>
+            <p class={value}>
+              <a href={telHref} class="text-ink no-underline">{business.telephone}</a>
+            </p>
+            <p class="mt-2">Call or message us on the same number.</p>
+          </li>
+        )
+      }
+      <li class="rounded-[20px] bg-white p-6">
+        <p class={label}>Where we are</p>
+        <p class={value}>Nugegoda — delivering across {business.areaServed}</p>
+        <p class="mt-2">Pickup in Nugegoda is also possible.</p>
+      </li>
+      {
+        business.hours && (
+          <li class="rounded-[20px] bg-white p-6">
+            <p class={label}>Opening hours</p>
+            <p class={value}>{business.hours.display}</p>
+            <p class="mt-2">Please order at least 4 days ahead.</p>
+          </li>
+        )
+      }
+    </ul>
+  </section>
+
+  <OrderSteps />
+
+  <!-- Click-to-load map: no iframe until the visitor asks for it (page speed, SEO #12). -->
+  <section class="container-page mt-16" aria-labelledby="map-h">
+    <h2 id="map-h">Find us in Nugegoda</h2>
+    <div data-map data-src={mapEmbed} class="rounded-[20px] bg-white p-5">
+      <div data-map-frame class="flex min-h-48 flex-col items-start justify-center gap-3 rounded-[14px] bg-lavender p-5">
+        <p class="m-0">We are in Nugegoda. We do not publish a street address.</p>
+        <div class="flex flex-wrap gap-3">
+          <button
+            type="button"
+            data-map-load
+            hidden
+            class="inline-flex min-h-12 items-center rounded-full border-2 border-plum bg-white px-5 font-bold text-plum"
+          >
+            Show map
+          </button>
+          <a href={mapLink} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center font-bold text-purple underline">
+            Open Nugegoda in Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-map]');
+  const button = box?.querySelector<HTMLButtonElement>('[data-map-load]');
+  const frame = box?.querySelector<HTMLElement>('[data-map-frame]');
+  if (box && button && frame) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = box.dataset.src ?? '';
+      iframe.title = 'Map of Nugegoda';
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      iframe.className = 'h-80 w-full rounded-[14px] border-0';
+      frame.replaceWith(iframe);
+    });
+  }
+</script>

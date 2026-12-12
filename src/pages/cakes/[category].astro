@@ -1,11 +1,10 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CakeCard from '../../components/CakeCard.astro';
-import CategoryChips from '../../components/CategoryChips.astro';
+import CakeFilters from '../../components/CakeFilters.astro';
 import PageTitle from '../../components/PageTitle.astro';
 import WhatsAppButton from '../../components/WhatsAppButton.astro';
-import { SHOWN_CATEGORIES, cakesIn, type Category } from '../../data/cakes';
+import { SHOWN_CATEGORIES, type Category } from '../../data/cakes';
 import { categoryMessage } from '../../lib/whatsapp';
 
 export const getStaticPaths = (() =>
@@ -15,7 +14,6 @@ interface Props {
   category: Category;
 }
 const { category } = Astro.props;
-const cakes = cakesIn(category.slug);
 ---
 
 <BaseLayout
@@ -32,17 +30,6 @@ const cakes = cakesIn(category.slug);
   </PageTitle>
 
   <section id="cakes" class="container-page mt-8 scroll-mt-4">
-    <div class="rounded-[20px] bg-white p-5">
-      <CategoryChips current={category.slug} on="white" jump />
-    </div>
-    <ul class="mt-6 grid grid-cols-2 gap-3 min-[480px]:gap-4 min-[900px]:grid-cols-4">
-      {
-        cakes.map((cake) => (
-          <li class="flex">
-            <CakeCard cake={cake} heading="h2" />
-          </li>
-        ))
-      }
-    </ul>
+    <CakeFilters category={category.slug} />
   </section>
 </BaseLayout>

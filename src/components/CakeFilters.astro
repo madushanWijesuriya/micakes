@@ -1,8 +1,9 @@
 ---
-// DESIGN.md "Filter panel" + "Cake card" grid for /cakes/. Every cake is in the HTML, so search engines and
-// no-JS visitors see all of them; the script only hides cards that do not match. Without JS the Cakes chips
-// are links to the category pages and the Flavour and Icing groups stay hidden.
-import { SHOWN_CATEGORIES, cakes } from '../data/cakes';
+// DESIGN.md "Filter panel" + "Cake card" grid for /cakes/ and, with `category`, for a category page. Every cake is in
+// the HTML, so search engines and no-JS visitors see all of them; the script only hides cards that do not match.
+// /cakes/: without JS the Cakes chips are links to the category pages and the Flavour and Icing groups stay hidden.
+// Category page: the category chips are links that always show (above the groups); only Flavour and Icing filter.
+import { SHOWN_CATEGORIES, cakes as allCakes, cakesIn, type Category } from '../data/cakes';
 import { FLAVOURS, ICINGS } from '../data/menu';
 import { resultLine, valueOf } from '../lib/cake-filter';
 import { generalMessage } from '../lib/whatsapp';
@@ -10,8 +11,14 @@ import CakeCard from './CakeCard.astro';
 import CategoryChips from './CategoryChips.astro';
 import WhatsAppButton from './WhatsAppButton.astro';
 
+// On a category page `category` is set: the category is fixed, there is no Cakes group, and only its cakes are listed.
+interface Props {
+  category?: Category['slug'];
+}
+const { category } = Astro.props;
+const cakes = category ? cakesIn(category) : allCakes;
 const groups = [
-  { key: 'cat', label: 'Cakes', chips: SHOWN_CATEGORIES.map((c) => ({ name: c.name, value: c.slug })) },
+  ...(category ? [] : [{ key: 'cat', label: 'Cakes', chips: SHOWN_CATEGORIES.map((c) => ({ name: c.name, value: c.slug })) }]),
   { key: 'flavour', label: 'Flavour', chips: FLAVOURS.map((f) => ({ name: f, value: valueOf(f) })) },
   { key: 'icing', label: 'Icing', chips: ICINGS.map((i) => ({ name: i, value: valueOf(i) })) },
 ];
@@ -21,9 +28,17 @@ const chip =
 
 <div data-cake-filters>
   <div class="rounded-[20px] bg-white p-5">
-    <div data-filters-nojs>
-      <CategoryChips current="" on="white" />
-    </div>
+    {
+      category ? (
+        <div class="mb-5" data-category-chips>
+          <CategoryChips current={category} on="white" jump />
+        </div>
+      ) : (
+        <div data-filters-nojs>
+          <CategoryChips current="" on="white" />
+        </div>
+      )
+    }
     <div data-filters-js hidden class="flex flex-col gap-5">
       {
         groups.map((g) => (
@@ -96,7 +111,8 @@ const chip =
     const empty = root.querySelector<HTMLElement>('[data-filter-empty]')!;
     const clearAll = root.querySelector<HTMLElement>('[data-filter-clear-all]')!;
 
-    root.querySelector<HTMLElement>('[data-filters-nojs]')!.hidden = true;
+    const nojs = root.querySelector<HTMLElement>('[data-filters-nojs]');
+    if (nojs) nojs.hidden = true;
     root.querySelector<HTMLElement>('[data-filters-js]')!.hidden = false;
 
     let filters = parseFilters(location.search, { cat: values('cat'), flavour: values('flavour'), icing: values('icing') });

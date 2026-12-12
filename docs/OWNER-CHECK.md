@@ -93,3 +93,6 @@ choice for the owner adds it here. Strike an item out once the owner has confirm
   of 24) and bento cakes "250g" (one size). Tell Claude if you want different wording for cupcakes.
 - **/cakes/ order changed:** the custom cake panel is now under the cake grid; "Plan a custom cake" stays as a small
   link at the top.
+
+## Category page filters, T29 (2026-12-13)
+- Category pages now show the same Flavour and Icing chips as /cakes/ (no Cakes group; the category chips stay links). Filters apply only to that page.

@@ -126,6 +126,19 @@ describe.each(SHOWN_CATEGORIES)('/cakes/$slug/', (category) => {
     expect(hrefs).toEqual(SHOWN_CATEGORIES.map((c) => `/cakes/${c.slug}/#cakes`));
   });
 
+  it('has the Flavour and Icing filters but no Cakes group, and no-JS chips stay links (T29)', () => {
+    const panel = root.querySelector('[data-cake-filters]')!;
+    const chips = (key: string) => panel.querySelectorAll(`button[data-filter="${key}"]`);
+    expect(chips('cat')).toHaveLength(0);
+    expect(chips('flavour').map((b) => b.textContent.trim())).toEqual([...FLAVOURS]);
+    expect(chips('icing').map((b) => b.textContent.trim())).toEqual([...ICINGS]);
+    expect(panel.querySelectorAll('[data-filter-card]')).toHaveLength(cards.length);
+    expect(panel.querySelectorAll('[data-filters-nojs]')).toHaveLength(0);
+    expect(panel.querySelectorAll('[data-category-chips] a')).toHaveLength(SHOWN_CATEGORIES.length);
+    expect(panel.querySelector('[data-filters-js] nav')).toBeNull();
+    expect(panel.querySelector('[data-filter-result]')?.textContent).toBe(`Showing ${cards.length} ${cards.length === 1 ? 'cake' : 'cakes'}.`);
+  });
+
   it('has a Home > Cakes > category breadcrumb (SEO #5)', () => {
     const crumbs = root
       .querySelectorAll('script[type="application/ld+json"]')

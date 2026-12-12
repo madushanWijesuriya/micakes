@@ -120,6 +120,7 @@ Base unit 4px (Tailwind default scale). Layout spacing uses `1` (0.25rem), `2` (
 - Chips are pill `<button>`s with `aria-pressed`, min height 44px, padding `0.45rem 1rem`, gap 0.5rem. Not selected: `lavender` with `ink` text. Selected: `plum` with `white` text. They wrap onto more lines and never scroll sideways.
 - Below the panel, a live line (`aria-live="polite"`) such as "Showing 12 cakes. Every design can be made in butter." Next to it a "Clear all" text button (`purple`, underlined, 44px tall) that shows only while a filter is active (T28).
 - With JavaScript off, the category pages still work as plain links (see PRD), and the chips fall back to links to them.
+- Category pages (T29) use the same panel: the category chips as links (current one `plum`, always visible, with or without JS), then the **Flavour** and **Icing** groups only. The category is fixed to the page, there is no Cakes group, and the filters hide only that page's cards. State goes in the URL as `?flavour=&icing=`.
 
 **Category chips (Home, Gallery)**
 - The same pill chips as links, on a white panel (Gallery) or straight on `lavender` (Home: chips not selected are `white`).

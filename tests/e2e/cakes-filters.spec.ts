@@ -56,6 +56,24 @@ test('flavour hides only the plain cakes of other flavours, and a mismatch shows
   expect(new URL(page.url()).search).toBe('');
 });
 
+test('a category page filters only its own cards and keeps the state in the URL', async ({ page }) => {
+  const mine = cakes.filter((c) => c.category === 'birthday-cakes');
+  await page.goto('/cakes/birthday-cakes/');
+  const cards = page.locator('[data-filter-card]:visible');
+  await expect(cards).toHaveCount(mine.length);
+  await expect(page.getByRole('button', { name: 'Birthday Cakes', exact: true })).toHaveCount(0);
+
+  const icing = page.locator('[data-filter="icing"]').first();
+  const name = (await icing.textContent())!.trim();
+  await icing.click();
+  const expected = mine.filter((c) => c.icing === name).length;
+  await expect(cards).toHaveCount(expected);
+  expect(new URL(page.url()).search).toBe(`?icing=${name.toLowerCase().replace(/ /g, '-')}`);
+
+  await page.reload();
+  await expect(cards).toHaveCount(expected);
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 

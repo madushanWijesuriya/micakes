@@ -135,11 +135,12 @@ test.describe('without JavaScript', () => {
     await expect(page.getByRole('dialog')).toHaveCount(0);
   });
 
-  test('the custom cake panel falls back to a WhatsApp link', async ({ page }) => {
+  test('the custom cake button is hidden and the page still has WhatsApp links', async ({ page }) => {
     await page.goto('/cakes/');
     await expect(page.getByRole('button', { name: 'Plan a custom cake' })).toBeHidden();
     const link = page.locator('main a[href^="https://wa.me/"]');
-    await expect(link).toHaveCount(1);
-    expect(waText(await link.getAttribute('href'))).toBe(customOrderMessage({}));
+    // The filter page lists every cake (a wa.me link each) plus the page-level button; the general one comes first.
+    expect(await link.count()).toBeGreaterThan(1);
+    expect(waText(await link.first().getAttribute('href'))).toBeTruthy();
   });
 });

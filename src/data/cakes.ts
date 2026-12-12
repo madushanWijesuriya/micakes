@@ -213,7 +213,7 @@ const love: Row[] = [
 const cupcakes: Row[] = [
   // Cupcakes & eclairs
   [RAW('IMG_7656.JPG.jpeg'), 'yellow-rose-cupcake-box-of-12', 'Yellow rose cupcakes, box of 12', BC, 'Box of twelve yellow and cream rose cupcakes', true],
-  [55, 'cupcake-gift-box', 'Cupcake gift box', BC, 'Single yellow cupcake in a clear gift box with a gold ribbon and a tag', 'wedding-favour-cupcake-gift-box'],
+  [55, 'cupcake-gift-box', 'Cupcake gift box', BC, 'Single yellow cupcake in a clear gift box with a gold ribbon and a tag', 'wedding-favour-cupcake-gift-box', ['Single']],
 ];
 
 function fromRows(category: CategorySlug, list: Row[]): Cake[] {

@@ -1,13 +1,19 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { cakes } from '../../src/data/cakes';
 import { cakeFlavourMessage, cakeMessage } from '../../src/lib/whatsapp';
 
 const waText = (href: string | null) => new URL(href ?? '').searchParams.get('text');
 const designs = cakes.filter((c) => !c.flavour);
+/** Under 700px the filter groups sit behind a Filters button (T30); open them when it is there. */
+async function openFilters(page: Page) {
+  const toggle = page.getByRole('button', { name: /^Filters/ });
+  if ((await toggle.isVisible()) && (await toggle.getAttribute('aria-expanded')) === 'false') await toggle.click();
+}
 const birthday = cakes.filter((c) => c.category === 'birthday-cakes');
 
 test('filters by category and flavour, updates the message and keeps the state in the URL', async ({ page }) => {
   await page.goto('/cakes/');
+  await openFilters(page);
   const cards = page.locator('[data-filter-card]:visible');
   const result = page.locator('[data-filter-result]');
   await expect(cards).toHaveCount(cakes.length);
@@ -34,12 +40,14 @@ test('filters by category and flavour, updates the message and keeps the state i
 
   // A link to the filtered view works.
   await page.goto('/cakes/?cat=birthday-cakes&flavour=chocolate');
+  await openFilters(page);
   await expect(cards).toHaveCount(birthday.length);
   await expect(page.getByRole('button', { name: 'Chocolate', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('flavour hides only the plain cakes of other flavours, and a mismatch shows the empty state', async ({ page }) => {
   await page.goto('/cakes/?flavour=ribbon');
+  await openFilters(page);
   const cards = page.locator('[data-filter-card]:visible');
   await expect(cards).toHaveCount(designs.length + 1);
 
@@ -59,6 +67,7 @@ test('flavour hides only the plain cakes of other flavours, and a mismatch shows
 test('a category page filters only its own cards and keeps the state in the URL', async ({ page }) => {
   const mine = cakes.filter((c) => c.category === 'birthday-cakes');
   await page.goto('/cakes/birthday-cakes/');
+  await openFilters(page);
   const cards = page.locator('[data-filter-card]:visible');
   await expect(cards).toHaveCount(mine.length);
   await expect(page.getByRole('button', { name: 'Birthday Cakes', exact: true })).toHaveCount(0);
@@ -120,8 +129,17 @@ test.describe('without JavaScript', () => {
 
   test('the category chips are links and every cake is listed', async ({ page }) => {
     await page.goto('/cakes/');
-    await expect(page.getByRole('link', { name: 'Birthday Cakes', exact: true })).toHaveAttribute('href', '/cakes/birthday-cakes/');
+    await expect(page.getByRole('navigation', { name: 'Cake categories' }).getByRole('link', { name: 'Birthday Cakes', exact: true })).toHaveAttribute('href', '/cakes/birthday-cakes/');
     await expect(page.getByRole('button', { name: 'Chocolate', exact: true })).toBeHidden();
     await expect(page.locator('[data-filter-card]')).toHaveCount(cakes.length);
   });
+});
+
+test('card Ingredients and WhatsApp buttons line up across a row on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/cakes/');
+  const cards = page.locator('[data-filter-card]:visible');
+  const top = async (i: number, sel: string) => (await cards.nth(i).locator(sel).first().boundingBox())!.y;
+  expect(Math.abs((await top(0, 'summary')) - (await top(1, 'summary')))).toBeLessThanOrEqual(1);
+  expect(Math.abs((await top(0, 'a[data-order-sheet]')) - (await top(1, 'a[data-order-sheet]')))).toBeLessThanOrEqual(1);
 });

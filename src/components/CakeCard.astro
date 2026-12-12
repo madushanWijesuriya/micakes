@@ -28,7 +28,7 @@ const message = cake.flavour ? plainCakeMessage(cake.flavour) : cakeMessage(cake
 ---
 
 <article
-  class="flex w-full flex-col rounded-[20px] bg-white p-2"
+  class="relative flex w-full flex-col rounded-[20px] bg-white p-2"
   data-cake={cake.slug}
   data-category={cake.category}
   data-icing={cake.icing}
@@ -55,6 +55,8 @@ const message = cake.flavour ? plainCakeMessage(cake.flavour) : cakeMessage(cake
   <div class="flex flex-1 flex-col gap-3 px-2 pt-3 pb-2">
     <Heading class="m-0 font-sans text-base leading-[1.35] font-bold text-ink">{cake.name}</Heading>
     <p data-info class="m-0 text-[0.8125rem] leading-snug text-purple">{infoLine(cake)}</p>
+    <!-- Bottom group: mt-auto pushes Ingredients + button down so they line up across a row. -->
+    <div data-card-bottom class="mt-auto flex flex-col gap-3">
     <!-- DESIGN.md "Ingredients": native details, works without JS. -->
     <details data-ingredients class="rounded-[14px] bg-lavender px-3 text-[0.8125rem] leading-snug text-ink">
       <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 font-bold text-plum [&::-webkit-details-marker]:hidden">
@@ -69,12 +71,12 @@ const message = cake.flavour ? plainCakeMessage(cake.flavour) : cakeMessage(cake
       message={message}
       size="card"
       cakeName={cake.name}
-      class="mt-auto"
       data-order-sheet="cake"
       data-order-name={cake.name}
       data-order-kind={orderKindFor(cake.category)}
       data-order-flavour={cake.flavour}
       data-order-sizes-allowed={sizeList}
     />
+    </div>
   </div>
 </article>

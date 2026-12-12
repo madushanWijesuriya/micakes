@@ -7,9 +7,11 @@ import OrderSteps from '../components/OrderSteps.astro';
 import ReviewBubbles from '../components/ReviewBubbles.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { HOME, heroSlides, recentCakes } from '../data/home';
+import { reviews } from '../data/reviews';
+import { reviewSchemas } from '../lib/schema';
 ---
 
-<BaseLayout title={HOME.title} description={HOME.description}>
+<BaseLayout title={HOME.title} description={HOME.description} schemas={reviewSchemas(reviews)}>
   <!-- DESIGN.md "Hero (Home)": plum rounded panel; text, then the cutout slideshow (wraps below on phones). -->
   <section class="container-page pt-2">
     <div data-hero class="on-dark flex flex-wrap items-center gap-8 rounded-[28px] bg-plum px-6 py-8 text-on-dark min-[700px]:px-10 min-[700px]:py-12">

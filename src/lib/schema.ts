@@ -58,3 +58,16 @@ export function imageGallerySchema(opts: { name: string; path: string; site: URL
     })),
   };
 }
+
+/** `Review` JSON-LD for real (non-sample) reviews only. No rating is invented. */
+export function reviewSchemas(reviews: { sample: boolean; name: string; text: string }[]) {
+  return reviews
+    .filter((r) => !r.sample)
+    .map((r) => ({
+      '@context': 'https://schema.org',
+      '@type': 'Review',
+      reviewBody: r.text,
+      author: { '@type': 'Person', name: r.name },
+      itemReviewed: { '@type': 'Bakery', name: business.name },
+    }));
+}

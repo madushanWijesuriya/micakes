@@ -82,3 +82,19 @@ test('on /flavours/ the "Also sold" line has a gap above the WhatsApp button', a
   const b = (await btn.boundingBox())!;
   expect(b.y - (a.y + a.height)).toBeGreaterThanOrEqual(10);
 });
+
+for (const width of [390, 1280]) {
+  test(`home reviews fit and stay readable at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const bubbles = page.locator('[data-reviews] li');
+    await expect(bubbles).toHaveCount(3);
+    const boxes = await bubbles.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()));
+    for (const b of boxes) {
+      expect(b.left).toBeGreaterThanOrEqual(0);
+      expect(b.right).toBeLessThanOrEqual(width);
+    }
+    if (width === 390) expect(new Set(boxes.map((b) => Math.round(b.left))).size).toBe(1);
+    else expect(new Set(boxes.map((b) => Math.round(b.top))).size).toBe(1);
+  });
+}

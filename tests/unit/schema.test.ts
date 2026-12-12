@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { imageGallerySchema } from '../../src/lib/schema';
+import { imageGallerySchema, reviewSchemas } from '../../src/lib/schema';
 
 describe('imageGallerySchema', () => {
   const site = new URL('https://example.com/');
@@ -25,5 +25,21 @@ describe('imageGallerySchema', () => {
         },
       ],
     });
+  });
+});
+
+describe('reviewSchemas', () => {
+  const sampleReview = { sample: true, name: 'Sample customer', text: 'Ordering on WhatsApp was easy.' };
+  const realReview = { sample: false, name: 'Nadeesha, Nugegoda', text: 'Lovely cake.' };
+
+  it('emits nothing for sample reviews', () => {
+    expect(reviewSchemas([sampleReview, sampleReview])).toEqual([]);
+  });
+
+  it('emits a Review for each real review only, with no rating', () => {
+    const out = reviewSchemas([sampleReview, realReview]) as Record<string, unknown>[];
+    expect(out).toHaveLength(1);
+    expect(out[0]).toMatchObject({ '@type': 'Review', reviewBody: 'Lovely cake.', author: { '@type': 'Person', name: 'Nadeesha, Nugegoda' } });
+    expect(JSON.stringify(out)).not.toContain('reviewRating');
   });
 });

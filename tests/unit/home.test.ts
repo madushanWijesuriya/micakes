@@ -43,7 +43,13 @@ describe('home data', () => {
     expect(findPriceText(Object.values(HOME).join('\n'))).toBeNull();
   });
 
-  it('has no made-up reviews (owner adds real ones in T09)', () => {
-    expect(reviews).toEqual([]);
+  it('has only sample reviews, labelled as such, with no invented names, prices or ratings', () => {
+    expect(reviews).toHaveLength(3);
+    for (const r of reviews) {
+      expect(r.sample).toBe(true);
+      expect(r.name).toBe('Sample customer');
+      expect(findPriceText(r.text)).toBeNull();
+      expect(r).not.toHaveProperty('rating');
+    }
   });
 });

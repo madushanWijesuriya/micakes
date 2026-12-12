@@ -79,7 +79,12 @@ describe('home', () => {
     expect(main.querySelectorAll('[data-cake]')).toHaveLength(8);
   });
 
-  it('shows no reviews section until real reviews exist', () => {
-    expect(main.querySelector('[data-reviews]')).toBeNull();
+  it('shows the reviews section with sample bubbles and no Review JSON-LD', () => {
+    const sec = main.querySelector('[data-reviews]')!;
+    expect(sec.querySelector('h2')!.textContent).toBe('What our customers say');
+    expect(sec.querySelectorAll('li')).toHaveLength(3);
+    expect(sec.textContent).toContain('Sample customer');
+    const ld = root.querySelectorAll('script[type="application/ld+json"]').map((s) => s.textContent).join('');
+    expect(ld).not.toContain('"Review"');
   });
 });

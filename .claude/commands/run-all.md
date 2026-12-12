@@ -41,7 +41,7 @@ Everything else: decide through the roles, or park it and keep going.
    Repeat until engineer returns DONE or BLOCKED. BLOCKED → shelve.
 5. **Check.** Start `qa` and `reviewer` in parallel, each with the task ID and acceptance line (reviewer runs `git diff` itself). If the task changes what a page looks like, start `uiux` in review mode with the task ID once `qa` is done (it reads QA's screenshots).
    All PASS → step 6. Otherwise send MISSING + BLOCKING items to the engineer (as in 4) and check again. A failure that is tooling, not task code → `devops`. Still FAIL after 2 fix rounds → shelve.
-6. **Finish.** Tick the line in `docs/TASKS.md` (`- [x]`), `git add -A`, commit `<type>: <ID> <title>` (feat/fix/docs/chore; no co-author line, no Claude attribution). Log the short hash. Go to 1.
+6. **Finish.** Only after `qa`, `reviewer` and (for UI) `uiux` all PASS on the current changes: run `node .claude/hooks/require-checks.mjs mark` (a hook blocks `git commit` without it; any later code edit needs the checks again). When the lead says "commit", that means finish step 5 first, then commit — never skip the checks. Tick the line in `docs/TASKS.md` (`- [x]`), `git add -A`, commit `<type>: <ID> <title>` (feat/fix/docs/chore; no co-author line, no Claude attribution). Log the short hash. Go to 1.
 7. **Shelve.** `git stash push -u -m "<ID> wip: <reason>"`, log the reason, add the ID to `skipped`, go to 1. Never delete work.
 
 ## End

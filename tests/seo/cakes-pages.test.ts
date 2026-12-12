@@ -111,7 +111,13 @@ describe.each(SHOWN_CATEGORIES)('/cakes/$slug/', (category) => {
 
   it('marks its own chip as current', () => {
     const current = root.querySelector('main a[aria-current="page"]');
-    expect(current?.getAttribute('href')).toBe(`/cakes/${category.slug}/`);
+    expect(current?.getAttribute('href')).toBe(`/cakes/${category.slug}/#cakes`);
+  });
+
+  it('keeps the visitor at the chips when switching category (owner feedback: page jumped to the top)', () => {
+    expect(root.querySelector('main #cakes [aria-label="Cake categories"]')).not.toBeNull();
+    const hrefs = root.querySelectorAll('main nav[aria-label="Cake categories"] a').map((a) => a.getAttribute('href'));
+    expect(hrefs).toEqual(SHOWN_CATEGORIES.map((c) => `/cakes/${c.slug}/#cakes`));
   });
 
   it('has a Home > Cakes > category breadcrumb (SEO #5)', () => {

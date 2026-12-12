@@ -31,9 +31,9 @@ const cakes = cakesIn(category.slug);
     <WhatsAppButton message={categoryMessage(category.label)} />
   </PageTitle>
 
-  <section class="container-page mt-8">
+  <section id="cakes" class="container-page mt-8 scroll-mt-4">
     <div class="rounded-[20px] bg-white p-5">
-      <CategoryChips current={category.slug} on="white" />
+      <CategoryChips current={category.slug} on="white" jump />
     </div>
     <ul class="mt-6 grid grid-cols-2 gap-3 min-[480px]:gap-4 min-[900px]:grid-cols-4">
       {

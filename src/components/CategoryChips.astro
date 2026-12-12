@@ -1,14 +1,16 @@
 ---
 // DESIGN.md "Category chips": pill links; the current one is plum with white text and aria-current.
 // Only categories that have cakes (SHOWN_CATEGORIES). Wraps, never scrolls. Chips not selected are white on
-// the lavender page, lavender on a white panel.
+// the lavender page, lavender on a white panel. `jump` (category pages) adds #cakes, so the next category page
+// opens at its chips instead of the top, like switching a filter (owner feedback 2026-12-12).
 import { SHOWN_CATEGORIES } from '../data/cakes';
 
 interface Props {
   current: string;
   on?: 'lavender' | 'white';
+  jump?: boolean;
 }
-const { current, on = 'lavender' } = Astro.props;
+const { current, on = 'lavender', jump = false } = Astro.props;
 const idle = on === 'white' ? 'bg-lavender text-ink hover:bg-pink' : 'bg-white text-ink hover:bg-pink';
 ---
 
@@ -20,7 +22,7 @@ const idle = on === 'white' ? 'bg-lavender text-ink hover:bg-pink' : 'bg-white t
         return (
           <li>
             <a
-              href={`/cakes/${c.slug}/`}
+              href={`/cakes/${c.slug}/${jump ? '#cakes' : ''}`}
               aria-current={active ? 'page' : undefined}
               class:list={[
                 'inline-flex min-h-11 items-center rounded-full px-4 py-[0.45rem] font-bold no-underline',
